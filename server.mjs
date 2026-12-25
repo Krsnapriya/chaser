@@ -107,6 +107,17 @@ async function placeCall(id) {
   }
 }
 
+// Optional: one short call to the user with the result. Off unless they chose it in settings.
+export async function reportCall(c, summary) {
+  const st = await ledger.settings();
+  if (st.callBack !== 'result' || !st.myNumber || !ALLOW.includes(st.myNumber)) return false;
+  try {
+    await ai.startCall({ phone: st.myNumber, variables: { mode: 'report', summary: await local(summary, lang(c.language)), case_id: c.id } });
+    await ledger.update(c.id, {}, 'result call to user');
+    return true;
+  } catch (e) { console.error('report call failed', e.message); return false; }
+}
+
 // Wakes cases whose promised date has come and asks permission to call again.
 export async function followUps() {
   const ids = await ledger.wakeDue();
@@ -189,6 +200,21 @@ export async function handle(req, res) {
   try {
     if (p === '/api/status') return send(res, 200, { fake: FAKE, calls: !!process.env.SARVAM_APP_ID, push: push.configured(), allowlist: ALLOW.length, store: ledger.store.kind });
 
+    if (p === '/api/settings' && req.method === 'GET') { const st = await ledger.settings(); return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) }); }
+    if (p === '/api/settings' && req.method === 'POST') {
+      const { callBack, myNumber } = await readJSON(req);
+      const next = {};
+      if (['never', 'result'].includes(callBack)) next.callBack = callBack;
+      if (myNumber !== undefined) {
+        const n = cleanPhone(myNumber);
+        if (n && !ALLOW.includes(n)) return send(res, 403, { error: 'During the test, your number must be on the test list too.' });
+        next.myNumber = n;
+      }
+      if ((next.callBack || (await ledger.settings()).callBack) === 'result' && !(next.myNumber ?? (await ledger.settings()).myNumber)) return send(res, 400, { error: 'Add your number to get a call.' });
+      const st = await ledger.setSettings(next);
+      return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) });
+    }
+
     if (p === '/api/push/key') return send(res, 200, { key: process.env.VAPID_PUBLIC_KEY || null });
     if (p === '/api/push/subscribe' && req.method === 'POST') {
       const sub = await readJSON(req);
@@ -253,6 +279,7 @@ export async function handle(req, res) {
       if (ref) {
         c = await ledger.addRef(c.id, ref, days);
         later(() => notify(c, 'Complaint registered', `Reference ${ref}. Chaser will check back on ${c.due}.`));
+        later(() => reportCall(c, `Your complaint with ${c.biller || 'the company'} is registered. The reference number is ${ref}. I will check back on ${c.due}.`));
         return send(res, 200, { saved: true, message: 'Reference saved.' });
       }
       if (p === '/api/agent/call-ended' && c.status === 'called') {

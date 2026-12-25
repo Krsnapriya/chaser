@@ -174,3 +174,15 @@ async function load() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load().catch(() => {}); });
 load().catch(() => {});
+
+// ---------- settings ----------
+api('/api/settings').then((st) => { $('callBack').value = st.callBack; $('myNumBox').classList.toggle('hidden', st.callBack !== 'result'); $('myNum').placeholder = st.myNumber || 'Your number (test list only)'; }).catch(() => {});
+$('callBack').onchange = async () => {
+  const on = $('callBack').value === 'result';
+  $('myNumBox').classList.toggle('hidden', !on);
+  if (!on) { try { await post('/api/settings', { callBack: 'never' }); banner('Chaser will only send notifications.'); } catch (e) { say(e.message); } }
+};
+$('saveSet').onclick = async () => {
+  try { await post('/api/settings', { callBack: 'result', myNumber: $('myNum').value }); banner('Chaser will call you once with each result.'); }
+  catch (e) { say(e.message); }
+};

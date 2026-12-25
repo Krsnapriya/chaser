@@ -87,3 +87,17 @@ test('letter, briefing, push subscribe, static files', async () => {
   assert.equal((await fetch(base + '/../server.mjs')).status, 404);
   for (const f of ['/', '/sw.js', '/manifest.webmanifest', '/icon.svg', '/app.js']) assert.equal((await fetch(base + f)).status, 200, f);
 });
+
+test('result call is off by default and needs an allowlisted own number', async () => {
+  const st = await (await fetch(base + '/api/settings')).json();
+  assert.equal(st.callBack, 'never');
+  assert.equal((await post('/api/settings', { callBack: 'result' })).status, 400);
+  assert.equal((await post('/api/settings', { callBack: 'result', myNumber: '+911111111111' })).status, 403);
+  assert.equal((await post('/api/settings', { callBack: 'result', myNumber: '+919999900000' })).status, 200);
+  const { case: c0 } = await (await task()).json(); await idle();
+  await post(`/api/case/${c0.id}/allow`, { action: 'call' }); await idle();
+  await post('/api/agent/reference', { case_id: c0.id, reference: 'R-9' }, auth); await idle();
+  const c = await get(c0.id);
+  assert.ok(c.events.some((e) => e.what === 'result call to user'));
+  await post('/api/settings', { callBack: 'never' });
+});

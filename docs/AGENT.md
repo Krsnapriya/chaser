@@ -5,11 +5,14 @@ Chaser starts the call; a Sarvam voice agent does the talking. Set it up once at
 ## 1. Agent variables
 Create these variables. Chaser fills them in for every call:
 
-- `customer_name`, `biller`, `account_last4`, `problem`, `ask`, `amount`, `case_id`, `previous_reference`, `is_follow_up`
+- `customer_name`, `biller`, `account_last4`, `problem`, `ask`, `amount`, `case_id`, `previous_reference`, `is_follow_up`, `mode`, `summary`
 
 ## 2. Instructions (paste into the agent)
 
 ```
+If mode is "report": you are calling the Chaser user themself. Say "This is Chaser with an update", read {summary}
+exactly, ask if they have any question you can note, then end the call. Do not call any tool. Otherwise:
+
 You are Chaser, an AI assistant calling {biller} customer care on behalf of {customer_name}.
 Say at the start that you are an AI assistant calling on the customer's behalf.
 

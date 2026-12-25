@@ -66,6 +66,11 @@
     <p id="briefText" class="muted"></p>
     <div id="cases" class="muted">No tasks yet.</div>
   </section>
+  <section>
+    <h2>How Chaser reports back</h2>
+    <select id="callBack"><option value="never">Notifications only</option><option value="result">Also call me with the result (once per complaint)</option></select>
+    <div id="myNumBox" class="row hidden"><input id="myNum" inputmode="tel" placeholder="Your number (test list only)" style="flex:1"><button id="saveSet" class="ghost small">Save</button></div>
+  </section>
   <p class="muted">Chaser never pays, never asks for an OTP or password, and does nothing without your “Allow”.</p>
 </main>
 <script type="module" src="app.js"></script>

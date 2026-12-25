@@ -38,6 +38,8 @@ Chaser is an installable phone app (open it in Chrome or Safari → *Add to Home
 6. It also writes the complaint letter and shows where to escalate (CGRF / ombudsman / appellate authority / consumer helpline 1915). It never files those itself.
 7. The case closes only when you tap **Money received**.
 
+By default Chaser only sends notifications. In settings you can ask it to also **call you once with each result**; it never calls you more than that.
+
 Voice agent setup: [docs/AGENT.md](docs/AGENT.md).
 
 ## Deploy (Vercel)
