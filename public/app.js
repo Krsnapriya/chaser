@@ -1,0 +1,176 @@
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
+let recorder = null, chunks = [];
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  const isJSON = (r.headers.get('content-type') || '').includes('json');
+  const body = isJSON ? await r.json() : await r.blob();
+  if (!r.ok) throw new Error((isJSON && body.error) || 'Something went wrong');
+  return body;
+}
+const post = (path, data) => api(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}) });
+const say = (t) => { $('msg').textContent = t || ''; };
+const banner = (t) => { $('banner').textContent = t; $('banner').classList.toggle('hidden', !t); };
+const lang = () => $('lang').value;
+
+// Remember the language and care number between visits.
+$('lang').value = localStorage.lang || 'hi-IN';
+$('care').value = localStorage.care || '';
+$('lang').onchange = () => { localStorage.lang = lang(); };
+
+// ---------- install + notifications ----------
+let swReg = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then((r) => { swReg = r; checkNotif(); }).catch(() => {});
+
+function checkNotif() {
+  const can = swReg && 'PushManager' in window && 'Notification' in window;
+  $('notifBox').classList.toggle('hidden', !can || Notification.permission === 'granted');
+  if (can && Notification.permission === 'granted') subscribe().catch(() => {});
+}
+
+async function subscribe() {
+  const { key } = await api('/api/push/key');
+  if (!key) return;
+  const sub = (await swReg.pushManager.getSubscription()) || await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  await post('/api/push/subscribe', sub.toJSON());
+}
+
+$('notifOn').onclick = async () => {
+  if ((await Notification.requestPermission()) === 'granted') { await subscribe().catch((e) => say(e.message)); }
+  checkNotif();
+};
+
+// ---------- new task ----------
+$('mic').addEventListener('pointerdown', async (ev) => {
+  ev.preventDefault();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream); chunks = [];
+    recorder.ondataavailable = (e) => chunks.push(e.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      $('mic').textContent = '… listening';
+      try {
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+        const r = await api('/api/listen', { method: 'POST', headers: { 'content-type': blob.type }, body: blob });
+        $('said').value = r.text;
+        if ([...$('lang').options].some((o) => o.value === r.language)) { $('lang').value = r.language; localStorage.lang = r.language; }
+      } catch (e) { say(e.message); }
+      $('mic').textContent = '🎙 Hold to speak';
+    };
+    recorder.start(); $('mic').textContent = '● Recording… release to stop';
+  } catch { say('Microphone not available. Type instead.'); }
+});
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('mic').addEventListener(ev, () => recorder?.state === 'recording' && recorder.stop());
+
+// Phone photos are big: shrink to 1600 px JPEG before upload. PDFs go as they are.
+async function billPayload() {
+  const f = $('bill').files[0];
+  if (!f) return null;
+  let blob = f;
+  if (f.type.startsWith('image/')) {
+    const img = await createImageBitmap(f);
+    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85));
+  }
+  if (blob.size > 3 * 1024 * 1024) throw new Error('The bill file is too large (3 MB max).');
+  const data = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+  return { data, type: blob.type || 'application/pdf', name: f.name.replace(/\.\w+$/, '') + (blob.type === 'image/jpeg' ? '.jpg' : '.pdf') };
+}
+
+$('hand').onclick = async () => {
+  say(''); $('hand').disabled = true; $('hand').textContent = 'Sending…';
+  try {
+    localStorage.care = $('care').value.trim();
+    const r = await post('/api/tasks', { said: $('said').value.trim(), language: lang(), careNumber: $('care').value.trim(), bill: await billPayload() });
+    banner(r.message);
+    $('said').value = ''; $('bill').value = '';
+    load();
+    if (Notification?.permission !== 'granted') $('notifBox').classList.remove('hidden');
+  } catch (e) { say(e.message); }
+  $('hand').disabled = false; $('hand').textContent = 'Hand it to Chaser';
+};
+
+// ---------- tasks ----------
+$('brief').onclick = async () => {
+  try {
+    const r = await post('/api/briefing', { language: lang() });
+    $('briefText').textContent = r.local; load();
+    const audio = await post('/api/speak', { text: r.local, language: lang() });
+    new Audio(URL.createObjectURL(audio)).play();
+  } catch (e) { say(e.message); }
+};
+
+const LABEL = { reading: 'Reading your bill…', draft: 'Waiting for you', approved: 'Allowed', called: 'On the call', waiting: 'Waiting for company', follow_up: 'Follow-up due', resolved: 'Resolved', escalated: 'Escalated', dropped: 'Dropped', failed: "Couldn't do it" };
+const HOT = ['draft', 'follow_up'];
+
+function permCard(c) {
+  const p = c.permission;
+  const allow = el('button', { textContent: 'Allow', onclick: () => act(c.id, 'allow', { action: p.action }) });
+  const no = el('button', { className: 'ghost', textContent: 'Not now', onclick: () => act(c.id, 'decline') });
+  return el('div', { className: 'perm' },
+    el('b', { textContent: p.action === 'follow_up_call' ? 'Allow Chaser to call again?' : 'Allow Chaser to make this call?' }),
+    el('ul', {}, ...p.will.map((w) => el('li', { textContent: w }))),
+    el('div', { className: 'muted', textContent: p.never }),
+    el('div', { className: 'row' }, allow, no));
+}
+
+async function act(id, action, body) {
+  try {
+    const r = await post(`/api/case/${id}/${action}`, body);
+    if (r.message) banner(r.message);
+    load();
+  } catch (e) { say(e.message); }
+}
+
+function caseRow(c) {
+  const btn = (text, fn, ghost = true) => el('button', { className: (ghost ? 'ghost ' : '') + 'small', textContent: text, onclick: fn });
+  const amt = c.amount != null ? ` · ₹${c.amount.toLocaleString('en-IN')}` : '';
+  const meta = [c.account ? 'A/c ' + c.account : null, c.refs.length ? 'Ref ' + c.refs.at(-1) : null, c.due ? 'Check-back ' + c.due : null, c.calls.length ? c.calls.length + ' call(s)' : null].filter(Boolean).join(' · ');
+  const d = el('div', { className: 'case', id: 'case-' + c.id },
+    el('div', {}, `${c.biller || 'Bill'}${amt}`, el('span', { className: 'pill' + (HOT.includes(c.status) || c.permission ? ' hot' : ''), textContent: c.permission ? 'Needs your OK' : LABEL[c.status] || c.status })),
+    meta ? el('div', { className: 'muted', textContent: meta }) : null,
+    c.status === 'reading' ? el('div', { className: 'muted', textContent: 'Chaser is reading the bill in the background. You can close the app.' }) : null);
+
+  if (c.missing?.length && c.status === 'draft') {
+    const inp = el('input', { inputMode: 'numeric', placeholder: 'Amount in ₹', style: 'flex:1;min-width:120px' });
+    d.append(el('div', { className: 'perm' }, el('b', { textContent: c.missing[0] }), el('div', { className: 'row' }, inp, btn('Save', () => act(c.id, 'answer', { amount: inp.value }), false))));
+  }
+  if (c.permission) d.append(permCard(c));
+  if (c.checks?.length && ['draft', 'approved'].includes(c.status)) d.append(el('div', { className: 'muted', textContent: 'Good to keep handy: ' + c.checks.join(' ') }));
+
+  const row = el('div', { className: 'row' });
+  if (['called', 'waiting'].includes(c.status)) {
+    const inp = el('input', { placeholder: 'Reference no. (if you got one)', style: 'flex:1;min-width:150px' });
+    row.append(inp, btn('Save', () => act(c.id, 'reference', { reference: inp.value })));
+  }
+  if (['waiting', 'follow_up', 'escalated'].includes(c.status)) row.append(btn('Money received ✓', () => act(c.id, 'resolve'), false));
+  if (['called', 'waiting', 'follow_up'].includes(c.status)) row.append(btn('Escalate', () => act(c.id, 'escalate')));
+  if (!['reading', 'failed'].includes(c.status)) row.append(btn('Complaint letter', async () => {
+    try {
+      const r = await post(`/api/case/${c.id}/letter`);
+      d.querySelector('pre')?.remove();
+      d.append(el('pre', { textContent: r.local ? `${r.local}\n\n— English —\n\n${r.english}` : r.english }));
+    } catch (e) { say(e.message); }
+  }));
+  row.append(btn('Delete', () => act(c.id, 'erase')));
+  d.append(row);
+  if (['waiting', 'follow_up', 'escalated'].includes(c.status)) d.append(el('div', { className: 'next', textContent: c.nextStep }));
+  return d;
+}
+
+let timer = null;
+async function load() {
+  const { cases } = await api('/api/cases');
+  $('cases').replaceChildren(...(cases.length ? cases.map(caseRow) : ['No tasks yet.']));
+  const focus = new URLSearchParams(location.search).get('case');
+  if (focus) $('case-' + focus)?.scrollIntoView({ block: 'center' });
+  // While the app is open and something is in progress, refresh quietly. Work never depends on this.
+  clearTimeout(timer);
+  if (cases.some((c) => ['reading', 'approved', 'called'].includes(c.status))) timer = setTimeout(load, 4000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load().catch(() => {}); });
+load().catch(() => {});

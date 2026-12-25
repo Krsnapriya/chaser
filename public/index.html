@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Chaser</title>
+<style>
+  :root { --ink:#16181d; --mute:#5d6470; --line:#e3e5ea; --bg:#f7f7f5; --acc:#0b6e4f; --warn:#a4400a; --ask:#fff6e5; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:560px; margin:0 auto; padding:18px 16px calc(40px + env(safe-area-inset-bottom)); }
+  header { display:flex; align-items:center; gap:10px; } header img { width:34px; height:34px; }
+  h1 { font-size:24px; margin:0; } .tag { color:var(--mute); margin:4px 0 16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 14px; }
+  h2 { font-size:15px; margin:0 0 10px; color:var(--mute); font-weight:600; }
+  button { font:inherit; border:0; border-radius:10px; padding:12px 16px; background:var(--acc); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  button.small { padding:8px 12px; font-size:14px; }
+  button:disabled { opacity:.5; }
+  textarea, input, select { font:inherit; width:100%; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  textarea { min-height:76px; resize:vertical; }
+  label { display:block; font-size:14px; color:var(--mute); margin:12px 0 4px; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .muted { color:var(--mute); font-size:14px; } .err { color:var(--warn); }
+  .banner { background:#eef4f1; color:var(--acc); padding:10px 12px; border-radius:10px; margin:0 0 14px; font-size:15px; }
+  .case { border-top:1px solid var(--line); padding:12px 0; } .case:first-child { border-top:0; }
+  .pill { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; background:#eef4f1; color:var(--acc); margin-left:4px; }
+  .pill.hot { background:#fdf0e8; color:var(--warn); }
+  .perm { background:var(--ask); border:1px solid #f0dcb4; border-radius:12px; padding:12px; margin-top:10px; }
+  .perm b { display:block; margin-bottom:6px; } .perm ul { margin:6px 0; padding-left:18px; } .perm li { margin:2px 0; }
+  .next { font-size:14px; background:#f3f4f7; padding:8px 10px; border-radius:8px; margin-top:8px; }
+  pre { white-space:pre-wrap; font:14px/1.5 ui-monospace, monospace; background:var(--bg); padding:12px; border-radius:8px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon.svg" alt=""><h1>Chaser</h1></header>
+  <p class="tag">Hand off a wrong bill or stuck refund. Chaser calls and follows up in the background, and asks you before every step.</p>
+
+  <div id="banner" class="banner hidden"></div>
+  <div id="notifBox" class="banner hidden">Turn on notifications so Chaser can ask your permission while the app is closed. <button id="notifOn" class="small" style="margin-top:8px">Turn on</button></div>
+
+  <section id="newTask">
+    <h2>New task</h2>
+    <div class="row" style="margin-top:0">
+      <select id="lang" style="width:auto"><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option><option value="te-IN">తెలుగు</option></select>
+      <button id="mic" class="ghost" style="flex:1">🎙 Hold to speak</button>
+    </div>
+    <label for="said">What went wrong?</label>
+    <textarea id="said" placeholder="e.g. Bijli bill mein ₹800 zyada kaat liya, refund chahiye"></textarea>
+    <label for="bill">Photo or PDF of the bill</label>
+    <input type="file" id="bill" accept="image/*,application/pdf" capture="environment">
+    <label for="care">Customer care number (test numbers only)</label>
+    <input id="care" inputmode="tel" placeholder="+91…">
+    <button id="hand" style="width:100%;margin-top:14px">Hand it to Chaser</button>
+    <p id="msg" class="err"></p>
+  </section>
+
+  <section>
+    <div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Tasks</h2><button id="brief" class="ghost small">🔊 What's pending?</button></div>
+    <p id="briefText" class="muted"></p>
+    <div id="cases" class="muted">No tasks yet.</div>
+  </section>
+  <p class="muted">Chaser never pays, never asks for an OTP or password, and does nothing without your “Allow”.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

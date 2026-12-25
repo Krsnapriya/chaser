@@ -1,0 +1,5 @@
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "functions": { "api/index.mjs": { "includeFiles": "{public/**,lib/**}", "maxDuration": 60 } },
+  "crons": [{ "path": "/api/followups", "schedule": "30 3 * * *" }]
+}
