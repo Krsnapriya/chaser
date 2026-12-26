@@ -1,6 +1,6 @@
 # Chaser
 
-Tell Chaser what went wrong with a bill — in Hindi, Telugu or English — and show it the bill. It works out the case, reads its plan back to you, and after you say yes it phones customer care for you, saves the reference number and follows up on the promised date.
+Tell Chaser what went wrong with a bill, in any of 10 Indian languages or English, and show it the bill. It works out the case, reads its plan back to you, and after you say yes it phones customer care for you, saves the reference number and follows up on the promised date.
 
 Built for the Sarvam AI Year-End Hackathon, **Stop Procrastinating** track.
 
@@ -21,6 +21,9 @@ node server.mjs vapid   # paste the two keys into .env for phone notifications
 node --env-file=.env server.mjs
 ```
 Open http://localhost:8787.
+
+## Languages
+Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Odia and English. `node --env-file=.env tools/lang-check.mjs` checks each one live: translate → speak (Bulbul) → hear back (Saaras).
 
 ## Test it
 ```bash

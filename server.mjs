@@ -16,7 +16,7 @@ export const ledger = new Ledger(storeFromEnv(process.env.CHASER_DATA || join(RO
 const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
 const MAX_BODY = 6 * 1024 * 1024;
-const LANGS = ['hi-IN', 'en-IN', 'te-IN'];
+const LANGS = ['hi-IN', 'bn-IN', 'ta-IN', 'te-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'gu-IN', 'pa-IN', 'od-IN', 'en-IN'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
 // ---------- background work ----------
