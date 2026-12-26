@@ -13,7 +13,14 @@ const ROOT = import.meta.dirname;
 const FAKE = process.env.CHASER_FAKE === '1' || !process.env.SARVAM_API_KEY;
 const ai = FAKE ? await import('./lib/fake.mjs') : await import('./lib/sarvam.mjs');
 export const ledger = new Ledger(storeFromEnv(process.env.CHASER_DATA || join(ROOT, 'data', 'cases.json')));
-const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => s.trim()).filter(Boolean);
+// Indian numbers in E.164 (+91XXXXXXXXXX), the form Sarvam dials and the test list uses.
+const cleanPhone = (s) => {
+  let n = String(s || '').replace(/[^\d+]/g, '');
+  if (/^0?[6-9]\d{9}$/.test(n)) n = '+91' + n.slice(-10);
+  else if (/^91[6-9]\d{9}$/.test(n)) n = '+' + n;
+  return n;
+};
+const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => cleanPhone(s.trim())).filter(Boolean);
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
 const MAX_BODY = 6 * 1024 * 1024;
 const LANGS = ['hi-IN', 'bn-IN', 'ta-IN', 'te-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'gu-IN', 'pa-IN', 'od-IN', 'en-IN'];
@@ -32,7 +39,6 @@ export const idle = () => Promise.all([...running]);
 
 const lang = (l) => (LANGS.includes(l) ? l : 'en-IN');
 const today = () => new Date().toISOString().slice(0, 10);
-const cleanPhone = (s) => String(s || '').replace(/[^\d+]/g, '');
 const maskPhone = (p) => (p ? '•'.repeat(Math.max(p.length - 4, 0)) + p.slice(-4) : '');
 
 async function local(text, l) {
