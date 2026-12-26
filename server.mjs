@@ -311,3 +311,6 @@ if (process.argv[1] === import.meta.filename) {
   createServer(handle).listen(port, () => console.log(`Chaser on http://localhost:${port}${FAKE ? '  (fake Sarvam: no SARVAM_API_KEY)' : ''}`));
   setInterval(() => followUps().catch(() => {}), 60 * 60 * 1000).unref(); // local stand-in for the daily cron
 }
+
+// Vercel runs this file directly and calls its default export for each request.
+export default handle;
