@@ -295,7 +295,11 @@ export async function handle(req, res) {
       const file = ['', '/', '/index'].includes(p) ? 'index.html' : p.slice(1);
       if (file.includes('..') || file.includes('/') || !TYPES[extname(file)]) return send(res, 404, 'Not found', 'text/plain');
       try { return send(res, 200, await readFile(join(ROOT, 'public', file)), TYPES[extname(file)]); }
-      catch { return send(res, 404, 'Not found', 'text/plain'); }
+      catch {
+        // On Vercel the page files are served by its CDN, not bundled with the function.
+        if (file === 'index.html') { res.writeHead(302, { location: '/index.html' + url.search }); return res.end(); }
+        return send(res, 404, 'Not found', 'text/plain');
+      }
     }
     return send(res, 404, { error: 'Not found', path: p });
   } catch (e) {
