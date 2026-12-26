@@ -292,12 +292,12 @@ export async function handle(req, res) {
     }
 
     if (req.method === 'GET' && !p.startsWith('/api/')) {
-      const file = p === '/' ? 'index.html' : p.slice(1);
+      const file = ['', '/', '/index'].includes(p) ? 'index.html' : p.slice(1);
       if (file.includes('..') || file.includes('/') || !TYPES[extname(file)]) return send(res, 404, 'Not found', 'text/plain');
       try { return send(res, 200, await readFile(join(ROOT, 'public', file)), TYPES[extname(file)]); }
       catch { return send(res, 404, 'Not found', 'text/plain'); }
     }
-    return send(res, 404, { error: 'Not found' });
+    return send(res, 404, { error: 'Not found', path: p });
   } catch (e) {
     const status = e.status && e.status < 500 ? e.status : e.code === 'no_credits' ? 402 : e.code === 'agent_not_configured' ? 503 : 500;
     if (status >= 500) console.error(e);
