@@ -69,7 +69,7 @@ function callRequest(c, action) {
     action,
     number: maskPhone(c.careNumber),
     will: [
-      `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}${action === 'follow_up_call' ? ` and ask about reference ${c.refs.at(-1) || '(none yet)'}` : ''}`,
+      `${c.demo ? `Call ${c.biller || 'customer care'} (sample case: replays a real recorded test call, no one is dialled)` : `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}`}${action === 'follow_up_call' ? ` and ask about reference ${c.refs.at(-1) || '(none yet)'}` : ''}`,
       `Say: ${v.problem || 'the problem with your bill'}`,
       `Ask for a ${v.ask}${v.amount ? ' of ₹' + Number(v.amount).toLocaleString('en-IN') : ''}${v.account_last4 ? ', account ending ' + v.account_last4 : ''}`,
       ...(c.rights?.compensation ? [`Ask for ₹${c.rights.compensation.toLocaleString('en-IN')} compensation under RBI rules (${c.rights.daysLate} day${c.rights.daysLate > 1 ? 's' : ''} late × ₹100)`] : []),
