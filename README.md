@@ -1,23 +1,46 @@
 # Chaser
 
-**Indian companies count on three things: you don't speak their language, you don't know your rights, and you'll forget what they promised. Chaser fixes all three.**
+**A closed complaint is not a paid complaint.** Chaser is a phone agent that tracks exactly what a company still owes you, and why, even after customer care says the case is closed.
 
-Tell Chaser about a wrong bill, a stuck refund or a failed UPI payment, in any of 10 Indian languages or English. It works out what you're owed, and after you say yes, a Sarvam voice agent phones the company **in the company's language**, demands it, and brings back a **sealed record of what they promised**. On the promised date it asks you before following up.
+You tell Chaser about a failed ATM withdrawal, a stuck refund or a wrong bill, in any of 10 Indian languages or English. It works out what you're owed. After you say yes, a Sarvam voice agent phones the company in the company's language and comes back with a checked record of what they *actually* committed to. Chaser then keeps each debt open until **you** confirm the money arrived.
 
-**Live:** https://chaser-drab.vercel.app · tap **Try the sample case** (no phone number needed)
+**Live:** https://chaser-drab.vercel.app
 Built for the Sarvam AI Year-End Hackathon, **Stop Procrastinating** track.
 
-## What makes it different
-1. **Language bridge.** You speak Telugu; Chaser calls the bank in English or Hindi (`app_overrides.initial_language_name`), then tells you the outcome back in Telugu. Saaras → Voice Agents → Mayura → Bulbul.
-2. **It knows what you're owed.** For a failed UPI / IMPS / ATM / card / wallet payment, code (not the model) applies the RBI turnaround-time rule and works out the ₹100-a-day compensation that is due automatically, then the agent asks for it on the call. Source: *RBI (Digital Payments – Customer Protection) Directions, 2026*, RBI/DPSS/2026-27/484, para 4 and Table 1 ([lib/rights.mjs](lib/rights.mjs), tested at every deadline boundary).
-3. **A promise ledger.** When the call ends, Sarvam's webhook sends the transcript. 105B pulls out the reference, amount, date and the company's own words; **code keeps only what is literally in the transcript**. Each promise is sealed with a hash chain over the transcript ([lib/promise.mjs](lib/promise.mjs)), quoted back word for word in the complaint letter and on the follow-up call.
+## The core: obligation reconciliation
+Every case is split into separate debts, each with what is owed, promised, received and still open ([lib/obligations.mjs](lib/obligations.mjs)).
+
+| Debt | Owed | Their words | Received | Open |
+|---|---|---|---|---|
+| Your ₹5,000 (ATM gave no cash, 20 Dec) | ₹5,000 | "will be reversed within 3 days" | ₹5,000 on 2 Jan | ₹0 |
+| RBI compensation (T+5, ₹100/day) | ₹800, frozen on 2 Jan | "We cannot give any compensation" | ₹0 | **₹800** |
+
+How each debt is handled:
+- **Statements are typed by code, not by the model** ([lib/statements.mjs](lib/statements.mjs)). Every company sentence is one of: commitment, refusal, "we'll try", conditional, status ("initiated"), partial offer, "already paid", extension, or contradiction. Only commitments count, and Chaser's own words never do. If speakers aren't labelled, Chaser records nothing.
+- **Amounts have roles:** debited, offered, promised, refused, credited. "Original debit ₹5,000, but only ₹500 is refundable" is a ₹500 offer, never a ₹5,000 promise.
+- **Separate clocks.** The RBI deadline is fixed by the transaction date. "Please allow another 7 days" adds a new date and never resets the RBI one. Missed promises are counted.
+- **Only you close a debt.** The company saying "it's done" closes nothing. Getting your principal back doesn't close the compensation. Compensation stops growing on the day the money came back.
+- **Follow-ups chase only what's open.** They quote the company's words from the last call, and the agent asks targeted questions: approved or only under review? principal or compensation? the exact credit date?
+- **RBI rules in code** ([lib/rights.mjs](lib/rights.mjs)). These come from the *RBI (Digital Payments – Customer Protection) Directions, 2026* (RBI/DPSS/2026-27/484). Chaser claims the ₹100/day only where the rule credits the account holder (ATM). For a UPI P2P transfer, para 4.4 pays the penalty to the beneficiary, so Chaser asks only for the money back. This is a literal reading of the rule, not legal advice.
+- **Every promise is sealed** with a hash chain over the transcript (tamper-evident, not tamper-proof).
+
+## Measured: CHASER-Bench ([bench/RESULTS.md](bench/RESULTS.md))
+50 hand-labelled call transcripts plus 10 held-out ones, with three systems on the **real Sarvam 105B**. A *false commitment* means recording money or a date the company never firmly committed to.
+
+| | Run 1 (before tuning) | Held-out (never tuned on) |
+|---|---|---|
+| Plain 105B, careful advocate prompt | 18 / 50 | 4 / 10 |
+| Chaser before this engine | 18 / 50 | 3 / 10 |
+| **Chaser now** | **1 / 50** | **0 / 10** |
+
+The cost is a few safe misses (3 of 10 held-out), where Chaser asks again instead of recording a promise. The transcripts are written, not recorded, and were labelled by one person. No competitor was tested. Rerun with `node --env-file=.env bench/run.mjs`.
 
 ## Sarvam products used
 | Product | What it does in Chaser |
 |---|---|
 | **Saaras v4** | Your spoken complaint to text, any of 11 languages |
 | **Document AI** | Reads the bill or bank SMS screenshot |
-| **Sarvam 105B** | Builds the case, choosing only among amounts, account numbers and dates code found; after the call, reads the transcript for the promise, checked by code |
+| **Sarvam 105B** | Builds the case, choosing only among amounts, account numbers and dates code found; after the call, suggests the reference and the company's committing sentence, which code then types and checks |
 | **Voice Agents** | Places the call in the company's language, with a per-call webhook for the outcome and transcript |
 | **Mayura** | Plans, the company's promise and summaries in your language |
 | **Bulbul v4** | Reads the plan and "what they promised" aloud in your language |
