@@ -35,12 +35,24 @@
   .next { font-size:14px; background:#f3f4f7; padding:8px 10px; border-radius:8px; margin-top:8px; }
   pre { white-space:pre-wrap; font:14px/1.5 ui-monospace, monospace; background:var(--bg); padding:12px; border-radius:8px; }
   .hidden { display:none !important; }
+  .sample { background:#eef4f1; border-color:#cfe3d9; }
+  .owed { background:#eef4f1; border:1px solid #cfe3d9; border-radius:12px; padding:12px; margin-top:10px; }
+  .owed .big { font-size:22px; font-weight:700; color:var(--acc); }
+  .promise { background:#f3f1fb; border:1px solid #ddd6f3; border-radius:12px; padding:12px; margin-top:10px; }
+  .promise q { display:block; font-style:italic; margin:6px 0; }
+  .seal { font-size:12px; color:var(--acc); } .seal.bad { color:var(--warn); }
+  a { color:var(--acc); }
 </style>
 </head>
 <body>
 <main>
   <header><img src="icon.svg" alt=""><h1>Chaser</h1></header>
-  <p class="tag">Hand off a wrong bill or stuck refund. Chaser calls and follows up in the background, and asks you before every step.</p>
+  <p class="tag">Tell Chaser in your language about a wrong bill, a stuck refund or a failed UPI payment. It works out what you're owed, calls the company in their language, records what they promise, and follows up. It asks you before every call.</p>
+  <section id="sampleBox" class="sample">
+    <b>New here? Try the sample case.</b>
+    <div class="muted">A failed ₹2,000 UPI transfer. Chaser reads the bank SMS, works out the RBI compensation, and replays a real recorded call. No phone number needed.</div>
+    <button id="sample" class="small" style="margin-top:10px">▶ Try the sample case</button>
+  </section>
 
   <div id="banner" class="banner hidden"></div>
   <div id="notifBox" class="banner hidden">Turn on notifications so Chaser can ask your permission while the app is closed. <button id="notifOn" class="small" style="margin-top:8px">Turn on</button></div>
@@ -52,11 +64,14 @@
       <button id="mic" class="ghost" style="flex:1">🎙 Hold to speak</button>
     </div>
     <label for="said">What went wrong?</label>
-    <textarea id="said" placeholder="e.g. Bijli bill mein ₹800 zyada kaat liya, refund chahiye"></textarea>
-    <label for="bill">Photo or PDF of the bill</label>
+    <textarea id="said" placeholder="e.g. Bijli bill mein ₹800 zyada kaat liya, refund chahiye — or — 18 Dec ko UPI se ₹2,000 bheje, kat gaye par pahunche nahi"></textarea>
+    <label for="bill">Photo or PDF of the bill or bank SMS (optional)</label>
     <input type="file" id="bill" accept="image/*,application/pdf" capture="environment">
     <label for="care">Customer care number (test numbers only)</label>
     <input id="care" inputmode="tel" placeholder="+91…">
+    <label for="callLang">Language for the call to the company</label>
+    <select id="callLang"><option>English</option><option>Hindi</option><option>Telugu</option><option>Tamil</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option>Bengali</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option></select>
+    <div class="muted">You speak your language; Chaser speaks theirs.</div>
     <button id="hand" style="width:100%;margin-top:14px">Hand it to Chaser</button>
     <p id="msg" class="err"></p>
   </section>

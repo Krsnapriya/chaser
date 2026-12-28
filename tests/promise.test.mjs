@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { transcriptText, checkPromise, seal, verifySeals, promiseText } from '../lib/promise.mjs';
+
+const call = [
+  { role: 'agent', content: 'Hello, I am Chaser, an AI assistant calling on behalf of the customer about a failed UPI payment of 2000 rupees.' },
+  { role: 'user', content: 'Okay, I have raised a complaint for you. Your reference number is CMP-4471.' },
+  { role: 'agent', content: 'Thank you, that is C M P 4 4 7 1. When will the money be returned?' },
+  { role: 'user', content: 'The amount of 2000 rupees will be reversed to the account within 3 working days.' },
+];
+const text = transcriptText(call);
+
+test('transcript shapes', () => {
+  assert.match(text, /^Chaser: Hello/);
+  assert.match(text, /Company: Okay, I have raised/);
+  assert.equal(transcriptText('plain'), 'plain');
+  assert.equal(transcriptText(null), '');
+});
+
+test('keeps only what the transcript supports', () => {
+  const p = checkPromise({ reference: 'CMP-4471', amount: 2000, days: 3, quote: 'The amount of 2000 rupees will be reversed to the account within 3 working days.', outcome: 'registered' }, text);
+  assert.deepEqual(p, { reference: 'CMP-4471', amount: 2000, days: 3, quote: 'The amount of 2000 rupees will be reversed to the account within 3 working days.', outcome: 'registered' });
+});
+
+test('drops invented facts', () => {
+  const p = checkPromise({ reference: 'CMP-9999', amount: 2900, days: 2, quote: 'We will pay you 2900 rupees and a bonus tomorrow for sure.', outcome: 'registered' }, text);
+  assert.equal(p.reference, null);
+  assert.equal(p.amount, null);
+  assert.equal(p.quote, null);
+  assert.equal(p.days, null);
+  assert.equal(p.outcome, 'registered'); // model's word kept only as a label; no reference means no follow-up date
+});
+
+test('seals detect a changed promise or transcript', () => {
+  const a = seal({ reference: 'CMP-4471', amount: 2000, days: 3, quote: null, outcome: 'registered', at: '2026-12-28' }, text);
+  const b = seal({ reference: 'CMP-4471', amount: null, days: 2, quote: null, outcome: 'registered', at: '2026-12-31' }, 'second call', a.hash);
+  assert.equal(verifySeals([a, b], [text, 'second call']), -1);
+  assert.equal(verifySeals([{ ...a, amount: 200 }, b]), 0);
+  assert.equal(verifySeals([a, b], [text + ' edited', 'second call']), 0);
+});
+
+test('plain sentence', () => {
+  assert.match(promiseText({ reference: 'CMP-4471', amount: 2000, days: 3, quote: null, outcome: 'registered' }, { biller: 'Sunrise Bank' }), /Sunrise Bank registered your complaint\. Reference CMP-4471\. They agreed to ₹2,000\. They promised it within 3 days\./);
+});

@@ -2,8 +2,10 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
 let recorder = null, chunks = [];
 
+// A random id for this phone: the server shows and acts on this phone's cases only.
+const OWNER = localStorage.owner || (localStorage.owner = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join(''));
 async function api(path, opts = {}) {
-  const r = await fetch(path, opts);
+  const r = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), 'x-chaser-owner': OWNER } });
   const isJSON = (r.headers.get('content-type') || '').includes('json');
   const body = isJSON ? await r.json() : await r.blob();
   if (!r.ok) throw new Error((isJSON && body.error) || 'Something went wrong');
@@ -18,6 +20,12 @@ const lang = () => $('lang').value;
 $('lang').value = localStorage.lang || 'hi-IN';
 $('care').value = localStorage.care || '';
 $('lang').onchange = () => { localStorage.lang = lang(); };
+$('callLang').value = localStorage.callLang || 'English';
+$('callLang').onchange = () => { localStorage.callLang = $('callLang').value; };
+$('sample').onclick = async () => {
+  try { const r = await post('/api/sample', { language: lang() }); banner(r.message); load(); $('cases').scrollIntoView({ behavior: 'smooth' }); }
+  catch (e) { say(e.message); }
+};
 
 // ---------- install + notifications ----------
 let swReg = null;
@@ -85,7 +93,7 @@ $('hand').onclick = async () => {
   say(''); $('hand').disabled = true; $('hand').textContent = 'Sending…';
   try {
     localStorage.care = $('care').value.trim();
-    const r = await post('/api/tasks', { said: $('said').value.trim(), language: lang(), careNumber: $('care').value.trim(), bill: await billPayload() });
+    const r = await post('/api/tasks', { said: $('said').value.trim(), language: lang(), careNumber: $('care').value.trim(), callLanguage: $('callLang').value, bill: await billPayload() });
     banner(r.message);
     $('said').value = ''; $('bill').value = '';
     load();
@@ -139,6 +147,8 @@ function caseRow(c) {
     const inp = el('input', { inputMode: 'numeric', placeholder: 'Amount in ₹', style: 'flex:1;min-width:120px' });
     d.append(el('div', { className: 'perm' }, el('b', { textContent: c.missing[0] }), el('div', { className: 'row' }, inp, btn('Save', () => act(c.id, 'answer', { amount: inp.value }), false))));
   }
+  if (c.rights) d.append(owedCard(c));
+  if (c.promises?.length) d.append(promiseCard(c));
   if (c.permission) d.append(permCard(c));
   if (c.checks?.length && ['draft', 'approved'].includes(c.status)) d.append(el('div', { className: 'muted', textContent: 'Good to keep handy: ' + c.checks.join(' ') }));
 
@@ -159,6 +169,42 @@ function caseRow(c) {
   row.append(btn('Delete', () => act(c.id, 'erase')));
   d.append(row);
   if (['waiting', 'follow_up', 'escalated'].includes(c.status)) d.append(el('div', { className: 'next', textContent: c.nextStep }));
+  return d;
+}
+
+// What the bank owes, worked out by code from the RBI rule (never by the model).
+function owedCard(c) {
+  const r = c.rights;
+  return el('div', { className: 'owed' },
+    el('b', { textContent: r.compensation ? 'The bank owes you extra' : 'Within the RBI deadline' }),
+    r.compensation ? el('div', { className: 'big', textContent: `₹${(c.amount || 0).toLocaleString('en-IN')} + ₹${r.compensation.toLocaleString('en-IN')}` }) : null,
+    el('div', { className: 'muted', textContent: r.compensation
+      ? `Your money: ₹${(c.amount || 0).toLocaleString('en-IN')}. Compensation: ${r.daysLate} day${r.daysLate > 1 ? 's' : ''} past the deadline (${r.deadline}) × ₹100.`
+      : `The bank has until ${r.deadline} to return it. After that it owes ₹100 a day.` }),
+    el('div', { className: 'muted', textContent: r.rule }),
+    c.source ? el('a', { href: c.source.url, target: '_blank', rel: 'noopener', textContent: `Source: ${c.source.ref}`, className: 'muted' }) : null);
+}
+
+// What the company promised on the call, from the transcript, sealed.
+function promiseCard(c) {
+  const p = c.promises.at(-1);
+  const hear = el('button', { className: 'ghost small', textContent: '🔊 Hear it in my language', onclick: async () => {
+    try { new Audio(URL.createObjectURL(await post(`/api/case/${c.id}/hear`))).play(); } catch (e) { say(e.message); }
+  } });
+  const show = el('button', { className: 'ghost small', textContent: 'Show transcript', onclick: async () => {
+    try {
+      const t = await api(`/api/case/${c.id}/transcript`);
+      d.querySelector('pre')?.remove();
+      d.append(el('pre', { textContent: t.transcripts.at(-1) || '(empty)' }));
+    } catch (e) { say(e.message); }
+  } });
+  const d = el('div', { className: 'promise' },
+    el('b', { textContent: p.reference ? `They promised · Ref ${p.reference}` : 'Call result' }),
+    el('div', { className: 'muted', textContent: [p.amount ? `₹${p.amount.toLocaleString('en-IN')}` : null, p.days ? `within ${p.days} day${p.days > 1 ? 's' : ''}` : null, p.at ? `on ${p.at.slice(0, 10)}` : null].filter(Boolean).join(' · ') }),
+    p.quote ? el('q', { textContent: p.quote }) : null,
+    el('div', { className: 'seal' + (c.sealsOK === false ? ' bad' : ''), textContent: c.sealsOK === false ? '⚠ Record changed after sealing' : `🔒 Sealed from the call transcript · ${p.hash.slice(0, 12)}` }),
+    c.calls.some((k) => k.sample) ? el('div', { className: 'muted', textContent: 'Sample case: this is the recording of a real test call.' }) : null,
+    el('div', { className: 'row' }, hear, show));
   return d;
 }
 

@@ -3,11 +3,16 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
-import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual, randomBytes, createHash } from 'node:crypto';
 import { Ledger, storeFromEnv } from './lib/ledger.mjs';
 import { buildCase, planText, callVariables, mask } from './lib/case.mjs';
 import { letter, nextStep, briefing } from './lib/letter.mjs';
 import * as push from './lib/push.mjs';
+import { owed, SOURCE } from './lib/rights.mjs';
+import { transcriptText, extractPromise, seal, verifySeals, promiseText } from './lib/promise.mjs';
+import SAMPLE from './demo/sample-case.json' with { type: 'json' };
+// The recording of a real test call, replayed by the sample case. Absent until one is recorded.
+const RECORDED = await import('./demo/call-transcript.json', { with: { type: 'json' } }).then((m) => m.default, () => null);
 
 const ROOT = import.meta.dirname;
 const FAKE = process.env.CHASER_FAKE === '1' || !process.env.SARVAM_API_KEY;
@@ -24,6 +29,10 @@ const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => c
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
 const MAX_BODY = 6 * 1024 * 1024;
 const LANGS = ['hi-IN', 'bn-IN', 'ta-IN', 'te-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'gu-IN', 'pa-IN', 'od-IN', 'en-IN'];
+// Languages the voice agent can open a call in (Sarvam's names). The company's language, not the user's.
+const CALL_LANGS = ['English', 'Hindi', 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Bengali', 'Gujarati', 'Punjabi', 'Odia'];
+const ORIGIN = (process.env.CHASER_ORIGIN || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/$/, '');
+const sha = (x) => createHash('sha256').update(x).digest('hex');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
 // ---------- background work ----------
@@ -50,7 +59,7 @@ async function local(text, l) {
 export async function notify(c, title, body, tag) {
   const l = lang(c?.language);
   const msg = { title: await local(title, l), body: await local(body, l), tag: tag || c?.id || 'chaser', url: c ? `/?case=${c.id}` : '/' };
-  for (const sub of await ledger.subs()) if ((await push.send(sub, msg)) === 'gone') await ledger.dropSub(sub.endpoint);
+  for (const sub of await ledger.subs(c?.owner || '')) if ((await push.send(sub, msg)) === 'gone') await ledger.dropSub(c?.owner || '', sub.endpoint);
 }
 
 // What the user is asked to allow before a call. Lists exactly what will be said.
@@ -63,24 +72,28 @@ function callRequest(c, action) {
       `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}${action === 'follow_up_call' ? ` and ask about reference ${c.refs.at(-1) || '(none yet)'}` : ''}`,
       `Say: ${v.problem || 'the problem with your bill'}`,
       `Ask for a ${v.ask}${v.amount ? ' of ₹' + Number(v.amount).toLocaleString('en-IN') : ''}${v.account_last4 ? ', account ending ' + v.account_last4 : ''}`,
+      ...(c.rights?.compensation ? [`Ask for ₹${c.rights.compensation.toLocaleString('en-IN')} compensation under RBI rules (${c.rights.daysLate} day${c.rights.daysLate > 1 ? 's' : ''} late × ₹100)`] : []),
+      `Speak ${c.callLanguage || 'English'} on the call`,
       'Save the reference number and the promised date',
     ],
     never: 'It will not share any OTP, password or card number, and will not agree to pay anything.',
   };
 }
 
-async function readAndPlan(id, bill) {
+async function readAndPlan(id, bill, givenText = '') {
   let c = await ledger.get(id);
   try {
-    const billText = bill ? await ai.readDocument(bill.data, bill.type, bill.name) : '';
+    const billText = givenText || (bill ? await ai.readDocument(bill.data, bill.type, bill.name) : '');
     const english = c.language === 'en-IN' ? c.said : await ai.translate(c.said, 'en-IN', c.language).catch(() => c.said);
-    const built = await buildCase({ said: `${c.said}\n(English: ${english})`, billText }, ai);
+    const built = await buildCase({ said: `${c.said}\n(English: ${english})`, billText, today: today() }, ai);
     if (built.kind === 'other') {
       await ledger.update(id, { problem: 'Not a bill problem' }, 'not a bill problem');
       await ledger.move(id, 'failed', 'not a wrong charge or refund');
-      return notify(c, 'Chaser can\'t take this one', 'For now Chaser only chases wrong charges and stuck refunds on a bill.');
+      return notify(c, 'Chaser can\'t take this one', 'For now Chaser only chases wrong charges, stuck refunds and failed payments.');
     }
-    c = await ledger.update(id, { ...built, billText: billText.slice(0, 6000) }, 'plan made');
+    // Failed payment: code works out the RBI deadline and the compensation now due.
+    const rights = built.kind === 'failed_payment' ? owed({ kind: built.paymentType, txnDate: built.txnDate, today: today() }) : null;
+    c = await ledger.update(id, { ...built, rights, billText: billText.slice(0, 6000) }, rights ? `rights checked: ₹${rights.compensation} due` : 'plan made');
     await ledger.move(id, 'draft', 'plan ready');
     if (c.missing?.length) return notify(c, 'One question before Chaser can call', c.missing[0]);
     c = await ledger.askPermission(id, callRequest(c, 'call'));
@@ -100,28 +113,73 @@ async function placeCall(id) {
   let c = await ledger.get(id);
   const follow = c.status === 'follow_up';
   try {
+    if (c.demo) return demoCall(id);
     if (!ALLOW.includes(c.careNumber)) throw Object.assign(new Error('number not on the allowlist'), { code: 'not_allowed' });
     if (await callsToday() >= MAX_CALLS_PER_DAY) throw Object.assign(new Error('daily call limit reached'), { code: 'limit' });
-    const r = await ai.startCall({ phone: c.careNumber, variables: { ...callVariables(c), case_id: id, previous_reference: c.refs.at(-1) || '', is_follow_up: follow ? 'yes' : 'no' } });
-    await ledger.addCall(id, { phone: maskPhone(c.careNumber), attempt: r.attempt_id || null, follow_up: follow });
+    // A fresh secret per call: the webhook must send it back, so nobody else can post a fake outcome.
+    const secret = randomBytes(16).toString('hex');
+    const webhook = ORIGIN ? { url: `${ORIGIN}/api/agent/webhook`, metadata: { case_id: id, secret } } : null;
+    const r = await ai.startCall({
+      phone: c.careNumber, webhook, language: c.callLanguage || 'English',
+      variables: { ...callVariables(c), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none' },
+    });
+    await ledger.addCall(id, { phone: maskPhone(c.careNumber), attempt: r.attempt_id || null, follow_up: follow, webhook: !!webhook, secretHash: webhook ? sha(secret) : null });
     c = await ledger.move(id, 'called', follow ? 'follow-up call started' : 'call started');
     return notify(c, 'Chaser is on the call', `Calling ${c.biller || 'customer care'} now. You don't need to do anything.`);
   } catch (e) {
     await ledger.update(id, { lastError: e.message.slice(0, 200) }, 'call failed');
     c = await ledger.askPermission(id, callRequest(c, follow ? 'follow_up_call' : 'call'));
-    return notify(c, 'The call didn\'t start', `${e.code === 'not_allowed' ? 'That number is not on the test list.' : e.code === 'limit' ? 'Daily call limit reached.' : 'Something went wrong.'} Allow Chaser to try again later?`);
+    return notify(c, 'The call didn\'t start', `${e.code === 'not_allowed' ? 'That number is not on the test list.' : e.code === 'limit' ? 'Daily call limit reached.' : e.code === 'no_sample' ? 'The sample call is not ready yet.' : 'Something went wrong.'} Allow Chaser to try again later?`);
   }
 }
 
 // Optional: one short call to the user with the result. Off unless they chose it in settings.
 export async function reportCall(c, summary) {
-  const st = await ledger.settings();
+  const st = await ledger.settings(c.owner || '');
   if (st.callBack !== 'result' || !st.myNumber || !ALLOW.includes(st.myNumber)) return false;
   try {
     await ai.startCall({ phone: st.myNumber, variables: { mode: 'report', summary: await local(summary, lang(c.language)), case_id: c.id } });
     await ledger.update(c.id, {}, 'result call to user');
     return true;
   } catch (e) { console.error('report call failed', e.message); return false; }
+}
+
+// After a call: read the transcript, keep only the promise the transcript supports, seal it,
+// and move the case on. Used by the Sarvam webhook and by the sample case.
+export async function callOutcome(id, { status, transcript, toolRef }) {
+  let c = await ledger.get(id);
+  if (!c) return null;
+  if (status && status !== 'connected') {
+    await ledger.update(id, { lastError: `call ${status}` }, `call not answered (${status})`);
+    if (c.status === 'called') { await ledger.move(id, 'follow_up', `call ${status}`); c = await ledger.askPermission(id, callRequest(await ledger.get(id), 'follow_up_call')); }
+    return notify(c, 'The call did not connect', `Customer care ${status === 'busy' ? 'was busy' : 'did not answer'}. Allow Chaser to try again?`);
+  }
+  const text = transcriptText(transcript);
+  const found = await extractPromise(text, ai).catch(() => ({ reference: null, amount: null, days: null, quote: null, outcome: 'unclear' }));
+  // A reference the agent saved during the call counts only if the transcript has it too.
+  if (!found.reference && toolRef && text.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(String(toolRef).toUpperCase().replace(/[^A-Z0-9]/g, ''))) { found.reference = toolRef; found.outcome = 'registered'; }
+  const sealed = seal({ ...found, at: new Date().toISOString() }, text, c.promises?.at(-1)?.hash || '');
+  c = await ledger.addPromise(id, sealed, text);
+  if (found.reference) {
+    c = await ledger.addRef(id, found.reference, found.days || 3);
+  } else if (c.status === 'called') {
+    await ledger.move(id, 'follow_up', 'no reference number on the call');
+    c = await ledger.askPermission(id, callRequest(await ledger.get(id), 'follow_up_call'));
+  }
+  const sentence = promiseText(found, c);
+  later(() => reportCall(c, sentence));
+  return notify(c, found.reference ? 'Complaint registered' : 'Call finished', sentence);
+}
+
+// The sample case: same pipeline as a real call, but replays the recorded transcript of a real
+// test call instead of dialling (judges can't add their number to the test list).
+async function demoCall(id) {
+  const rec = RECORDED;
+  if (!rec) throw Object.assign(new Error('the sample call recording is not available yet'), { code: 'no_sample' });
+  await ledger.addCall(id, { phone: 'sample', attempt: 'recorded-call', follow_up: false, sample: true });
+  const c = await ledger.move(id, 'called', 'sample call: replaying the recording of a real test call');
+  await notify(c, 'Chaser is on the call', 'Sample case: replaying a real recorded call.');
+  return callOutcome(id, { status: 'connected', transcript: rec.transcript });
 }
 
 // Wakes cases whose promised date has come and asks permission to call again.
@@ -151,9 +209,22 @@ async function readJSON(req) {
 }
 
 const publicCase = (c) => {
-  const { billText, careNumber, ...rest } = c;
-  return { ...rest, careNumber: maskPhone(careNumber), account: c.account ? mask(c.account) : null, nextStep: nextStep(c), plan: c.status === 'reading' ? null : planText(c) };
+  const { billText, careNumber, owner, transcripts, ...rest } = c;
+  const calls = (c.calls || []).map(({ secretHash, ...k }) => k);
+  return {
+    ...rest, calls, careNumber: c.demo ? 'sample' : maskPhone(careNumber), account: c.account ? mask(c.account) : null,
+    nextStep: nextStep(c), plan: c.status === 'reading' ? null : planText(c),
+    sealsOK: c.promises?.length ? verifySeals(c.promises, transcripts) === -1 : null,
+    source: c.rights ? SOURCE : undefined,
+  };
 };
+
+// Each phone keeps a random owner id; it sees and acts on its own cases only.
+function ownerOf(req) {
+  const o = String(req.headers['x-chaser-owner'] || '');
+  if (!/^[a-f0-9]{32}$/.test(o)) throw Object.assign(new Error('Open Chaser from its page.'), { status: 401 });
+  return o;
+}
 
 function tokenOK(req, want) {
   const got = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
@@ -161,9 +232,9 @@ function tokenOK(req, want) {
   return timingSafeEqual(Buffer.from(got), Buffer.from(want));
 }
 
-async function caseAction(id, action, body, res) {
+async function caseAction(id, action, body, res, owner) {
   let c = await ledger.get(id);
-  if (!c) return send(res, 404, { error: 'No such case' });
+  if (!c || c.owner !== owner) return send(res, 404, { error: 'No such case' });
 
   switch (action) {
     case 'allow': {
@@ -196,6 +267,13 @@ async function caseAction(id, action, body, res) {
     case 'escalate': return send(res, 200, { case: publicCase(await ledger.move(id, 'escalated', 'user chose to escalate')) });
     case 'drop': return send(res, 200, { case: publicCase(await ledger.move(id, 'dropped', String(body.note || '').slice(0, 200))) });
     case 'erase': await ledger.erase(id); return send(res, 200, { erased: true });
+    case 'transcript': return send(res, 200, { transcripts: c.transcripts || [], promises: c.promises || [], sealsOK: c.promises?.length ? verifySeals(c.promises, c.transcripts) === -1 : null });
+    case 'hear': {
+      const p = c.promises?.at(-1);
+      if (!p) return send(res, 404, { error: 'No call result yet.' });
+      const text = await local(promiseText(p, c), lang(c.language));
+      return send(res, 200, await ai.speak(text.slice(0, 2500), lang(c.language)), 'audio/mpeg');
+    }
   }
   return send(res, 404, { error: 'Not found' });
 }
@@ -206,8 +284,9 @@ export async function handle(req, res) {
   try {
     if (p === '/api/status') return send(res, 200, { fake: FAKE, calls: !!process.env.SARVAM_APP_ID, push: push.configured(), allowlist: ALLOW.length, store: ledger.store.kind });
 
-    if (p === '/api/settings' && req.method === 'GET') { const st = await ledger.settings(); return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) }); }
+    if (p === '/api/settings' && req.method === 'GET') { const st = await ledger.settings(ownerOf(req)); return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) }); }
     if (p === '/api/settings' && req.method === 'POST') {
+      const owner = ownerOf(req);
       const { callBack, myNumber } = await readJSON(req);
       const next = {};
       if (['never', 'result'].includes(callBack)) next.callBack = callBack;
@@ -216,16 +295,18 @@ export async function handle(req, res) {
         if (n && !ALLOW.includes(n)) return send(res, 403, { error: 'During the test, your number must be on the test list too.' });
         next.myNumber = n;
       }
-      if ((next.callBack || (await ledger.settings()).callBack) === 'result' && !(next.myNumber ?? (await ledger.settings()).myNumber)) return send(res, 400, { error: 'Add your number to get a call.' });
-      const st = await ledger.setSettings(next);
+      const cur = await ledger.settings(owner);
+      if ((next.callBack || cur.callBack) === 'result' && !(next.myNumber ?? cur.myNumber)) return send(res, 400, { error: 'Add your number to get a call.' });
+      const st = await ledger.setSettings(owner, next);
       return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) });
     }
 
     if (p === '/api/push/key') return send(res, 200, { key: process.env.VAPID_PUBLIC_KEY || null });
     if (p === '/api/push/subscribe' && req.method === 'POST') {
+      const owner = ownerOf(req);
       const sub = await readJSON(req);
       if (!/^https:\/\//.test(sub.endpoint || '') || !sub.keys?.p256dh || !sub.keys?.auth) return send(res, 400, { error: 'Bad subscription' });
-      await ledger.addSub({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } });
+      await ledger.addSub(owner, { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } });
       return send(res, 200, { ok: true });
     }
 
@@ -237,15 +318,29 @@ export async function handle(req, res) {
 
     // Hand Chaser a task. Returns at once; reading the bill and planning happen in the background.
     if (p === '/api/tasks' && req.method === 'POST') {
-      const { said, language, careNumber, bill } = await readJSON(req);
+      const owner = ownerOf(req);
+      const { said, language, careNumber, bill, callLanguage } = await readJSON(req);
       if (!said || typeof said !== 'string' || !said.trim()) return send(res, 400, { error: 'Tell Chaser what went wrong first.' });
       const number = cleanPhone(careNumber);
       if (!ALLOW.includes(number)) return send(res, 403, { error: 'During the test, Chaser only calls numbers on its test list.' });
       const file = bill?.data ? { data: Buffer.from(String(bill.data), 'base64'), type: String(bill.type || 'image/jpeg'), name: String(bill.name || 'bill').replace(/[^\w.\-]/g, '_').slice(0, 80) } : null;
-      const c = await ledger.create({ said: said.slice(0, 1000), language: lang(language), careNumber: number, status: 'reading' });
+      const c = await ledger.create({ owner, said: said.slice(0, 1000), language: lang(language), callLanguage: CALL_LANGS.includes(callLanguage) ? callLanguage : 'English', careNumber: number, status: 'reading' });
       await ledger.change((d) => { d.cases[c.id].status = 'reading'; d.cases[c.id].events.push({ at: new Date().toISOString(), what: 'reading' }); });
       later(() => readAndPlan(c.id, file));
       return send(res, 202, { case: publicCase(await ledger.get(c.id)), message: 'Got it. Chaser is working on it. You can close the app; you\'ll get a notification.' });
+    }
+
+    // The sample case: a failed UPI payment, read and planned for real, with the call replayed from a recording.
+    if (p === '/api/sample' && req.method === 'POST') {
+      const owner = ownerOf(req);
+      const { language } = await readJSON(req);
+      const l = lang(language);
+      const s = SAMPLE;
+      const said = s.said[l] || s.said['en-IN'];
+      const c = await ledger.create({ owner, demo: true, said, language: l, callLanguage: s.callLanguage, careNumber: '', status: 'reading' });
+      await ledger.change((d) => { d.cases[c.id].status = 'reading'; d.cases[c.id].events.push({ at: new Date().toISOString(), what: 'reading', note: 'sample case' }); });
+      later(() => readAndPlan(c.id, null, s.sms));
+      return send(res, 202, { case: publicCase(await ledger.get(c.id)), message: 'Sample case started. Chaser is reading the bank SMS.' });
     }
 
     if (p === '/api/speak' && req.method === 'POST') {
@@ -255,14 +350,15 @@ export async function handle(req, res) {
     }
 
     if (p === '/api/cases' && req.method === 'GET') {
-      const cases = await ledger.list();
+      const cases = await ledger.list(ownerOf(req));
       return send(res, 200, { cases: cases.map(publicCase) });
     }
 
     if (p === '/api/briefing' && req.method === 'POST') {
+      const owner = ownerOf(req);
       const { language } = await readJSON(req);
       await followUps();
-      const text = briefing(await ledger.list(), today());
+      const text = briefing(await ledger.list(owner), today());
       return send(res, 200, { text, local: await local(text, lang(language)) });
     }
 
@@ -273,7 +369,7 @@ export async function handle(req, res) {
     }
 
     const m = p.match(/^\/api\/case\/([a-f0-9]{8})\/([a-z]+)$/);
-    if (m && req.method === 'POST') return await caseAction(m[1], m[2], await readJSON(req), res);
+    if (m && (req.method === 'POST' || (req.method === 'GET' && m[2] === 'transcript'))) return await caseAction(m[1], m[2], req.method === 'POST' ? await readJSON(req) : {}, res, ownerOf(req));
 
     // Tools the Sarvam voice agent calls (docs/AGENT.md). Both need CHASER_TOOL_TOKEN.
     if ((p === '/api/agent/reference' || p === '/api/agent/call-ended') && req.method === 'POST') {
@@ -282,11 +378,20 @@ export async function handle(req, res) {
       let c = await ledger.get(String(case_id || ''));
       if (!c) return send(res, 404, { error: 'no case' });
       const ref = String(reference || '').trim().slice(0, 40);
+      if (ref && c.calls.at(-1)?.webhook) {
+        await ledger.update(c.id, { toolRef: ref, toolDays: Number(days) || null }, `agent heard reference ${ref}`);
+        return send(res, 200, { saved: true, message: 'Reference noted.' });
+      }
       if (ref) {
         c = await ledger.addRef(c.id, ref, days);
         later(() => notify(c, 'Complaint registered', `Reference ${ref}. Chaser will check back on ${c.due}.`));
         later(() => reportCall(c, `Your complaint with ${c.biller || 'the company'} is registered. The reference number is ${ref}. I will check back on ${c.due}.`));
         return send(res, 200, { saved: true, message: 'Reference saved.' });
+      }
+      // When Sarvam will send the full outcome to the webhook, that is what closes the call.
+      if (p === '/api/agent/call-ended' && c.calls.at(-1)?.webhook) {
+        await ledger.update(c.id, {}, 'agent says the call ended');
+        return send(res, 200, { saved: false, message: 'Noted; waiting for the call outcome.' });
       }
       if (p === '/api/agent/call-ended' && c.status === 'called') {
         await ledger.move(c.id, 'follow_up', 'call ended without a reference number');
@@ -295,6 +400,19 @@ export async function handle(req, res) {
         return send(res, 200, { saved: false, message: 'No reference; follow-up asked.' });
       }
       return send(res, 400, { error: 'reference missing' });
+    }
+
+    // Sarvam posts here when a call ends: status, transcript and the metadata we sent (case id + secret).
+    if (p === '/api/agent/webhook' && req.method === 'POST') {
+      const b = await readJSON(req);
+      const meta = b.webhook_config?.metadata || b.metadata || {};
+      const c = await ledger.get(String(meta.case_id || ''));
+      const call = c?.calls.at(-1);
+      if (!c || !call?.secretHash || !meta.secret || sha(String(meta.secret)) !== call.secretHash) return send(res, 401, { error: 'unauthorized' });
+      if (c.promises?.some((x) => x.attempt === b.attempt_id) || c.status !== 'called') return send(res, 200, { ok: true, duplicate: true });
+      await ledger.update(c.id, { lastCall: { attempt: b.attempt_id || null, status: b.status || null, duration: b.duration ?? null } }, `call outcome: ${b.status || 'unknown'}`);
+      later(() => callOutcome(c.id, { status: b.status || 'connected', transcript: b.interaction_transcript, toolRef: c.toolRef }));
+      return send(res, 200, { ok: true });
     }
 
     if (req.method === 'GET' && !p.startsWith('/api/')) {

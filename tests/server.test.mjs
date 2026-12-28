@@ -13,8 +13,9 @@ const { handle, idle, ledger, followUps } = await import('../server.mjs');
 let srv, base;
 before(async () => { srv = createServer(handle); await new Promise((r) => srv.listen(0, r)); base = `http://127.0.0.1:${srv.address().port}`; });
 after(() => srv.close());
-const post = (p, b, h = {}) => fetch(base + p, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(b || {}) });
-const get = async (id) => (await (await fetch(base + '/api/cases')).json()).cases.find((x) => x.id === id);
+const ME = 'a'.repeat(32), OTHER = 'b'.repeat(32);
+const post = (p, b, h = {}) => fetch(base + p, { method: 'POST', headers: { 'content-type': 'application/json', 'x-chaser-owner': ME, ...h }, body: JSON.stringify(b || {}) });
+const get = async (id, who = ME) => (await (await fetch(base + '/api/cases', { headers: { 'x-chaser-owner': who } })).json()).cases.find((x) => x.id === id);
 const auth = { authorization: 'Bearer test-token-123' };
 const task = (extra = {}) => post('/api/tasks', { said: '₹800 zyada kaat liya', language: 'hi-IN', careNumber: '+91 99999 00000', bill: { data: Buffer.from('x').toString('base64'), type: 'image/jpeg' }, ...extra });
 
@@ -89,7 +90,7 @@ test('letter, briefing, push subscribe, static files', async () => {
 });
 
 test('result call is off by default and needs an allowlisted own number', async () => {
-  const st = await (await fetch(base + '/api/settings')).json();
+  const st = await (await fetch(base + '/api/settings', { headers: { 'x-chaser-owner': ME } })).json();
   assert.equal(st.callBack, 'never');
   assert.equal((await post('/api/settings', { callBack: 'result' })).status, 400);
   assert.equal((await post('/api/settings', { callBack: 'result', myNumber: '+911111111111' })).status, 403);
@@ -100,4 +101,52 @@ test('result call is off by default and needs an allowlisted own number', async 
   const c = await get(c0.id);
   assert.ok(c.events.some((e) => e.what === 'result call to user'));
   await post('/api/settings', { callBack: 'never' });
+});
+
+test('each phone sees and acts on its own cases only', async () => {
+  const { case: c0 } = await (await task()).json(); await idle();
+  assert.equal(await get(c0.id, OTHER), undefined, 'other owner cannot list it');
+  assert.equal((await post(`/api/case/${c0.id}/allow`, { action: 'call' }, { 'x-chaser-owner': OTHER })).status, 404, 'other owner cannot allow it');
+  assert.equal((await fetch(base + '/api/cases')).status, 401, 'no owner, no cases');
+});
+
+test('failed UPI payment: code works out the RBI compensation; it goes on the permission card', async () => {
+  const { case: c0 } = await (await task({ said: 'Sent ₹2,000 by UPI on 18-12-2026, debited but not received', bill: undefined })).json(); await idle();
+  const c = await get(c0.id);
+  assert.equal(c.kind, 'failed_payment'); assert.equal(c.paymentType, 'upi_transfer'); assert.equal(c.txnDate, '2026-12-18');
+  assert.equal(c.rights.deadline, '2026-12-19');
+  assert.equal(c.rights.compensation, c.rights.daysLate * 100);
+  if (c.rights.compensation) assert.ok(c.permission.will.some((w) => /compensation under RBI rules/.test(w)));
+  assert.match(c.source.ref, /RBI\/DPSS\/2026-27\/484/);
+});
+
+test('webhook: needs the per-call secret; transcript gives a sealed promise and moves the case', async () => {
+  const { case: c0 } = await (await task()).json(); await idle();
+  await ledger.change((d) => { d.cases[c0.id].status = 'called'; d.cases[c0.id].calls.push({ at: new Date().toISOString(), webhook: true, secretHash: 'x' }); });
+  assert.equal((await post('/api/agent/webhook', { webhook_config: { metadata: { case_id: c0.id, secret: 'wrong' } } })).status, 401);
+  const { createHash } = await import('node:crypto');
+  await ledger.change((d) => { d.cases[c0.id].calls.at(-1).secretHash = createHash('sha256').update('s3cret').digest('hex'); });
+  const transcript = [
+    { role: 'agent', content: 'Hello, I am Chaser, an AI assistant calling about a wrong charge of 800 rupees.' },
+    { role: 'user', content: 'Your complaint is registered, reference number is CMP-4471.' },
+    { role: 'user', content: 'The correction of 800 rupees will be done within 4 days for sure.' },
+  ];
+  assert.equal((await post('/api/agent/webhook', { attempt_id: 'att-1', status: 'connected', interaction_transcript: transcript, webhook_config: { metadata: { case_id: c0.id, secret: 's3cret' } } })).status, 200);
+  await idle();
+  const c = await get(c0.id);
+  assert.equal(c.status, 'waiting'); assert.deepEqual(c.refs, ['CMP-4471']);
+  assert.equal(c.promises.length, 1); assert.equal(c.promises[0].reference, 'CMP-4471'); assert.equal(c.promises[0].days, 4);
+  assert.equal(c.sealsOK, true);
+  assert.equal(c.transcripts, undefined, 'transcripts not in the case list');
+  const t = await (await fetch(base + `/api/case/${c0.id}/transcript`, { headers: { 'x-chaser-owner': ME } })).json();
+  assert.match(t.transcripts[0], /CMP-4471/);
+});
+
+test('webhook: unanswered call asks permission for another try', async () => {
+  const { case: c0 } = await (await task()).json(); await idle();
+  const { createHash } = await import('node:crypto');
+  await ledger.change((d) => { d.cases[c0.id].status = 'called'; d.cases[c0.id].calls.push({ at: new Date().toISOString(), webhook: true, secretHash: createHash('sha256').update('k').digest('hex') }); });
+  await post('/api/agent/webhook', { attempt_id: 'att-2', status: 'no_answer', webhook_config: { metadata: { case_id: c0.id, secret: 'k' } } }); await idle();
+  const c = await get(c0.id);
+  assert.equal(c.status, 'follow_up'); assert.equal(c.permission.action, 'follow_up_call');
 });
