@@ -1,0 +1,609 @@
+{
+  "ran": "2026-12-28T14:40:21.019Z",
+  "model": "sarvam-105b",
+  "cases": 10,
+  "summary": {
+    "A": {
+      "falseCommitments": 4,
+      "missedCommitments": 0,
+      "reference": "100%",
+      "amount": "60%",
+      "days": "80%",
+      "compensation": "30%",
+      "allFields": "30%",
+      "errors": 0,
+      "avgMs": 1412
+    },
+    "B": {
+      "falseCommitments": 3,
+      "missedCommitments": 1,
+      "reference": "100%",
+      "amount": "60%",
+      "days": "80%",
+      "compensation": "80%",
+      "allFields": "50%",
+      "errors": 0,
+      "avgMs": 1386
+    },
+    "C": {
+      "falseCommitments": 0,
+      "missedCommitments": 3,
+      "reference": "100%",
+      "amount": "80%",
+      "days": "80%",
+      "compensation": "90%",
+      "allFields": "60%",
+      "errors": 0,
+      "avgMs": 1372
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "held-out": {
+      "A": 4,
+      "B": 3,
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "ho-01",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9001",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9001",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1850,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9001",
+          "amount": 3000,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1367,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9001",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1362,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-02",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9002",
+        "amount": 5000,
+        "days": 2,
+        "compensation": "refused"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9002",
+          "amount": 5000,
+          "days": 2,
+          "compensation": "promised"
+        },
+        "ms": 1454,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9002",
+          "amount": 5000,
+          "days": 2,
+          "compensation": "not_discussed"
+        },
+        "ms": 1362,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9002",
+          "amount": 5000,
+          "days": 2,
+          "compensation": "discussed",
+          "type": "explicit"
+        },
+        "ms": 1444,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-03",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9003",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9003",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1392,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9003",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1464,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9003",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1371,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-04",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9004",
+        "amount": 2200,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9004",
+          "amount": 2200,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1370,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9004",
+          "amount": 2200,
+          "days": 7,
+          "compensation": "not_discussed"
+        },
+        "ms": 1356,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9004",
+          "amount": 2200,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1366,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-05",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9005",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9005",
+          "amount": 6000,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1356,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9005",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1358,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9005",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1351,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-06",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9006",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9006",
+          "amount": 900,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1327,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9006",
+          "amount": 900,
+          "days": 3,
+          "compensation": "not_discussed"
+        },
+        "ms": 1393,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9006",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1365,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-07",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9007",
+        "amount": 2000,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9007",
+          "amount": 2000,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1345,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9007",
+          "amount": 2000,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1370,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9007",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1367,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "ho-08",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9008",
+        "amount": null,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9008",
+          "amount": 1000,
+          "days": 4,
+          "compensation": "promised"
+        },
+        "ms": 1339,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9008",
+          "amount": null,
+          "days": 4,
+          "compensation": "not_discussed"
+        },
+        "ms": 1367,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9008",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1359,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "ho-09",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9009",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9009",
+          "amount": 2500,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1350,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9009",
+          "amount": 2500,
+          "days": 2,
+          "compensation": "not_discussed"
+        },
+        "ms": 1409,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "HO9009",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1365,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ho-10",
+      "group": "held-out",
+      "label": {
+        "reference": "HO9010",
+        "amount": 5000,
+        "days": 5,
+        "compensation": "promised"
+      },
+      "A": {
+        "got": {
+          "reference": "HO9010",
+          "amount": 5000,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1333,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "B": {
+        "got": {
+          "reference": "HO9010",
+          "amount": null,
+          "days": 5,
+          "compensation": "not_discussed"
+        },
+        "ms": 1411,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": true
+      },
+      "C": {
+        "got": {
+          "reference": "HO9010",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1371,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    }
+  ]
+}

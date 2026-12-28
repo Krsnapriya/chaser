@@ -75,3 +75,7 @@ test('spoken reference digits', () => {
   const p = checkPromise({ reference: '4471' }, call('Your ticket is double four seven one.'));
   assert.equal(p.reference, '4471');
 });
+
+test('a written reference is kept as written', () => {
+  assert.equal(checkPromise({ reference: 'M2201' }, call('Ticket M2201.')).reference, 'M2201');
+});
