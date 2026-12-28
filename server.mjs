@@ -9,6 +9,7 @@ import { buildCase, planText, callVariables, mask } from './lib/case.mjs';
 import { letter, nextStep, briefing } from './lib/letter.mjs';
 import * as push from './lib/push.mjs';
 import { owed, SOURCE, todayIST } from './lib/rights.mjs';
+import { reconcile, followUpBrief, receiptsFrom } from './lib/obligations.mjs';
 import { transcriptText, extractPromise, seal, verifySeals, promiseText } from './lib/promise.mjs';
 import SAMPLE from './demo/sample-case.json' with { type: 'json' };
 // The recording of a real test call, replayed by the sample case. Absent until one is recorded.
@@ -74,6 +75,7 @@ async function freshRights(id) {
 
 // What the user is asked to allow before a call. Lists exactly what will be said.
 function callRequest(c, action) {
+  if (action === 'follow_up_call' && c.promises?.length) return followRequest(c);
   const v = callVariables(c);
   return {
     action,
@@ -87,6 +89,35 @@ function callRequest(c, action) {
       'Save the reference number and the promised date',
     ],
     never: 'It will not share any OTP, password or card number, and will not agree to pay anything.',
+  };
+}
+
+// A follow-up asks only for what is still open, and quotes what they said last time.
+function asOf(c) { return c.demo ? (RECORDED?.recordedOn || c.rights?.asOf || today()) : today(); }
+function followRequest(c) {
+  const b = followUpBrief(c, asOf(c));
+  return {
+    action: 'follow_up_call',
+    number: maskPhone(c.careNumber),
+    will: [
+      `${c.demo ? `Call ${c.biller || 'customer care'} (sample case: replays a recorded call)` : `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}`} about reference ${c.refs.at(-1) || '(none yet)'}`,
+      ...(b.text ? [`Say: ${b.text}`] : []),
+      ...(b.principal ? [`Ask for the ₹${b.principal.toLocaleString('en-IN')} still due`] : []),
+      ...(b.compensation ? [`Ask for the ₹${b.compensation.toLocaleString('en-IN')} RBI compensation still due`] : []),
+      `Ask: ${b.questions.join(' ')}`,
+      `Speak ${c.callLanguage || 'English'} on the call`,
+    ],
+    never: 'It will not share any OTP, password or card number, and will not agree to pay anything.',
+  };
+}
+function followVariables(c) {
+  const b = followUpBrief(c, asOf(c));
+  return {
+    problem: `${c.problem}. Follow-up: ${b.text}`.slice(0, 900),
+    amount: String(b.principal || 0),
+    ask: b.principal ? c.ask : 'confirmation of the credit date',
+    compensation: String(b.compensation || 0),
+    rule: b.compensation ? c.rights.rule : '',
   };
 }
 
@@ -131,7 +162,7 @@ async function placeCall(id) {
     const webhook = ORIGIN ? { url: `${ORIGIN}/api/agent/webhook`, metadata: { case_id: id, secret } } : null;
     const r = await ai.startCall({
       phone: c.careNumber, webhook, language: c.callLanguage || 'English',
-      variables: { ...callVariables(c), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none' },
+      variables: { ...callVariables(c), ...(follow && c.promises?.length ? followVariables(c) : {}), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none' },
     });
     await ledger.addCall(id, { phone: maskPhone(c.careNumber), attempt: r.attempt_id || null, follow_up: follow, webhook: !!webhook, secretHash: webhook ? sha(secret) : null });
     c = await ledger.move(id, 'called', follow ? 'follow-up call started' : 'call started');
@@ -227,6 +258,7 @@ const publicCase = (c) => {
     ...rest, calls, careNumber: c.demo ? 'sample' : maskPhone(careNumber), account: c.account ? mask(c.account) : null,
     nextStep: nextStep(c), plan: c.status === 'reading' ? null : planText(c),
     sealsOK: c.promises?.length ? verifySeals(c.promises, transcripts) === -1 : null,
+    reconciliation: reconcile(c, asOf(c)),
     source: c.rights ? SOURCE : undefined,
   };
 };
@@ -275,7 +307,17 @@ async function caseAction(id, action, body, res, owner) {
       const english = letter(c, String(body.name || '').slice(0, 60));
       return send(res, 200, { english, local: c.language === 'en-IN' ? null : await local(english, c.language) });
     }
-    case 'resolve': return send(res, 200, { case: publicCase(await ledger.move(id, 'resolved', 'user confirmed the money arrived')) });
+    case 'resolve': {
+      // You confirm what arrived, per debt. The case closes only when nothing is left open.
+      const got = receiptsFrom(body, c, asOf(c));
+      let n = got.length ? await ledger.addReceipts(id, got) : c;
+      const r = reconcile(n, asOf(c));
+      if (r.resolved || !r.obligations.length) return send(res, 200, { case: publicCase(await ledger.move(id, 'resolved', 'you confirmed every amount arrived')) });
+      if (n.status !== 'follow_up') n = await ledger.move(id, 'follow_up', `still open: ₹${r.open}`);
+      n = await ledger.askPermission(id, followRequest(n));
+      later(() => notify(n, 'Not fully paid yet', `₹${r.open.toLocaleString('en-IN')} is still owed. Allow Chaser to chase only that?`));
+      return send(res, 200, { case: publicCase(n), open: r.open });
+    }
     case 'escalate': return send(res, 200, { case: publicCase(await ledger.move(id, 'escalated', 'user chose to escalate')) });
     case 'drop': return send(res, 200, { case: publicCase(await ledger.move(id, 'dropped', String(body.note || '').slice(0, 200))) });
     case 'erase': await ledger.erase(id); return send(res, 200, { erased: true });

@@ -19,16 +19,16 @@ test('transcript shapes', () => {
 
 test('keeps only what the transcript supports', () => {
   const p = checkPromise({ reference: 'CMP-4471', amount: 2000, days: 3, quote: 'The amount of 2000 rupees will be reversed to the account within 3 working days.', outcome: 'registered' }, text);
-  assert.deepEqual(p, { reference: 'CMP-4471', amount: 2000, days: 3, quote: 'The amount of 2000 rupees will be reversed to the account within 3 working days.', outcome: 'registered' });
+  assert.equal(p.reference, 'CMP-4471'); assert.equal(p.type, 'explicit'); assert.equal(p.amount, 2000); assert.equal(p.amountRole, 'promised');
+  assert.equal(p.days, 3); assert.equal(p.dayType, 'working'); assert.equal(p.outcome, 'registered');
 });
 
-test('drops invented facts', () => {
+test('drops invented facts; uses the company\'s own sentence instead', () => {
   const p = checkPromise({ reference: 'CMP-9999', amount: 2900, days: 2, quote: 'We will pay you 2900 rupees and a bonus tomorrow for sure.', outcome: 'registered' }, text);
   assert.equal(p.reference, null);
-  assert.equal(p.amount, null);
-  assert.equal(p.quote, null);
-  assert.equal(p.days, null);
-  assert.equal(p.outcome, 'registered'); // model's word kept only as a label; no reference means no follow-up date
+  assert.notEqual(p.amount, 2900);
+  assert.notEqual(p.days, 2);
+  assert.match(p.quote, /will be reversed/);
 });
 
 test('seals detect a changed promise or transcript', () => {
@@ -40,7 +40,7 @@ test('seals detect a changed promise or transcript', () => {
 });
 
 test('plain sentence', () => {
-  assert.match(promiseText({ reference: 'CMP-4471', amount: 2000, days: 3, quote: null, outcome: 'registered' }, { biller: 'Sunrise Bank' }), /Sunrise Bank registered your complaint\. Reference CMP-4471\. They agreed to ₹2,000\. They promised it within 3 days\./);
+  assert.match(promiseText({ reference: 'CMP-4471', amount: 2000, days: 3, quote: null, outcome: 'registered' }, { biller: 'Sunrise Bank' }), /Sunrise Bank registered your complaint\. Reference CMP-4471\. Amount committed: ₹2,000\. Promised within 3 days\./);
 });
 
 test('Chaser\'s own words never count as the company\'s promise', () => {
@@ -51,8 +51,8 @@ test('Chaser\'s own words never count as the company\'s promise', () => {
   const p = checkPromise({ reference: '4471', amount: 900, days: 5, quote: 'Please also register compensation of 900 rupees, which is due for the delay as per RBI rules today.' }, t);
   assert.equal(p.reference, '4471', 'spoken digits match');
   assert.equal(p.amount, null, 'Chaser asked for 900; company never agreed');
-  assert.equal(p.quote, null, 'Chaser\'s words are not a company quote');
+  assert.ok(!/compensation/.test(p.quote || ''), 'Chaser\'s words are not a company quote');
   const q = checkPromise({ reference: '4471', days: 5, quote: 'Money will be credited within 3 days to your account.' }, t);
-  assert.equal(q.days, null, '5 is not in their promise');
+  assert.equal(q.days, 3, 'days come from their sentence, not the model');
   assert.equal(checkPromise({ reference: '4471', days: 3, quote: 'Money will be credited within 3 days to your account.' }, t).days, 3);
 });

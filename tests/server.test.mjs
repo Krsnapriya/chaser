@@ -157,3 +157,31 @@ test('webhook: unanswered call asks permission for another try', async () => {
   const c = await get(c0.id);
   assert.equal(c.status, 'follow_up'); assert.equal(c.permission.action, 'follow_up_call');
 });
+
+test('money back but compensation refused: the case stays open and the follow-up chases only ₹ compensation', async () => {
+  const { case: c0 } = await (await task({ said: 'ATM did not give cash on 20-12-2026 but ₹5,000 was debited', bill: undefined })).json(); await idle();
+  const { createHash } = await import('node:crypto');
+  await ledger.change((d) => { d.cases[c0.id].status = 'called'; d.cases[c0.id].calls.push({ at: new Date().toISOString(), webhook: true, secretHash: createHash('sha256').update('z').digest('hex') }); });
+  const transcript = [
+    { role: 'agent', content: 'I am Chaser, an AI assistant. Please also register compensation under RBI rules.' },
+    { role: 'user', content: 'Complaint registered, reference ATM-7781.' },
+    { role: 'user', content: 'Your 5000 rupees will be reversed within 3 days to the account.' },
+    { role: 'user', content: 'We cannot give any compensation on this.' },
+  ];
+  await post('/api/agent/webhook', { attempt_id: 'att-9', status: 'connected', interaction_transcript: transcript, webhook_config: { metadata: { case_id: c0.id, secret: 'z' } } }); await idle();
+  let c = await get(c0.id);
+  assert.equal(c.status, 'waiting'); assert.equal(c.promises[0].compensation, 'refused'); assert.equal(c.promises[0].type, 'explicit');
+  const comp = c.reconciliation.obligations.find((o) => o.part === 'compensation');
+  assert.ok(comp.open > 0);
+  // Over-reporting is refused.
+  assert.equal((await post(`/api/case/${c0.id}/resolve`, { principal: 9000 })).status, 400);
+  const r = await (await post(`/api/case/${c0.id}/resolve`, { principal: 5000 })).json(); await idle();
+  c = await get(c0.id);
+  assert.equal(c.status, 'follow_up'); assert.equal(r.open, comp.open);
+  assert.equal(c.permission.action, 'follow_up_call');
+  assert.ok(c.permission.will.some((w) => /RBI compensation still due/.test(w)));
+  assert.ok(!c.permission.will.some((w) => /₹5,000 still due/.test(w)), 'principal is not chased again');
+  assert.ok(c.permission.will.some((w) => /your colleague said: "Your 5000 rupees will be reversed/.test(w)));
+  await post(`/api/case/${c0.id}/resolve`, { principal: 0, compensation: comp.open }); await idle();
+  assert.equal((await get(c0.id)).status, 'resolved');
+});

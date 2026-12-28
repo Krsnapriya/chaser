@@ -1,0 +1,77 @@
+// The hard cases: what customer care says must not be read as more than it is.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkPromise, transcriptText } from '../lib/promise.mjs';
+
+const call = (...company) => transcriptText([
+  { role: 'agent', content: 'I am Chaser, an AI assistant calling for the customer. Please also register compensation of 300 rupees under RBI rules.' },
+  ...company.map((content) => ({ role: 'user', content })),
+]);
+// The model is assumed to be wrong in the worst way: it claims a firm promise of the amount it sees.
+const greedy = (amount, days, quote) => ({ reference: 'CMP4471', amount, days, quote, outcome: 'registered' });
+
+test('"We cannot refund ₹800" is a refusal, not an agreement', () => {
+  const p = checkPromise(greedy(800, null, 'We cannot refund ₹800 for this transaction.'), call('Ticket CMP4471.', 'We cannot refund ₹800 for this transaction.'));
+  assert.equal(p.type, 'refusal'); assert.equal(p.amount, null); assert.deepEqual(p.refusedAmounts, [800]); assert.equal(p.outcome, 'registered');
+});
+
+test('"We will try to refund ₹800 in 3 days" is tentative: no amount, no date', () => {
+  const p = checkPromise(greedy(800, 3, 'We will try to refund ₹800 in 3 days to your account.'), call('Ticket CMP4471.', 'We will try to refund ₹800 in 3 days to your account.'));
+  assert.equal(p.type, 'tentative'); assert.equal(p.amount, null); assert.equal(p.days, null); assert.equal(p.indicativeDays, 3);
+});
+
+test('"original debit ₹5,000, but only ₹500 is refundable": a ₹500 partial offer, never ₹5,000', () => {
+  const p = checkPromise(greedy(5000, null, 'Your original debit was ₹5,000, but only ₹500 is refundable.'), call('Ticket CMP4471.', 'Your original debit was ₹5,000, but only ₹500 is refundable.'));
+  assert.equal(p.type, 'partial'); assert.notEqual(p.amount, 5000); assert.equal(p.amount, 500); assert.equal(p.amountRole, 'offered'); assert.deepEqual(p.offeredAmounts, [500]);
+});
+
+test('"The refund has been initiated" is a status update', () => {
+  const p = checkPromise(greedy(2000, 3, 'The refund has been initiated from our side for you.'), call('Ticket CMP4471.', 'The refund has been initiated from our side for you.'));
+  assert.equal(p.type, 'status'); assert.equal(p.amount, null); assert.equal(p.days, null);
+});
+
+test('"Refunds usually take five days" is not a promise', () => {
+  const p = checkPromise(greedy(null, 5, 'Refunds usually take five days to reach the account.'), call('Ticket CMP4471.', 'Refunds usually take five days to reach the account.'));
+  assert.equal(p.type, 'tentative'); assert.equal(p.days, null); assert.equal(p.indicativeDays, 5);
+});
+
+test('"Please allow another seven days" is a new promise that does not erase the old one', () => {
+  const p = checkPromise(greedy(null, 7, 'Please allow another seven days for the credit.'), call('Ticket CMP4471.', 'Please allow another seven days for the credit.'));
+  assert.equal(p.type, 'superseding'); assert.equal(p.days, 7);
+});
+
+test('conditional: "will be credited if verification is complete"', () => {
+  const p = checkPromise(greedy(2000, 3, '2000 rupees will be credited in 3 days if verification is complete.'), call('Ticket CMP4471.', '2000 rupees will be credited in 3 days if verification is complete.'));
+  assert.equal(p.type, 'conditional'); assert.equal(p.amount, null); assert.equal(p.days, null);
+});
+
+test('Chaser\'s own words are never the company\'s: compensation not promised', () => {
+  const p = checkPromise({ reference: 'CMP4471', amount: 300, quote: 'Please also register compensation of 300 rupees under RBI rules.' }, call('Ticket CMP4471.', 'Okay sir.'));
+  assert.equal(p.amount, null); assert.ok(!/compensation/.test(p.quote || '')); assert.equal(p.compensation, 'not_discussed');
+});
+
+test('unlabelled speakers: abstain entirely', () => {
+  const p = checkPromise(greedy(2000, 3, 'I will refund 2000 rupees within 3 days to the account.'), 'Ticket CMP4471. I will refund 2000 rupees within 3 days to the account.');
+  assert.equal(p.reference, null); assert.equal(p.amount, null); assert.equal(p.type, 'unverifiable'); assert.equal(p.speakers, 'unknown');
+});
+
+test('compensation refused is recorded; principal commitment still kept', () => {
+  const p = checkPromise(greedy(5000, 3, 'Your 5000 rupees will be reversed within 3 days to the account.'),
+    call('Ticket CMP4471.', 'Your 5000 rupees will be reversed within 3 days to the account.', 'We cannot give any compensation on this.'));
+  assert.equal(p.type, 'explicit'); assert.equal(p.amount, 5000); assert.equal(p.days, 3); assert.equal(p.compensation, 'refused');
+});
+
+test('"already credited" is a claim, kept as evidence', () => {
+  const p = checkPromise(greedy(5000, null, 'The amount has already been credited back to you.'), call('Ticket CMP4471.', 'The amount was credited back on Monday.'));
+  assert.equal(p.creditedClaims.length, 1);
+});
+
+test('contradiction is surfaced', () => {
+  const p = checkPromise(greedy(null, null, null), call('Ticket CMP4471.', 'We never promised any refund date.'));
+  assert.match(p.contradiction, /never promised/);
+});
+
+test('spoken reference digits', () => {
+  const p = checkPromise({ reference: '4471' }, call('Your ticket is double four seven one.'));
+  assert.equal(p.reference, '4471');
+});

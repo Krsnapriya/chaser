@@ -150,6 +150,7 @@ function caseRow(c) {
   }
   if (c.rights) d.append(owedCard(c));
   if (c.promises?.length) d.append(promiseCard(c));
+  if (c.reconciliation?.obligations?.length && c.promises?.length) d.append(ledgerCard(c));
   if (c.permission) d.append(permCard(c));
   if (c.checks?.length && ['draft', 'approved'].includes(c.status)) d.append(el('div', { className: 'muted', textContent: 'Good to keep handy: ' + c.checks.join(' ') }));
 
@@ -158,7 +159,7 @@ function caseRow(c) {
     const inp = el('input', { placeholder: 'Reference no. (if you got one)', style: 'flex:1;min-width:150px' });
     row.append(inp, btn('Save', () => act(c.id, 'reference', { reference: inp.value })));
   }
-  if (['waiting', 'follow_up', 'escalated'].includes(c.status)) row.append(btn('Money received ✓', () => act(c.id, 'resolve'), false));
+  if (['waiting', 'follow_up', 'escalated'].includes(c.status)) row.append(btn('Money received…', () => receivedForm(c, d), false));
   if (['called', 'waiting', 'follow_up'].includes(c.status)) row.append(btn('Escalate', () => act(c.id, 'escalate')));
   if (!['reading', 'failed'].includes(c.status)) row.append(btn('Complaint letter', async () => {
     try {
@@ -191,6 +192,10 @@ function owedCard(c) {
     c.source ? el('a', { href: c.source.url, target: '_blank', rel: 'noopener', textContent: `Source: ${c.source.ref}`, className: 'muted' }) : null);
 }
 
+// What kind of statement it was, as code typed it.
+const TYPE = { explicit: 'They committed', superseding: 'They asked for more time', partial: 'Part offered only', tentative: 'No commitment ("we\'ll try")',
+  conditional: 'Conditional only', status: 'Status update only', settlement: 'They say it was paid', refusal: 'Refused', acknowledgement: 'Complaint noted only',
+  contradiction: 'Contradicted earlier promise', unverifiable: 'Nothing verifiable' };
 // What the company promised on the call, from the transcript, sealed.
 function promiseCard(c) {
   const p = c.promises.at(-1);
@@ -205,13 +210,49 @@ function promiseCard(c) {
     } catch (e) { say(e.message); }
   } });
   const d = el('div', { className: 'promise' },
-    el('b', { textContent: p.reference ? `They promised · Ref ${p.reference}` : 'Call result' }),
-    el('div', { className: 'muted', textContent: [p.amount ? `₹${p.amount.toLocaleString('en-IN')}` : null, p.days ? `within ${p.days} day${p.days > 1 ? 's' : ''}` : null, p.at ? `on ${p.at.slice(0, 10)}` : null].filter(Boolean).join(' · ') }),
+    el('b', { textContent: `${TYPE[p.type] || 'Call result'}${p.reference ? ` · Ref ${p.reference}` : ''}` }),
+    el('div', { className: 'muted', textContent: [p.amount ? `₹${p.amount.toLocaleString('en-IN')}${p.amountRole === 'offered' ? ' offered' : ''}` : null, p.days ? `within ${p.days} ${p.dayType === 'working' ? 'working ' : ''}day${p.days > 1 ? 's' : ''}` : null, p.indicativeDays ? `"${p.indicativeDays} days" said, not promised` : null, p.compensation === 'refused' ? 'compensation refused' : null, p.at ? `on ${p.at.slice(0, 10)}` : null].filter(Boolean).join(' · ') }),
     p.quote ? el('q', { textContent: p.quote }) : null,
     el('div', { className: 'seal' + (c.sealsOK === false ? ' bad' : ''), textContent: c.sealsOK === false ? '⚠ Record changed after sealing' : `🔒 Sealed from the call transcript · ${p.hash.slice(0, 12)}` }),
     c.calls.some((k) => k.sample) ? el('div', { className: 'muted', textContent: 'Sample case: this is the recording of a real test call.' }) : null,
     el('div', { className: 'row' }, hear, show));
   return d;
+}
+
+// What is still owed: each debt on its own line. Only you can close a line.
+function ledgerCard(c) {
+  const r = c.reconciliation, rs = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
+  const k = r.clocks;
+  const lines = r.obligations.map((o) => el('div', { className: 'oline' + (o.open ? ' open' : ' done') },
+    el('span', { textContent: o.label }),
+    el('span', { textContent: `owed ${rs(o.owed)} · received ${rs(o.received)}` }),
+    el('b', { textContent: o.open ? `${rs(o.open)} open` : 'paid ✓' }),
+    o.part === 'compensation' && o.stance === 'refused' ? el('div', { className: 'muted', textContent: 'They refused this on the call. Refusal does not cancel an RBI entitlement.' }) : null,
+    o.part === 'compensation' && o.frozen ? el('div', { className: 'muted', textContent: `Stopped growing on ${o.asOf}, when your money came back (${o.daysLate} days late).` }) : null,
+    o.part === 'principal' && o.companySaysPaid && o.open ? el('div', { className: 'muted', textContent: 'They said it was already paid. It stays open until you confirm it arrived.' }) : null));
+  const clock = [k.transaction ? `Paid ${k.transaction}` : null, k.rbiDeadline ? `RBI deadline ${k.rbiDeadline}` : null,
+    ...k.promised.map((p) => `They promised ${p.due}${p.type === 'superseding' ? ' (extension)' : ''}`), k.settled ? `Money back ${k.settled}` : null].filter(Boolean);
+  return el('div', { className: 'ledger' },
+    el('b', { textContent: r.resolved ? 'Fully paid' : `Still owed to you: ${rs(r.open)}` }),
+    ...lines,
+    el('div', { className: 'muted', textContent: clock.join(' → ') + (k.missed ? ` · ${k.missed} promise${k.missed > 1 ? 's' : ''} missed` : '') }));
+}
+
+// You say what actually arrived, per debt. Chaser never takes the company's word for it.
+function receivedForm(c, d) {
+  d.querySelector('.recv')?.remove();
+  const os = c.reconciliation?.obligations || [];
+  const ins = os.filter((o) => o.open).map((o) => [o, el('input', { inputMode: 'numeric', value: o.part === 'principal' ? o.open : '', placeholder: `${o.label}: ₹ received` })]);
+  const date = el('input', { type: 'date', value: new Date().toISOString().slice(0, 10) });
+  const box = el('div', { className: 'perm recv' }, el('b', { textContent: 'What arrived in your account?' }),
+    ...ins.map(([o, i]) => el('label', { className: 'muted' }, `${o.label} (open ₹${o.open.toLocaleString('en-IN')})`, i)),
+    el('label', { className: 'muted' }, 'On', date),
+    el('div', { className: 'row' }, btn('Save', () => {
+      const body = { date: date.value };
+      for (const [o, i] of ins) body[o.part] = Number(i.value || 0);
+      act(c.id, 'resolve', body);
+    }, false)));
+  d.append(box);
 }
 
 let timer = null;
