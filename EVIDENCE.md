@@ -1,0 +1,137 @@
+# Chaser: evidence, measured 28 Dec 2026
+
+What we can prove, how we measured it, and what we can't prove yet. Every number links to a file in `bench/` that you can rerun.
+
+## The question
+
+When a company's customer care talks to an AI agent acting for a customer, does the agent record what the company **actually** committed to? Or does it record a hedge, a condition, a refusal or a status update as a promise of money?
+
+The costly error is a **false commitment**: recording money or a date the company never firmly promised. Chaser then stops chasing, and the customer waits for money that isn't coming.
+
+## Systems compared, all on the same live Sarvam 105B
+
+| | System |
+|---|---|
+| A | Plain Sarvam 105B with a careful consumer-advocate prompt, no checks |
+| B | Chaser before obligation reconciliation (commit 97d8b70) |
+| C | Chaser now: 105B plus typed company statements, amount roles, company-only lines and a speaker check (`lib/statements.mjs`, `lib/promise.mjs`) |
+
+## Datasets and how they were kept clean
+
+| Set | Cases | Written by | Frozen | Status |
+|---|---|---|---|---|
+| Dev | 50 | us, before any run | commit a678b6b | used for tuning |
+| Held-out v1 | 10 | us | commit a678b6b | run once, then spent |
+| Held-out v2 | 40 | a separate AI agent that was never shown Chaser's code | sha256 `da7dc3d53f952341…`, committed before any run | run 3×, then **used for tuning** (spent) |
+| Held-out v3 | 40 (20 firm, 20 traps) | a separate blind agent, new wording, new tickets | sha256 `4fc9557aaa3018fc…`, committed **before** being run, after the v2 fixes | run 3×, **never tuned on** |
+
+The git history shows the order: v2 frozen, v2 run, the fixes committed and named as coming from v2 failures, v3 frozen, then v3 run.
+
+## Results, text transcripts (3 runs each, all runs reported)
+
+**Held-out v3, the clean test:**
+
+| | False commitments (3 runs) | Pooled, with 95% Wilson interval | Precision | Recall | F1 | Abstained |
+|---|---|---|---|---|---|---|
+| A plain 105B | 12, 13, 13 of 40 | 38/120 = 31.7% (24.0–40.4%) | 0.59–0.61 | 1.00 | 0.75–0.76 | 20–23% |
+| C Chaser | 1, 2, 3 of 40 | 6/120 = 5.0% (2.3–10.5%) | 0.83–0.94 | 0.79 | 0.81–0.86 | 53–58% |
+
+**Held-out v2, before the fixes.** These are the honest first-contact numbers.
+
+| | False commitments (3 runs) | Pooled | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| A | 19, 19, 20 of 40 | 58/120 = 48% (40–57%) | 0.56–0.57 | 1.00 | 0.71–0.73 |
+| B | 17, 17, 18 of 40 | | 0.50–0.52 | 0.75 | 0.60–0.61 |
+| C | 4, 4, 4 of 40 | 12/120 = 10% (6–17%) | 0.75 | **0.45** | **0.56** |
+
+On first contact Chaser was **worse than plain 105B on F1**. It avoided false promises mostly by staying silent.
+
+We read the v2 failures and fixed four general causes:
+- money said in words ("five thousand", "paanch hazaar", "2.5k", "one lakh");
+- double negatives;
+- Hindi and Telugu firm phrasing;
+- a refusal of "the rest" erasing a firm partial promise in the same sentence.
+
+Recall on v2 rose to 0.85, but v2 is now spent. **The v3 table above is the result we stand behind.**
+
+**Precision and recall definitions.** A positive is the system recording a committed amount. It is correct only if the amount equals the label. Recall counts every labelled amount the system did not record exactly as a miss. Abstained means no amount and no days recorded. Script: `bench/metrics.mjs`.
+
+**Remaining v3 failures, run 1, left unfixed on purpose:**
+- **h3-30:** one false commitment, on a romanised-Telugu hedge.
+- **6 missed commitments:**
+  - a plain English sentence with no cue word;
+  - Telugu script;
+  - a double negative phrased in a new way;
+  - an amount next to a compensation line;
+  - days given as "24 hours";
+  - Hinglish days.
+
+Chaser's checks are pattern rules on top of the model. New wording will break them, and v3 shows it does, at a lower rate than the model alone.
+
+**What "abstained" costs.** When Chaser records no firm promise, the case stays open and the next call asks the targeted question: "Is the refund approved, or only under review? On what date?" That is what `followUpBrief` does. We have **not** measured how often that question recovers the promise (see limits).
+
+## Results, audio round trip (40 v2 cases, no phone calls)
+
+**How it works.** Each company line was spoken by Sarvam TTS, transcribed by Saaras v4, rebuilt into a transcript and given to A and C. This ran before the recall fixes.
+
+Two voices were tested: production Bulbul v4 Flash, and **Sarvam's latest TTS model** (preview access; its name is withheld at Sarvam's request).
+
+| Voice | TTS latency per line | Lines transcribed word for word | Audio total | A false commitments | C false commitments | C recall |
+|---|---|---|---|---|---|---|
+| Bulbul v4 Flash | 571 ms | 66/88 | 389 s | 19/40 | 4/40 | 0.60 |
+| Latest TTS model | 822 ms | 61/88 | 452 s | 21/40 | 4/40 | 0.60 |
+
+**Findings:**
+- Chaser's false-commitment rate on audio is the same as on text: 4/40 with both voices.
+- Recall *rose* on audio, from 0.45 to 0.60, because Saaras writes "five thousand" as "5000".
+- The voices change what the system hears. Each line below changed in the round trip with one voice only. We can't tell whether the TTS or the STT caused each change:
+
+| Said | Heard (latest TTS model) | Heard (Flash) | Why it matters |
+|---|---|---|---|
+| "We will refund 2100 within 2 days." | "We will refund 2000 100 within 2 days." | correct | **amount corrupted** |
+| "…within 2 days, I confirm." | "…within two days." | correct | the commitment cue was dropped |
+| "Ticket QX4444." | correct | "Ticket QX44444" | **reference corrupted** |
+| "Timeline I cannot commit…" | "Climate, I cannot commit…" | correct | meaning lost |
+| "TAT compensation" | "TET compensation" | correct | term lost |
+
+Logs: `bench/audio-preview-log.json`, `bench/audio-flash-log.json`. Results: `bench/results-audio-*.json`.
+
+**This is not a phone-call test.** It used clean synthetic speech, one speaker per line, and had no noise, interruptions or phone-line audio.
+
+## What this does and doesn't show
+
+- **Shown, on 40 blind written cases (v3):** Chaser records false money commitments far less often than plain Sarvam 105B: about 5% against 32%, with intervals that don't overlap. Its F1 is also higher, so this isn't only caution. It costs recall: Chaser misses about 1 in 5 real promises.
+- **Not shown:**
+  - Behaviour on real bank calls. Every transcript is written by an AI.
+  - Label accuracy. One annotator, with no agreement check.
+  - That the follow-up question recovers missed promises.
+  - Any advantage over competitor products. None were tested.
+
+## Cost per case, from Sarvam's published prices (pay as you go, ex-GST, read 28 Dec 2026)
+
+Sources: sarvam.ai/api-pricing and the Voice Agents pricing page.
+
+| Step | Unit price | Assumed use per case | ₹ |
+|---|---|---|---|
+| Voice intake, Saaras | ₹0.49/min | 1 min | 0.49 |
+| Bill or SMS read, Document AI extract | ₹1.00/page | 1 page | 1.00 |
+| Sarvam 105B (case, promise, letter) | ₹10 in / ₹25 out per 1M tokens | ~6 calls × 3k in / 0.5k out | 0.26 |
+| Outbound agent call | ₹3.50/min + telephony ₹0.40/min | 2 calls × 5 min | 39.00 |
+| Spoken updates, Bulbul v4 Flash | ₹2.00/1k chars | 1,500 chars | 3.00 |
+| Translation | ₹2.00/1k chars | 1,000 chars | 2.00 |
+| **Variable cost per case** | | | **≈ ₹46** |
+
+- **The calls are 85% of the cost.** Each extra follow-up call adds about ₹19.50. This is why Chaser's follow-up asks only about the debts still open instead of retelling the whole case.
+- **Break-even.** At ₹79 per case, calls can use up to about 18 minutes in total before the case loses money, not counting acquisition costs or failed calls.
+- **Not measured:** call minutes are assumed, not measured, because no real Chaser call has finished yet. Nobody has been offered a price. Consumer demand is **unmeasured**.
+
+## Known limits, worst first
+
+1. **No end-to-end call yet.** The live flow is verified only up to the permission card. A recorded test call is pending: webhook → promise → partial payment → follow-up → closing.
+2. **All transcripts are AI-written,** and the labels come from a single annotator.
+3. **Recall is about 0.79.** Missed promises are caught later only if the follow-up question works, and that is not measured.
+4. **The checks are pattern rules,** not language understanding. They fail on new phrasings (see the v3 failures).
+5. **The audio test is synthetic,** with no noise, interruptions or phone line.
+6. **No consumer validation, pricing test or recovered money.** We claim none.
+7. **The RBI reading is ours.** Compensation is claimed only for ATM failures (RBI/DPSS/2026-27/484, para 4.4 and row 1a), with no legal review.
+8. **No competitor products were tested.** We claim no superiority over them.

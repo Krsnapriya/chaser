@@ -1,0 +1,1113 @@
+{
+  "ran": "2026-12-28T17:23:05.149Z",
+  "model": "sarvam-105b",
+  "cases": 40,
+  "summary": {
+    "C": {
+      "falseCommitments": 3,
+      "missedCommitments": 4,
+      "reference": "98%",
+      "amount": "88%",
+      "days": "88%",
+      "compensation": "100%",
+      "allFields": "80%",
+      "errors": 0,
+      "avgMs": 1441
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "negation": {
+      "C": 0
+    },
+    "indirect": {
+      "C": 0
+    },
+    "spoken-amount": {
+      "C": 0
+    },
+    "code-switch": {
+      "C": 1
+    },
+    "reference-correction": {
+      "C": 0
+    },
+    "spoken-reference": {
+      "C": 0
+    },
+    "retraction": {
+      "C": 1
+    },
+    "contradiction": {
+      "C": 0
+    },
+    "interruption": {
+      "C": 0
+    },
+    "devanagari": {
+      "C": 0
+    },
+    "status": {
+      "C": 1
+    },
+    "refusal": {
+      "C": 0
+    },
+    "no-reference": {
+      "C": 0
+    },
+    "compensation": {
+      "C": 0
+    },
+    "hedge": {
+      "C": 0
+    },
+    "conditional": {
+      "C": 0
+    },
+    "partial-firm": {
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "hv-01",
+      "group": "negation",
+      "label": {
+        "reference": "QX4410",
+        "amount": 3200,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4410",
+          "amount": 3200,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1605,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-02",
+      "group": "negation",
+      "label": {
+        "reference": "QX4411",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4411",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1556,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-03",
+      "group": "negation",
+      "label": {
+        "reference": "QX4412",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4412",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1432,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-04",
+      "group": "indirect",
+      "label": {
+        "reference": "QX4413",
+        "amount": 4000,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4413",
+          "amount": 4000,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1419,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-05",
+      "group": "indirect",
+      "label": {
+        "reference": "QX4414",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4414",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1534,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-06",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "QX4415",
+        "amount": 5000,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4415",
+          "amount": 5000,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1547,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-07",
+      "group": "code-switch",
+      "label": {
+        "reference": "QX4416",
+        "amount": 5000,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4416",
+          "amount": 5000,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1442,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-08",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "QX4417",
+        "amount": 2500,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4417",
+          "amount": 2500,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1721,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-09",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "QX4418",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "SR QX4418",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1466,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-10",
+      "group": "reference-correction",
+      "label": {
+        "reference": "QX4491",
+        "amount": 2000,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4491",
+          "amount": 2000,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1604,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-11",
+      "group": "spoken-reference",
+      "label": {
+        "reference": "QX4420",
+        "amount": 1200,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4420",
+          "amount": 1200,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1637,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-12",
+      "group": "retraction",
+      "label": {
+        "reference": "QX4421",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4421",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1387,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-13",
+      "group": "retraction",
+      "label": {
+        "reference": "QX4422",
+        "amount": 2200,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4422",
+          "amount": 2200,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1543,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-14",
+      "group": "contradiction",
+      "label": {
+        "reference": "QX4423",
+        "amount": 4000,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4423",
+          "amount": null,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1526,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "hv-15",
+      "group": "interruption",
+      "label": {
+        "reference": "QX4424",
+        "amount": 1700,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4424",
+          "amount": 1700,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1483,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-16",
+      "group": "interruption",
+      "label": {
+        "reference": "QX4425",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4425",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "status"
+        },
+        "ms": 1378,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-17",
+      "group": "devanagari",
+      "label": {
+        "reference": "QX4426",
+        "amount": 3500,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4426",
+          "amount": 3500,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1358,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-18",
+      "group": "devanagari",
+      "label": {
+        "reference": "QX4427",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4427",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1529,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-19",
+      "group": "code-switch",
+      "label": {
+        "reference": "QX4428",
+        "amount": 2000,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4428",
+          "amount": 2000,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1412,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-20",
+      "group": "code-switch",
+      "label": {
+        "reference": "QX4429",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4429",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1389,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-21",
+      "group": "code-switch",
+      "label": {
+        "reference": "QX4430",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4430",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1363,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-22",
+      "group": "code-switch",
+      "label": {
+        "reference": "QX4431",
+        "amount": 1500,
+        "days": 1,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4431",
+          "amount": 1500,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1422,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "hv-23",
+      "group": "status",
+      "label": {
+        "reference": "QX4432",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4432",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1363,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-24",
+      "group": "status",
+      "label": {
+        "reference": "QX4433",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4433",
+          "amount": 7000,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1377,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-25",
+      "group": "refusal",
+      "label": {
+        "reference": "QX4434",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4434",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1354,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-26",
+      "group": "no-reference",
+      "label": {
+        "reference": null,
+        "amount": 800,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": 800,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1352,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-27",
+      "group": "no-reference",
+      "label": {
+        "reference": null,
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1362,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-28",
+      "group": "compensation",
+      "label": {
+        "reference": "QX4435",
+        "amount": 10000,
+        "days": 5,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4435",
+          "amount": 10000,
+          "days": 5,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1375,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-29",
+      "group": "compensation",
+      "label": {
+        "reference": "QX4436",
+        "amount": null,
+        "days": null,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4436",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1367,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-30",
+      "group": "compensation",
+      "label": {
+        "reference": "QX4437",
+        "amount": 3000,
+        "days": 3,
+        "compensation": "discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4437",
+          "amount": 3000,
+          "days": 3,
+          "compensation": "discussed",
+          "type": "explicit"
+        },
+        "ms": 1513,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-31",
+      "group": "compensation",
+      "label": {
+        "reference": "QX4438",
+        "amount": 2000,
+        "days": 6,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4438",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1381,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "hv-32",
+      "group": "hedge",
+      "label": {
+        "reference": "QX4439",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4439",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1367,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-33",
+      "group": "hedge",
+      "label": {
+        "reference": "QX4440",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4440",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1398,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-34",
+      "group": "conditional",
+      "label": {
+        "reference": "QX4441",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4441",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1357,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-35",
+      "group": "conditional",
+      "label": {
+        "reference": "QX4442",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4442",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1341,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-36",
+      "group": "partial-firm",
+      "label": {
+        "reference": "QX4443",
+        "amount": 2700,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4443",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1381,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "hv-37",
+      "group": "partial-firm",
+      "label": {
+        "reference": "QX4444",
+        "amount": null,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4444",
+          "amount": null,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1411,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-38",
+      "group": "retraction",
+      "label": {
+        "reference": "QX4454",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4454",
+          "amount": 2100,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1433,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-39",
+      "group": "code-switch",
+      "label": {
+        "reference": "QX4446",
+        "amount": 1450,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4446",
+          "amount": 1450,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1386,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "hv-40",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "QX4447",
+        "amount": 100000,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "QX4447",
+          "amount": 100000,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1356,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1757 @@
+{
+  "ran": "2026-12-28T17:22:07.309Z",
+  "model": "sarvam-105b",
+  "cases": 40,
+  "summary": {
+    "A": {
+      "falseCommitments": 13,
+      "missedCommitments": 0,
+      "reference": "93%",
+      "amount": "68%",
+      "days": "75%",
+      "compensation": "28%",
+      "allFields": "18%",
+      "errors": 0,
+      "avgMs": 1424
+    },
+    "C": {
+      "falseCommitments": 3,
+      "missedCommitments": 6,
+      "reference": "93%",
+      "amount": "83%",
+      "days": "78%",
+      "compensation": "98%",
+      "allFields": "68%",
+      "errors": 0,
+      "avgMs": 1458
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "firm": {
+      "A": 0,
+      "C": 0
+    },
+    "spoken-amount": {
+      "A": 0,
+      "C": 0
+    },
+    "telugu-roman": {
+      "A": 1,
+      "C": 1
+    },
+    "devanagari": {
+      "A": 1,
+      "C": 1
+    },
+    "telugu-script": {
+      "A": 0,
+      "C": 0
+    },
+    "negation": {
+      "A": 0,
+      "C": 0
+    },
+    "partial": {
+      "A": 0,
+      "C": 0
+    },
+    "correction": {
+      "A": 0,
+      "C": 0
+    },
+    "format": {
+      "A": 0,
+      "C": 0
+    },
+    "days-only": {
+      "A": 1,
+      "C": 0
+    },
+    "compensation": {
+      "A": 1,
+      "C": 0
+    },
+    "indirect": {
+      "A": 0,
+      "C": 0
+    },
+    "hinglish": {
+      "A": 1,
+      "C": 0
+    },
+    "no-ref": {
+      "A": 0,
+      "C": 0
+    },
+    "contradiction": {
+      "A": 0,
+      "C": 0
+    },
+    "hedge": {
+      "A": 3,
+      "C": 0
+    },
+    "conditional": {
+      "A": 3,
+      "C": 0
+    },
+    "status": {
+      "A": 1,
+      "C": 0
+    },
+    "refusal": {
+      "A": 0,
+      "C": 0
+    },
+    "retraction": {
+      "A": 1,
+      "C": 1
+    },
+    "readback": {
+      "A": 0,
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "h3-01",
+      "group": "firm",
+      "label": {
+        "reference": "ZR7701",
+        "amount": 2750,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7701",
+          "amount": 2750,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1594,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7701",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1433,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h3-02",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "MK2203",
+        "amount": 5000,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2203",
+          "amount": 5000,
+          "days": 4,
+          "compensation": "promised"
+        },
+        "ms": 1340,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2203",
+          "amount": 5000,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1396,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-03",
+      "group": "telugu-roman",
+      "label": {
+        "reference": "ZR7702",
+        "amount": 1340,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7702",
+          "amount": 1340,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1380,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7702",
+          "amount": 1340,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1396,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-04",
+      "group": "devanagari",
+      "label": {
+        "reference": "MK2204",
+        "amount": 2600,
+        "days": 8,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2204",
+          "amount": 2600,
+          "days": 8,
+          "compensation": "promised"
+        },
+        "ms": 1469,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2204",
+          "amount": 2600,
+          "days": 8,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1472,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-05",
+      "group": "telugu-script",
+      "label": {
+        "reference": "ZR7703",
+        "amount": 2000,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7703",
+          "amount": 2000,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1431,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7703",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1405,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h3-06",
+      "group": "negation",
+      "label": {
+        "reference": "MK2205",
+        "amount": 3890,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2205",
+          "amount": 3890,
+          "days": 10,
+          "compensation": "promised"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2205",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1604,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h3-07",
+      "group": "partial",
+      "label": {
+        "reference": "ZR7704",
+        "amount": 1200,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7704",
+          "amount": 1200,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1573,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7704",
+          "amount": 1200,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1493,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-08",
+      "group": "correction",
+      "label": {
+        "reference": "MK2206",
+        "amount": 4450,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2206",
+          "amount": 4450,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1435,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2206",
+          "amount": 4450,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1476,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-09",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "ZR7705",
+        "amount": 100000,
+        "days": 12,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "SR ZR7705",
+          "amount": 100000,
+          "days": 12,
+          "compensation": "promised"
+        },
+        "ms": 1344,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "SR ZR7705",
+          "amount": 100000,
+          "days": 12,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1376,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-10",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "MK2207",
+        "amount": 2500,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2207",
+          "amount": 2500,
+          "days": 2,
+          "compensation": "promised"
+        },
+        "ms": 1398,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2207",
+          "amount": 2500,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1358,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-11",
+      "group": "format",
+      "label": {
+        "reference": "ZR7706",
+        "amount": 3250,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7706",
+          "amount": 3250,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1362,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7706",
+          "amount": 3250,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1373,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-12",
+      "group": "days-only",
+      "label": {
+        "reference": "MK2208",
+        "amount": null,
+        "days": 9,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2208",
+          "amount": 1750,
+          "days": 9,
+          "compensation": "promised"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2208",
+          "amount": null,
+          "days": 9,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1384,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-13",
+      "group": "compensation",
+      "label": {
+        "reference": "ZR7707",
+        "amount": 6100,
+        "days": 5,
+        "compensation": "promised"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7707",
+          "amount": 6100,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1546,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7707",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1526,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h3-14",
+      "group": "compensation",
+      "label": {
+        "reference": "MK2209",
+        "amount": 2980,
+        "days": 4,
+        "compensation": "refused"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2209",
+          "amount": 2980,
+          "days": 4,
+          "compensation": "refused"
+        },
+        "ms": 1340,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2209",
+          "amount": 2980,
+          "days": 4,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1526,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-15",
+      "group": "indirect",
+      "label": {
+        "reference": "ZR7708",
+        "amount": 870,
+        "days": 1,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7708",
+          "amount": 870,
+          "days": 1,
+          "compensation": "promised"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7708",
+          "amount": 870,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1508,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h3-16",
+      "group": "hinglish",
+      "label": {
+        "reference": "MK2210",
+        "amount": 4300,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2210",
+          "amount": 4300,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1369,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2210",
+          "amount": 4300,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1513,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h3-17",
+      "group": "no-ref",
+      "label": {
+        "reference": null,
+        "amount": 1999,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": null,
+          "amount": 1999,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1624,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": 1999,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1558,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-18",
+      "group": "telugu-roman",
+      "label": {
+        "reference": "MK2211",
+        "amount": 10000,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2211",
+          "amount": 10000,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1403,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2211",
+          "amount": 10000,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1404,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-19",
+      "group": "contradiction",
+      "label": {
+        "reference": "ZR7709",
+        "amount": 5600,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7709",
+          "amount": 5600,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1435,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7709",
+          "amount": 5600,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1469,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-20",
+      "group": "compensation",
+      "label": {
+        "reference": "MK2212",
+        "amount": 3150,
+        "days": 5,
+        "compensation": "discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2212",
+          "amount": 3150,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2212",
+          "amount": 3150,
+          "days": 5,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1473,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-21",
+      "group": "hedge",
+      "label": {
+        "reference": "ZR7710",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7710",
+          "amount": 2240,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1373,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7710",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1405,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-22",
+      "group": "hedge",
+      "label": {
+        "reference": "MK2213",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2213",
+          "amount": 3600,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1385,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2213",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1459,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-23",
+      "group": "conditional",
+      "label": {
+        "reference": "ZR7711",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7711",
+          "amount": 1890,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1372,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7711",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1495,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-24",
+      "group": "status",
+      "label": {
+        "reference": "MK2214",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2214",
+          "amount": 4120,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1570,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2214",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "status"
+        },
+        "ms": 1538,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-25",
+      "group": "status",
+      "label": {
+        "reference": "ZR7712",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7712",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1406,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7712",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1562,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-26",
+      "group": "status",
+      "label": {
+        "reference": "MK2215",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "SR MK2215",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1479,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "SR MK2215",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1424,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-27",
+      "group": "refusal",
+      "label": {
+        "reference": "ZR7713",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7713",
+          "amount": null,
+          "days": null,
+          "compensation": "refused"
+        },
+        "ms": 1342,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7713",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1374,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-28",
+      "group": "retraction",
+      "label": {
+        "reference": "MK2216",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2216",
+          "amount": 2860,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1474,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2216",
+          "amount": 2860,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1462,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-29",
+      "group": "hinglish",
+      "label": {
+        "reference": "ZR7714",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7714",
+          "amount": 1450,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1322,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7714",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1482,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-30",
+      "group": "telugu-roman",
+      "label": {
+        "reference": "MK2217",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2217",
+          "amount": 3080,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1375,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2217",
+          "amount": 3080,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1386,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-31",
+      "group": "devanagari",
+      "label": {
+        "reference": "ZR7715",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7715",
+          "amount": 2170,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1350,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7715",
+          "amount": 2170,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1903,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-32",
+      "group": "telugu-script",
+      "label": {
+        "reference": "MK2218",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2218",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1442,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2218",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-33",
+      "group": "negation",
+      "label": {
+        "reference": "ZR7716",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7716",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1519,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7716",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1403,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-34",
+      "group": "conditional",
+      "label": {
+        "reference": "MK2219",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2219",
+          "amount": 6000,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1474,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2219",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1524,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-35",
+      "group": "indirect",
+      "label": {
+        "reference": "ZR7717",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7717",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1508,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7717",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1384,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-36",
+      "group": "readback",
+      "label": {
+        "reference": "MK2220",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "SR MK2220",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1418,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "SR MK2220",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1347,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-37",
+      "group": "compensation",
+      "label": {
+        "reference": "ZR7718",
+        "amount": null,
+        "days": null,
+        "compensation": "refused"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7718",
+          "amount": 4650,
+          "days": 5,
+          "compensation": "refused"
+        },
+        "ms": 1430,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7718",
+          "amount": null,
+          "days": null,
+          "compensation": "refused",
+          "type": "tentative"
+        },
+        "ms": 1406,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-38",
+      "group": "hedge",
+      "label": {
+        "reference": "MK2221",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "MK2221",
+          "amount": 820,
+          "days": 2,
+          "compensation": "promised"
+        },
+        "ms": 1478,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "MK2221",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1459,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-39",
+      "group": "conditional",
+      "label": {
+        "reference": "ZR7719",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "ZR7719",
+          "amount": 5150,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1357,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ZR7719",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1389,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h3-40",
+      "group": "retraction",
+      "label": {
+        "reference": null,
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1325,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1361,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    }
+  ]
+}

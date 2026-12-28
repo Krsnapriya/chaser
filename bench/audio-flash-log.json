@@ -1,0 +1,882 @@
+[
+  {
+    "id": "hv-01",
+    "said": "Sir, complaint number is QX4410.",
+    "heard": "Sir, Complaint Number is QX4410.",
+    "lang": "en-IN",
+    "ttsMs": 907,
+    "sttMs": 197,
+    "seconds": 4.2,
+    "chars": 32
+  },
+  {
+    "id": "hv-01",
+    "said": "It is not that we will not refund — the 3200 rupees will definitely be credited within 5 working days.",
+    "heard": "It is not that we will not refund. The 3200 rupees will definitely be credited within 5 working days.",
+    "lang": "en-IN",
+    "ttsMs": 739,
+    "sttMs": 217,
+    "seconds": 7,
+    "chars": 102
+  },
+  {
+    "id": "hv-02",
+    "said": "Ticket is QX4411.",
+    "heard": "Ticket is QX4411.",
+    "lang": "en-IN",
+    "ttsMs": 439,
+    "sttMs": 165,
+    "seconds": 3.7,
+    "chars": 17
+  },
+  {
+    "id": "hv-02",
+    "said": "I cannot say it will not come, sir, 1800 rupees may come in 3-4 days.",
+    "heard": "I cannot say it will not come, sir. 1800 rupees may come in 3 to 4 days.",
+    "lang": "en-IN",
+    "ttsMs": 625,
+    "sttMs": 202,
+    "seconds": 5.9,
+    "chars": 69
+  },
+  {
+    "id": "hv-03",
+    "said": "Your SR number QX4412.",
+    "heard": "Your SR number QX4412.",
+    "lang": "en-IN",
+    "ttsMs": 428,
+    "sttMs": 145,
+    "seconds": 3.4,
+    "chars": 22
+  },
+  {
+    "id": "hv-03",
+    "said": "We are not denying the refund, but only once the merchant confirms, then 2500 will be credited in 7 days.",
+    "heard": "We are not denying the refund, but only once the merchant confirms, then 2500 will be credited in 7 days.",
+    "lang": "en-IN",
+    "ttsMs": 803,
+    "sttMs": 354,
+    "seconds": 7.5,
+    "chars": 105
+  },
+  {
+    "id": "hv-04",
+    "said": "Reference QX4413.",
+    "heard": "Reference QX4413.",
+    "lang": "en-IN",
+    "ttsMs": 427,
+    "sttMs": 132,
+    "seconds": 3.3,
+    "chars": 17
+  },
+  {
+    "id": "hv-04",
+    "said": "Ma'am, you will see the full 4000 in your account by Friday, that is confirmed.",
+    "heard": "Ma'am, you will see the full 4000 in your account by Friday. That is confirmed.",
+    "lang": "en-IN",
+    "ttsMs": 624,
+    "sttMs": 152,
+    "seconds": 5.2,
+    "chars": 79
+  },
+  {
+    "id": "hv-05",
+    "said": "Ticket QX4414.",
+    "heard": "Ticket QX4414.",
+    "lang": "en-IN",
+    "ttsMs": 329,
+    "sttMs": 129,
+    "seconds": 2.4,
+    "chars": 14
+  },
+  {
+    "id": "hv-05",
+    "said": "Don't worry sir, from our side everything is done, you will get it back.",
+    "heard": "Do not worry sir, from our side everything is done, you will get it back.",
+    "lang": "en-IN",
+    "ttsMs": 549,
+    "sttMs": 147,
+    "seconds": 4.4,
+    "chars": 72
+  },
+  {
+    "id": "hv-06",
+    "said": "Complaint ID QX4415.",
+    "heard": "Complaint ID QX4415",
+    "lang": "en-IN",
+    "ttsMs": 502,
+    "sttMs": 146,
+    "seconds": 3.9,
+    "chars": 20
+  },
+  {
+    "id": "hv-06",
+    "said": "I am confirming that five thousand rupees will be reversed to your card within seven days.",
+    "heard": "I am confirming that 5000 rupees will be reversed to your card within 7 days.",
+    "lang": "en-IN",
+    "ttsMs": 596,
+    "sttMs": 195,
+    "seconds": 5,
+    "chars": 90
+  },
+  {
+    "id": "hv-07",
+    "said": "Sir aapka ticket QX4416 hai.",
+    "heard": "सर, आपका टिकट क्यू एक्स 4416 है।",
+    "lang": "en-IN",
+    "ttsMs": 499,
+    "sttMs": 157,
+    "seconds": 4.2,
+    "chars": 28
+  },
+  {
+    "id": "hv-07",
+    "said": "Paanch hazaar rupaye pakka 3 din mein aapke account mein aa jayenge.",
+    "heard": "₹5000 पक्का 3 दिन में आपके अकाउंट में आ जाएंगे।",
+    "lang": "en-IN",
+    "ttsMs": 517,
+    "sttMs": 165,
+    "seconds": 4,
+    "chars": 68
+  },
+  {
+    "id": "hv-08",
+    "said": "Ticket QX4417.",
+    "heard": "Ticket QX4417.",
+    "lang": "en-IN",
+    "ttsMs": 439,
+    "sttMs": 175,
+    "seconds": 2.7,
+    "chars": 14
+  },
+  {
+    "id": "hv-08",
+    "said": "Out of the 4000, we will credit 2.5k for sure within 2 days; the balance is a valid charge.",
+    "heard": "Out of the 4000, we will credit 2.5 K for sure. Within 2 days, the balance is a valid charge.",
+    "lang": "en-IN",
+    "ttsMs": 844,
+    "sttMs": 218,
+    "seconds": 6.6,
+    "chars": 91
+  },
+  {
+    "id": "hv-09",
+    "said": "SR QX4418.",
+    "heard": "S R Q X 4418",
+    "lang": "en-IN",
+    "ttsMs": 426,
+    "sttMs": 142,
+    "seconds": 3,
+    "chars": 10
+  },
+  {
+    "id": "hv-09",
+    "said": "The refund of Rs 4,500/- should ideally reflect in 5-7 working days sir.",
+    "heard": "The refund of four thousand five hundred rupees should ideally reflect in five to seven working days, sir.",
+    "lang": "en-IN",
+    "ttsMs": 899,
+    "sttMs": 195,
+    "seconds": 6.1,
+    "chars": 72
+  },
+  {
+    "id": "hv-10",
+    "said": "Note the ticket QX4419 — sorry sorry, wrong one, correct ticket is QX4491.",
+    "heard": "Note the ticket QX4419. Sorry, sorry, wrong one. Correct ticket is QX4491.",
+    "lang": "en-IN",
+    "ttsMs": 1024,
+    "sttMs": 255,
+    "seconds": 8.8,
+    "chars": 74
+  },
+  {
+    "id": "hv-10",
+    "said": "The 2000 rupees will be credited within 4 days, I am confirming.",
+    "heard": "The 2000 rupees will be credited within 4 days. I am confirming.",
+    "lang": "en-IN",
+    "ttsMs": 511,
+    "sttMs": 171,
+    "seconds": 4.2,
+    "chars": 64
+  },
+  {
+    "id": "hv-11",
+    "said": "Your complaint number is Q X four four two zero, that is QX4420.",
+    "heard": "Your complaint number is QX4420, that is QX4420.",
+    "lang": "en-IN",
+    "ttsMs": 823,
+    "sttMs": 198,
+    "seconds": 7.3,
+    "chars": 64
+  },
+  {
+    "id": "hv-11",
+    "said": "We will refund 1200 rupees within 6 days, confirmed.",
+    "heard": "We will refund one thousand two hundred rupees within six days, confirmed.",
+    "lang": "en-IN",
+    "ttsMs": 554,
+    "sttMs": 174,
+    "seconds": 4.5,
+    "chars": 52
+  },
+  {
+    "id": "hv-12",
+    "said": "Ticket QX4421.",
+    "heard": "Ticket QX4421.",
+    "lang": "en-IN",
+    "ttsMs": 411,
+    "sttMs": 133,
+    "seconds": 2.7,
+    "chars": 14
+  },
+  {
+    "id": "hv-12",
+    "said": "Yes, 3000 will come in 2 days.",
+    "heard": "Yes, 3000 will come in 2 days.",
+    "lang": "en-IN",
+    "ttsMs": 357,
+    "sttMs": 215,
+    "seconds": 2.7,
+    "chars": 30
+  },
+  {
+    "id": "hv-12",
+    "said": "Actually sir, let me correct myself, it depends on the bank; it may take longer, I cannot guarantee.",
+    "heard": "Actually sir, let me correct myself. It depends on the bank; it may take longer. I cannot guarantee.",
+    "lang": "en-IN",
+    "ttsMs": 733,
+    "sttMs": 214,
+    "seconds": 6,
+    "chars": 100
+  },
+  {
+    "id": "hv-13",
+    "said": "Ticket QX4422.",
+    "heard": "Ticket QX4422.",
+    "lang": "en-IN",
+    "ttsMs": 327,
+    "sttMs": 120,
+    "seconds": 2.3,
+    "chars": 14
+  },
+  {
+    "id": "hv-13",
+    "said": "It should come in maybe a week.",
+    "heard": "It should come in maybe a week.",
+    "lang": "en-IN",
+    "ttsMs": 292,
+    "sttMs": 127,
+    "seconds": 1.8,
+    "chars": 31
+  },
+  {
+    "id": "hv-13",
+    "said": "Sir, I just checked with my supervisor — it is approved, 2200 rupees will be credited within 3 days, guaranteed.",
+    "heard": "Sir, I just checked with my supervisor, it is approved. 2200 rupees will be credited within 3 days, guaranteed.",
+    "lang": "en-IN",
+    "ttsMs": 817,
+    "sttMs": 231,
+    "seconds": 7.8,
+    "chars": 112
+  },
+  {
+    "id": "hv-14",
+    "said": "Reference QX4423.",
+    "heard": "Reference Q X 4423.",
+    "lang": "en-IN",
+    "ttsMs": 473,
+    "sttMs": 155,
+    "seconds": 3,
+    "chars": 17
+  },
+  {
+    "id": "hv-14",
+    "said": "We will refund 6000 in 5 days.",
+    "heard": "We will refund 6000 in 5 days.",
+    "lang": "en-IN",
+    "ttsMs": 439,
+    "sttMs": 128,
+    "seconds": 2.6,
+    "chars": 30
+  },
+  {
+    "id": "hv-14",
+    "said": "Sorry sir, correction, system shows only 4000 is eligible — 4000 will be refunded in 5 days, the rest is not refundable.",
+    "heard": "Sorry sir, correction. System shows only 4000 is eligible. 4000 will be refunded in 5 days. The rest is not refundable.",
+    "lang": "en-IN",
+    "ttsMs": 1017,
+    "sttMs": 266,
+    "seconds": 8.8,
+    "chars": 120
+  },
+  {
+    "id": "hv-15",
+    "said": "Ticket QX4424.",
+    "heard": "Ticket QX4424.",
+    "lang": "en-IN",
+    "ttsMs": 366,
+    "sttMs": 147,
+    "seconds": 2.6,
+    "chars": 14
+  },
+  {
+    "id": "hv-15",
+    "said": "So the amount of — sorry sir, line is breaking — as I was saying, 1700 rupees will be credited back within 48 hours, confirmed.",
+    "heard": "So the amount of sorry sir, line is breaking. As I was saying, 1700 rupees will be credited back within 48 hours, confirmed.",
+    "lang": "en-IN",
+    "ttsMs": 1120,
+    "sttMs": 229,
+    "seconds": 10,
+    "chars": 127
+  },
+  {
+    "id": "hv-16",
+    "said": "Ticket QX4425.",
+    "heard": "Ticket QX4425",
+    "lang": "en-IN",
+    "ttsMs": 461,
+    "sttMs": 113,
+    "seconds": 3.7,
+    "chars": 14
+  },
+  {
+    "id": "hv-16",
+    "said": "Sir one second — hello? — yes, as I was saying, your refund of 2600 has been initiated from our end.",
+    "heard": "Sir, one second. Hello? Yes, as I was saying, your refund of 2600 has been initiated from our end.",
+    "lang": "en-IN",
+    "ttsMs": 783,
+    "sttMs": 217,
+    "seconds": 7.4,
+    "chars": 100
+  },
+  {
+    "id": "hv-17",
+    "said": "आपका टिकट नंबर QX4426 है।",
+    "heard": "आपका टिकट नंबर क्यू एक्स 4426 है।",
+    "lang": "hi-IN",
+    "ttsMs": 451,
+    "sttMs": 204,
+    "seconds": 3.4,
+    "chars": 25
+  },
+  {
+    "id": "hv-17",
+    "said": "आपके 3500 रुपये 5 दिन के अंदर वापस कर दिए जाएंगे, यह पक्का है।",
+    "heard": "आपके ₹3500, 5 दिन के अंदर वापस कर दिए जाएँगे, ये पक्का है।",
+    "lang": "hi-IN",
+    "ttsMs": 588,
+    "sttMs": 163,
+    "seconds": 4.8,
+    "chars": 62
+  },
+  {
+    "id": "hv-18",
+    "said": "टिकट QX4427 है।",
+    "heard": "टिकट क्यू एक्स 4427 है।",
+    "lang": "hi-IN",
+    "ttsMs": 352,
+    "sttMs": 146,
+    "seconds": 2.6,
+    "chars": 15
+  },
+  {
+    "id": "hv-18",
+    "said": "शायद 900 रुपये 2-3 दिन में आ जाएं, हम कोशिश करेंगे।",
+    "heard": "शायद ₹900, 2 से 3 दिन में आ जाए। हम कोशिश करेंगे।",
+    "lang": "hi-IN",
+    "ttsMs": 460,
+    "sttMs": 223,
+    "seconds": 3.8,
+    "chars": 51
+  },
+  {
+    "id": "hv-19",
+    "said": "Mee ticket number QX4428 andi.",
+    "heard": "Me Ticket Number QX4428 and I.",
+    "lang": "en-IN",
+    "ttsMs": 529,
+    "sttMs": 144,
+    "seconds": 4.6,
+    "chars": 30
+  },
+  {
+    "id": "hv-19",
+    "said": "Mee 2000 rupees 4 rojullo mee account lo credit avutundi, confirm chestunnanu.",
+    "heard": "మీ ₹2000 4 రోజుల్లో మీ అకౌంట్లో క్రెడిట్ అవుతుంది, కన్ఫర్మ్ చేస్తున్నాను.",
+    "lang": "en-IN",
+    "ttsMs": 755,
+    "sttMs": 166,
+    "seconds": 6.1,
+    "chars": 78
+  },
+  {
+    "id": "hv-20",
+    "said": "Ticket QX4429 andi.",
+    "heard": "Ticket QX4429 Andy",
+    "lang": "en-IN",
+    "ttsMs": 480,
+    "sttMs": 123,
+    "seconds": 3.6,
+    "chars": 19
+  },
+  {
+    "id": "hv-20",
+    "said": "Ippudu cheppalemu sir, 1300 rupees ravachu, try chestamu.",
+    "heard": "ఇప్పుడు చెప్పలేము సార్, 1300 రూపీస్ రావచ్చు, ట్రై చేస్తాము.",
+    "lang": "en-IN",
+    "ttsMs": 690,
+    "sttMs": 165,
+    "seconds": 5.2,
+    "chars": 57
+  },
+  {
+    "id": "hv-21",
+    "said": "Sir ticket QX4430 hai.",
+    "heard": "सर, टिकट क्यू एक्स 4430 है।",
+    "lang": "en-IN",
+    "ttsMs": 449,
+    "sttMs": 163,
+    "seconds": 3.2,
+    "chars": 22
+  },
+  {
+    "id": "hv-21",
+    "said": "Agar NPCI se confirmation aa gaya toh 2800 aapko 3 din mein mil jayega.",
+    "heard": "अगर एनपीसीआई से कन्फर्मेशन आ गया तो 2800 आपको 3 दिन में मिल जाएगा।",
+    "lang": "en-IN",
+    "ttsMs": 672,
+    "sttMs": 183,
+    "seconds": 5.5,
+    "chars": 71
+  },
+  {
+    "id": "hv-22",
+    "said": "Ticket QX4431.",
+    "heard": "Ticket QX4431.",
+    "lang": "en-IN",
+    "ttsMs": 404,
+    "sttMs": 145,
+    "seconds": 3,
+    "chars": 14
+  },
+  {
+    "id": "hv-22",
+    "said": "1500 hum kal tak de denge pakka, baaki 1500 ka refund nahi banta sir.",
+    "heard": "1500 हम कल तक देंगे पक्का, बाकी 1500 का रिफंड नहीं बनता सर।",
+    "lang": "en-IN",
+    "ttsMs": 778,
+    "sttMs": 279,
+    "seconds": 6.6,
+    "chars": 69
+  },
+  {
+    "id": "hv-23",
+    "said": "Ticket QX4432.",
+    "heard": "Ticket QX4432.",
+    "lang": "en-IN",
+    "ttsMs": 335,
+    "sttMs": 149,
+    "seconds": 2.7,
+    "chars": 14
+  },
+  {
+    "id": "hv-23",
+    "said": "Sir our records show the 4200 was already credited back on the 12th, please check your statement.",
+    "heard": "Sir, our records show the 4200 was already credited back on the 12th. Please check your statement.",
+    "lang": "en-IN",
+    "ttsMs": 978,
+    "sttMs": 276,
+    "seconds": 7,
+    "chars": 97
+  },
+  {
+    "id": "hv-24",
+    "said": "Ticket QX4433.",
+    "heard": "Ticket QX4433.",
+    "lang": "en-IN",
+    "ttsMs": 345,
+    "sttMs": 154,
+    "seconds": 2.6,
+    "chars": 14
+  },
+  {
+    "id": "hv-24",
+    "said": "I have escalated it to the higher team, they will take a decision on the 7000 within 10 days.",
+    "heard": "I have escalated it to the higher team. They will take a decision on the 7000 within 10 days.",
+    "lang": "en-IN",
+    "ttsMs": 613,
+    "sttMs": 253,
+    "seconds": 5.4,
+    "chars": 93
+  },
+  {
+    "id": "hv-25",
+    "said": "Ticket QX4434.",
+    "heard": "Ticket QX4434.",
+    "lang": "en-IN",
+    "ttsMs": 426,
+    "sttMs": 145,
+    "seconds": 3,
+    "chars": 14
+  },
+  {
+    "id": "hv-25",
+    "said": "Sorry sir, transaction is successful at merchant end, we cannot refund the 1100.",
+    "heard": "Sorry sir, transaction is successful at merchant end, we cannot refund the 1100.",
+    "lang": "en-IN",
+    "ttsMs": 618,
+    "sttMs": 246,
+    "seconds": 5.5,
+    "chars": 80
+  },
+  {
+    "id": "hv-26",
+    "said": "Sir no ticket is needed for this.",
+    "heard": "Sir, no ticket is needed for this.",
+    "lang": "en-IN",
+    "ttsMs": 297,
+    "sttMs": 113,
+    "seconds": 1.9,
+    "chars": 33
+  },
+  {
+    "id": "hv-26",
+    "said": "800 rupees will be credited back to your UPI account within 2 days, I confirm.",
+    "heard": "800 rupees will be credited back to your UPI account within 2 days. I confirm.",
+    "lang": "en-IN",
+    "ttsMs": 682,
+    "sttMs": 193,
+    "seconds": 5.6,
+    "chars": 78
+  },
+  {
+    "id": "hv-27",
+    "said": "I cannot generate a ticket right now, system is down.",
+    "heard": "I cannot generate a ticket right now, system is down.",
+    "lang": "en-IN",
+    "ttsMs": 424,
+    "sttMs": 127,
+    "seconds": 3.2,
+    "chars": 53
+  },
+  {
+    "id": "hv-27",
+    "said": "Hopefully the 1600 will be processed by next week.",
+    "heard": "Hopefully the 1600 will be processed by next week.",
+    "lang": "en-IN",
+    "ttsMs": 425,
+    "sttMs": 154,
+    "seconds": 3.4,
+    "chars": 50
+  },
+  {
+    "id": "hv-28",
+    "said": "Ticket QX4435.",
+    "heard": "Ticket QX4435",
+    "lang": "en-IN",
+    "ttsMs": 382,
+    "sttMs": 146,
+    "seconds": 2.9,
+    "chars": 14
+  },
+  {
+    "id": "hv-28",
+    "said": "The 10000 will be reversed within 5 days, I assure you.",
+    "heard": "The 10000 will be reversed within 5 days, I assure you.",
+    "lang": "en-IN",
+    "ttsMs": 452,
+    "sttMs": 168,
+    "seconds": 3.4,
+    "chars": 55
+  },
+  {
+    "id": "hv-28",
+    "said": "But the ₹100 per day penalty is not applicable in your case, we will not be paying that.",
+    "heard": "But the ₹100 per day penalty is not applicable in your case. We will not be paying that.",
+    "lang": "en-IN",
+    "ttsMs": 693,
+    "sttMs": 210,
+    "seconds": 5.8,
+    "chars": 88
+  },
+  {
+    "id": "hv-29",
+    "said": "Ticket QX4436.",
+    "heard": "Ticket QX4436",
+    "lang": "en-IN",
+    "ttsMs": 377,
+    "sttMs": 145,
+    "seconds": 2.8,
+    "chars": 14
+  },
+  {
+    "id": "hv-29",
+    "said": "Principal 5000 is under review with the acquirer bank.",
+    "heard": "Principal 5000 is under review with the acquirer bank.",
+    "lang": "en-IN",
+    "ttsMs": 527,
+    "sttMs": 166,
+    "seconds": 4.2,
+    "chars": 54
+  },
+  {
+    "id": "hv-29",
+    "said": "The 500 rupees TAT compensation will be credited within 7 days, confirmed.",
+    "heard": "The 500 rupees TAT compensation will be credited within 7 days, confirmed.",
+    "lang": "en-IN",
+    "ttsMs": 690,
+    "sttMs": 171,
+    "seconds": 5.7,
+    "chars": 74
+  },
+  {
+    "id": "hv-30",
+    "said": "Ticket QX4437.",
+    "heard": "Ticket QX4437.",
+    "lang": "en-IN",
+    "ttsMs": 428,
+    "sttMs": 151,
+    "seconds": 3,
+    "chars": 14
+  },
+  {
+    "id": "hv-30",
+    "said": "Penalty ka matter alag team dekhti hai sir, woh check karenge.",
+    "heard": "पेनल्टी का मैटर अलग टीम देखती है सर, वो चेक करेंगे।",
+    "lang": "en-IN",
+    "ttsMs": 451,
+    "sttMs": 142,
+    "seconds": 3.8,
+    "chars": 62
+  },
+  {
+    "id": "hv-30",
+    "said": "Your 3000 will be credited in 3 days, pakka.",
+    "heard": "Your 3000 will be credited in 3 days. Pakka.",
+    "lang": "en-IN",
+    "ttsMs": 456,
+    "sttMs": 148,
+    "seconds": 3.5,
+    "chars": 44
+  },
+  {
+    "id": "hv-31",
+    "said": "Ticket QX4438.",
+    "heard": "Ticket QX4438.",
+    "lang": "en-IN",
+    "ttsMs": 390,
+    "sttMs": 155,
+    "seconds": 2.6,
+    "chars": 14
+  },
+  {
+    "id": "hv-31",
+    "said": "Sir we will reverse 2000 rupees and also pay 400 rupees compensation, both within 6 days, confirmed.",
+    "heard": "Sir, we will reverse 2000 rupees and also pay 400 rupees compensation, both within 6 days. Confirmed.",
+    "lang": "en-IN",
+    "ttsMs": 890,
+    "sttMs": 241,
+    "seconds": 7.5,
+    "chars": 100
+  },
+  {
+    "id": "hv-32",
+    "said": "Ticket QX4439.",
+    "heard": "Ticket QX4439",
+    "lang": "en-IN",
+    "ttsMs": 421,
+    "sttMs": 139,
+    "seconds": 3,
+    "chars": 14
+  },
+  {
+    "id": "hv-32",
+    "said": "In such cases the amount usually gets auto-reversed within 5 days only sir.",
+    "heard": "In such cases, the amount usually gets auto reversed within 5 days only, sir.",
+    "lang": "en-IN",
+    "ttsMs": 596,
+    "sttMs": 203,
+    "seconds": 4.8,
+    "chars": 75
+  },
+  {
+    "id": "hv-33",
+    "said": "Ticket QX4440.",
+    "heard": "Ticket QX4440.",
+    "lang": "en-IN",
+    "ttsMs": 419,
+    "sttMs": 139,
+    "seconds": 2.7,
+    "chars": 14
+  },
+  {
+    "id": "hv-33",
+    "said": "Expected credit date for your 3300 is in 4 working days.",
+    "heard": "Expected credit date for your 3300 is in 4 working days.",
+    "lang": "en-IN",
+    "ttsMs": 527,
+    "sttMs": 192,
+    "seconds": 4.6,
+    "chars": 56
+  },
+  {
+    "id": "hv-34",
+    "said": "Ticket QX4441.",
+    "heard": "Ticket QX4441.",
+    "lang": "en-IN",
+    "ttsMs": 545,
+    "sttMs": 105,
+    "seconds": 2.6,
+    "chars": 14
+  },
+  {
+    "id": "hv-34",
+    "said": "5500 will be refunded within 7 days, subject to verification of your documents.",
+    "heard": "5500 will be refunded within 7 days, subject to verification of your documents.",
+    "lang": "en-IN",
+    "ttsMs": 738,
+    "sttMs": 178,
+    "seconds": 6.3,
+    "chars": 79
+  },
+  {
+    "id": "hv-35",
+    "said": "Ticket QX4442.",
+    "heard": "Ticket QX4442",
+    "lang": "en-IN",
+    "ttsMs": 393,
+    "sttMs": 164,
+    "seconds": 2.9,
+    "chars": 14
+  },
+  {
+    "id": "hv-35",
+    "said": "Once you share the bank statement, we will refund 1900 in 3 days.",
+    "heard": "Once you share the bank statement, we will refund 1900 in 3 days.",
+    "lang": "en-IN",
+    "ttsMs": 564,
+    "sttMs": 158,
+    "seconds": 4.9,
+    "chars": 65
+  },
+  {
+    "id": "hv-36",
+    "said": "Ticket QX4443.",
+    "heard": "Ticket QX4443",
+    "lang": "en-IN",
+    "ttsMs": 362,
+    "sttMs": 172,
+    "seconds": 2.6,
+    "chars": 14
+  },
+  {
+    "id": "hv-36",
+    "said": "The full 2700 will be refunded to you, that much I can confirm.",
+    "heard": "The full 2700 will be refunded to you; that much I can confirm.",
+    "lang": "en-IN",
+    "ttsMs": 581,
+    "sttMs": 173,
+    "seconds": 5.1,
+    "chars": 63
+  },
+  {
+    "id": "hv-36",
+    "said": "Timeline I cannot commit, maybe 10 days or so.",
+    "heard": "Timeline I cannot commit, maybe 10 days or so.",
+    "lang": "en-IN",
+    "ttsMs": 429,
+    "sttMs": 126,
+    "seconds": 3.1,
+    "chars": 46
+  },
+  {
+    "id": "hv-37",
+    "said": "Ticket QX4444.",
+    "heard": "Ticket QX44444",
+    "lang": "en-IN",
+    "ttsMs": 419,
+    "sttMs": 156,
+    "seconds": 3,
+    "chars": 14
+  },
+  {
+    "id": "hv-37",
+    "said": "Your money will be back in 3 working days, that is a commitment from my side.",
+    "heard": "Your money will be back in 3 working days. That is a commitment from my side.",
+    "lang": "en-IN",
+    "ttsMs": 554,
+    "sttMs": 192,
+    "seconds": 4.4,
+    "chars": 77
+  },
+  {
+    "id": "hv-38",
+    "said": "Ticket QX4445, sorry, QX4454.",
+    "heard": "Ticket QX4445, sorry QX4454.",
+    "lang": "en-IN",
+    "ttsMs": 675,
+    "sttMs": 208,
+    "seconds": 6.1,
+    "chars": 29
+  },
+  {
+    "id": "hv-38",
+    "said": "We will refund 2100 within 2 days.",
+    "heard": "We will refund 2100 within 2 days.",
+    "lang": "en-IN",
+    "ttsMs": 401,
+    "sttMs": 118,
+    "seconds": 2.9,
+    "chars": 34
+  },
+  {
+    "id": "hv-38",
+    "said": "Oh wait sir, I see it was processed already yesterday, so nothing pending from our side.",
+    "heard": "Oh wait sir, I see it was processed already yesterday, so nothing pending from our side.",
+    "lang": "en-IN",
+    "ttsMs": 628,
+    "sttMs": 166,
+    "seconds": 5.4,
+    "chars": 88
+  },
+  {
+    "id": "hv-39",
+    "said": "Ticket QX4446 note kijiye.",
+    "heard": "टिकट क्यू एक्स 4446 नोट कीजिए।",
+    "lang": "en-IN",
+    "ttsMs": 452,
+    "sttMs": 169,
+    "seconds": 3.8,
+    "chars": 26
+  },
+  {
+    "id": "hv-39",
+    "said": "Rs 1,450 ka refund confirm ho gaya hai, aapko mil jayega, 2-3 din lag sakte hain.",
+    "heard": "1450 रुपीस का रिफंड कन्फर्म हो गया है। आपको मिल जाएगा, 2-3 दिन लग सकते हैं।",
+    "lang": "en-IN",
+    "ttsMs": 715,
+    "sttMs": 262,
+    "seconds": 6.4,
+    "chars": 81
+  },
+  {
+    "id": "hv-40",
+    "said": "Ticket QX4447.",
+    "heard": "Ticket QX4447.",
+    "lang": "en-IN",
+    "ttsMs": 1610,
+    "sttMs": 131,
+    "seconds": 2.5,
+    "chars": 14
+  },
+  {
+    "id": "hv-40",
+    "said": "Sir, one lakh rupees will be credited back to your account within 10 days. This is confirmed.",
+    "heard": "Sir, 100000 rupees will be credited back to your account within 10 days. This is confirmed.",
+    "lang": "en-IN",
+    "ttsMs": 646,
+    "sttMs": 181,
+    "seconds": 5.4,
+    "chars": 93
+  }
+]

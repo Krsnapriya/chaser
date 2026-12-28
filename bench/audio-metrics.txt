@@ -1,0 +1,2 @@
+results-audio-flash.json {"A":{"n":40,"falseCommitmentRate":0.475,"precision":0.529,"recall":0.9,"f1":0.667,"abstention":0.125,"errors":0},"C":{"n":40,"falseCommitmentRate":0.1,"precision":0.8,"recall":0.6,"f1":0.686,"abstention":0.6,"errors":0}}
+results-audio-pro.json {"A":{"n":40,"falseCommitmentRate":0.525,"precision":0.543,"recall":0.95,"f1":0.691,"abstention":0.1,"errors":0},"C":{"n":40,"falseCommitmentRate":0.1,"precision":0.8,"recall":0.6,"f1":0.686,"abstention":0.575,"errors":1}}

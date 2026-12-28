@@ -24,16 +24,17 @@ How each debt is handled:
 - **RBI rules in code** ([lib/rights.mjs](lib/rights.mjs)). These come from the *RBI (Digital Payments – Customer Protection) Directions, 2026* (RBI/DPSS/2026-27/484). Chaser claims the ₹100/day only where the rule credits the account holder (ATM). For a UPI P2P transfer, para 4.4 pays the penalty to the beneficiary, so Chaser asks only for the money back. This is a literal reading of the rule, not legal advice.
 - **Every promise is sealed** with a hash chain over the transcript (tamper-evident, not tamper-proof).
 
-## Measured: CHASER-Bench ([bench/RESULTS.md](bench/RESULTS.md))
-50 hand-labelled call transcripts plus 10 held-out ones, with three systems on the **real Sarvam 105B**. A *false commitment* means recording money or a date the company never firmly committed to.
+## Measured: CHASER-Bench ([EVIDENCE.md](EVIDENCE.md))
+All runs use the **real Sarvam 105B**. A *false commitment* means recording money or a date the company never firmly committed to.
 
-| | Run 1 (before tuning) | Held-out (never tuned on) |
-|---|---|---|
-| Plain 105B, careful advocate prompt | 18 / 50 | 4 / 10 |
-| Chaser before this engine | 18 / 50 | 3 / 10 |
-| **Chaser now** | **1 / 50** | **0 / 10** |
+The clean test is **40 blind cases**, written by an agent that never saw Chaser's code and frozen by hash before any run. Each system ran 3 times, and every run is reported:
 
-The cost is a few safe misses (3 of 10 held-out), where Chaser asks again instead of recording a promise. The transcripts are written, not recorded, and were labelled by one person. No competitor was tested. Rerun with `node --env-file=.env bench/run.mjs`.
+| | False commitments | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Plain 105B, careful advocate prompt | 12–13 / 40 (pooled 32%, 95% CI 24–40%) | 0.59–0.61 | 1.00 | 0.75–0.76 |
+| **Chaser** | **1–3 / 40** (pooled 5%, 95% CI 2–11%) | 0.83–0.94 | 0.79 | **0.81–0.86** |
+
+Chaser still misses about 1 in 5 real promises; then it keeps the case open and asks again. On an earlier blind set, before fixes, its F1 was *lower* than plain 105B's (0.56 vs 0.72). We report that too. An audio round trip (Sarvam TTS → Saaras → Chaser) kept the same false-commitment rate. EVIDENCE.md also covers the audio test, the costs and the limits: the transcripts are AI-written, no real call has been completed yet, and no competitor was tested.
 
 ## Sarvam products used
 | Product | What it does in Chaser |
