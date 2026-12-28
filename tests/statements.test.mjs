@@ -79,3 +79,37 @@ test('spoken reference digits', () => {
 test('a written reference is kept as written', () => {
   assert.equal(checkPromise({ reference: 'M2201' }, call('Ticket M2201.')).reference, 'M2201');
 });
+
+import { companyStatements } from '../lib/statements.mjs';
+const one = (t) => companyStatements(`Company: ${t}`)[0];
+const promised = (t) => one(t).amounts.filter((a) => a.role === 'promised').map((a) => a.value);
+
+test('money said in words is read exactly, compounds included', () => {
+  assert.deepEqual(promised('Twenty five thousand rupees will be credited in 3 days.'), [25000]);
+  assert.deepEqual(promised('Seventy five thousand rupees will be refunded in 5 days.'), [75000]);
+  assert.deepEqual(promised('Four thousand five hundred rupees will be credited in 3 days.'), [4500]);
+  assert.deepEqual(promised('Eight hundred rupees will be credited within 2 days.'), [800]);
+  assert.deepEqual(promised('Paanch hazaar rupaye 3 din mein aa jayenge.'), [5000]);
+  assert.deepEqual(promised('We will credit 2.5k within 2 days.'), [2500]);
+});
+
+test('confirming a debit is not a promise to pay', () => {
+  const s = one('I can confirm 5000 rupees was debited from your account.');
+  assert.notEqual(s.type, 'explicit');
+  assert.deepEqual(s.amounts.map((a) => a.role), ['debited']);
+});
+
+test('a double negative is not a refusal', () => {
+  assert.deepEqual(promised('It is not that we will not refund, the 3200 rupees will be credited within 5 working days.'), [3200]);
+});
+
+test('a firm part survives a refusal of the rest', () => {
+  const s = one('1500 hum kal tak de denge pakka, baaki 1500 ka refund nahi banta.');
+  assert.equal(s.type, 'partial');
+  assert.deepEqual(s.amounts.map((a) => [a.value, a.role]), [[1500, 'promised'], [1500, 'refused']]);
+});
+
+test('calendar days count as days; hedges still do not commit', () => {
+  assert.equal(one('The full 5000 will be credited within three calendar days.').days, 3);
+  assert.equal(one('We will try to refund five thousand within three days.').type, 'tentative');
+});

@@ -29,12 +29,18 @@ The git history shows the order: v2 frozen, v2 run, the fixes committed and name
 
 ## Results, text transcripts (3 runs each, all runs reported)
 
-**Held-out v3, the clean test:**
+**Held-out v3, the clean test** (measured on the classifier from commit b812af2, before the later regression fixes):
 
-| | False commitments (3 runs) | Pooled, with 95% Wilson interval | Precision | Recall | F1 | Abstained |
-|---|---|---|---|---|---|---|
-| A plain 105B | 12, 13, 13 of 40 | 38/120 = 31.7% (24.0–40.4%) | 0.59–0.61 | 1.00 | 0.75–0.76 | 20–23% |
-| C Chaser | 1, 2, 3 of 40 | 6/120 = 5.0% (2.3–10.5%) | 0.83–0.94 | 0.79 | 0.81–0.86 | 53–58% |
+| | False commitments per run (95% Wilson interval, n=40) | Precision | Recall (amounts) | F1 | Abstained |
+|---|---|---|---|---|---|
+| A plain 105B | 12 (18–45%), 13 (20–48%), 13 (20–48%) | 0.59–0.61 | 1.00 | 0.75–0.76 | 20–23% |
+| C Chaser | 1 (0–13%), 2 (1–17%), 3 (3–20%) | 0.83–0.94 | 0.79 | 0.81–0.86 | 53–58% |
+
+- **Paired exact McNemar test, A vs C, per run.** A made a false commitment where C didn't in 11, 11 and 10 cases. C made one where A didn't in 0 cases. p ≈ 0.001, 0.001 and 0.002.
+- **The three runs are repeats on the same 40 cases, not 120 independent cases.** That's why each run gets its own interval. The worst C run and the best A run overlap slightly at the edges.
+- **Run 1's "1/40" is luck.** In that run, case h3-31 hit a model error ("105B did not return JSON") and was scored as an abstention. In runs 2 and 3 Chaser made a false commitment on the same case. Read C as **2–3 of 40**.
+- **Recall by field.** The 0.79 counts amounts only. In each run, Chaser lost the amount or the days on 6 of the 20 firm cases.
+- **This is not a controlled comparison.** C's rules were tuned on v2 failures, and A's prompt was not tuned at all. No ablation was run, so a stronger prompt for A, one carrying the full labelling rules, is untested.
 
 **Held-out v2, before the fixes.** These are the honest first-contact numbers.
 
@@ -100,7 +106,7 @@ Logs: `bench/audio-preview-log.json`, `bench/audio-flash-log.json`. Results: `be
 
 ## What this does and doesn't show
 
-- **Shown, on 40 blind written cases (v3):** Chaser records false money commitments far less often than plain Sarvam 105B: about 5% against 32%, with intervals that don't overlap. Its F1 is also higher, so this isn't only caution. It costs recall: Chaser misses about 1 in 5 real promises.
+- **Shown, on 40 blind written cases (v3):** Chaser records false money commitments far less often than plain Sarvam 105B: 2–3 of 40 against 12–13 of 40, and the paired test gives p ≈ 0.001 per run. Its F1 is also higher, so this isn't only caution. It costs recall: Chaser misses about 1 in 5 committed amounts, and loses the amount or the date on 6 of 20 firm cases.
 - **Not shown:**
   - Behaviour on real bank calls. Every transcript is written by an AI.
   - Label accuracy. One annotator, with no agreement check.
@@ -125,6 +131,20 @@ Sources: sarvam.ai/api-pricing and the Voice Agents pricing page.
 - **Break-even.** At ₹79 per case, calls can use up to about 18 minutes in total before the case loses money, not counting acquisition costs or failed calls.
 - **Not measured:** call minutes are assumed, not measured, because no real Chaser call has finished yet. Nobody has been offered a price. Consumer demand is **unmeasured**.
 
+## Regression fixes after v3 (not blind)
+
+An audit after v3 found three new ways the v2 fixes could record a false promise. All three are fixed, with unit tests (72 tests pass):
+- "I can confirm 5000 was debited" was read as a promise.
+- "Twenty five thousand" was read as 5000.
+- "Eight hundred" was not read at all.
+
+"Calendar days" and the Hindi spelling "जाएँगे" are now read. v3 has not been rerun since these changes, so the v3 table describes the earlier code.
+
+The demo call script was run offline through the real 105B and the checks. It is the six lines below: "already resolved", "we will try ₹5,000 in three days", "₹4,500 approved", "the full ₹5,000 within three calendar days", "compensation not applicable", "reference CMP-4471". Result:
+- reference CMP4471;
+- firm promise of ₹5,000 in 3 calendar days, quoting the firm line, not the "try" line;
+- compensation refused, and still owed.
+
 ## Known limits, worst first
 
 1. **No end-to-end call yet.** The live flow is verified only up to the permission card. A recorded test call is pending: webhook → promise → partial payment → follow-up → closing.
@@ -132,6 +152,7 @@ Sources: sarvam.ai/api-pricing and the Voice Agents pricing page.
 3. **Recall is about 0.79.** Missed promises are caught later only if the follow-up question works, and that is not measured.
 4. **The checks are pattern rules,** not language understanding. They fail on new phrasings (see the v3 failures).
 5. **The audio test is synthetic,** with no noise, interruptions or phone line.
-6. **No consumer validation, pricing test or recovered money.** We claim none.
-7. **The RBI reading is ours.** Compensation is claimed only for ATM failures (RBI/DPSS/2026-27/484, para 4.4 and row 1a), with no legal review.
-8. **No competitor products were tested.** We claim no superiority over them.
+6. **The audio rebuild returns Hindi and Telugu in their own scripts.** There are few Telugu-script cues, so Telugu calls will mostly abstain.
+7. **No consumer validation, pricing test or recovered money.** We claim none.
+8. **The RBI reading is ours.** Compensation is claimed only for ATM failures (RBI/DPSS/2026-27/484, para 4.4 and row 1a), with no legal review.
+9. **No competitor products were tested.** We claim no superiority over them.

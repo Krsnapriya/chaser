@@ -27,14 +27,14 @@ How each debt is handled:
 ## Measured: CHASER-Bench ([EVIDENCE.md](EVIDENCE.md))
 All runs use the **real Sarvam 105B**. A *false commitment* means recording money or a date the company never firmly committed to.
 
-The clean test is **40 blind cases**, written by an agent that never saw Chaser's code and frozen by hash before any run. Each system ran 3 times, and every run is reported:
+The clean test is **40 blind cases**, written by an agent that never saw Chaser's code and frozen by hash before any run. Each system ran 3 times, and every run is reported. A paired exact test gives p ≈ 0.001 per run:
 
 | | False commitments | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Plain 105B, careful advocate prompt | 12–13 / 40 (pooled 32%, 95% CI 24–40%) | 0.59–0.61 | 1.00 | 0.75–0.76 |
-| **Chaser** | **1–3 / 40** (pooled 5%, 95% CI 2–11%) | 0.83–0.94 | 0.79 | **0.81–0.86** |
+| Plain 105B, careful advocate prompt | 12–13 / 40 | 0.59–0.61 | 1.00 | 0.75–0.76 |
+| **Chaser** | **1–3 / 40** (2–3 when one model error is counted) | 0.83–0.94 | 0.79 | **0.81–0.86** |
 
-Chaser still misses about 1 in 5 real promises; then it keeps the case open and asks again. On an earlier blind set, before fixes, its F1 was *lower* than plain 105B's (0.56 vs 0.72). We report that too. An audio round trip (Sarvam TTS → Saaras → Chaser) kept the same false-commitment rate. EVIDENCE.md also covers the audio test, the costs and the limits: the transcripts are AI-written, no real call has been completed yet, and no competitor was tested.
+Chaser still misses about 1 in 5 committed amounts. Its rules were tuned on an earlier blind set while the plain prompt was not tuned, and no ablation was run. When it misses a promise, then it keeps the case open and asks again. On an earlier blind set, before fixes, its F1 was *lower* than plain 105B's (0.56 vs 0.72). We report that too. An audio round trip (Sarvam TTS → Saaras → Chaser) kept the same false-commitment rate. EVIDENCE.md also covers the audio test, the costs and the limits: the transcripts are AI-written, no real call has been completed yet, and no competitor was tested.
 
 ## Sarvam products used
 | Product | What it does in Chaser |
