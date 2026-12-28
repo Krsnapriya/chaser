@@ -5,8 +5,14 @@
 // Run: node --env-file=.env bench/run.mjs   (needs SARVAM_API_KEY; about 150 model calls)
 import { writeFile } from 'node:fs/promises';
 import { CASES as MAIN, HELDOUT } from './cases.mjs';
-const CASES = process.argv.includes('--heldout') ? HELDOUT : MAIN;
-const OUT = process.argv.includes('--heldout') ? './results-heldout.json' : './results.json';
+import { readFile } from 'node:fs/promises';
+// --set v2 runs the blind held-out v2 set; --json file.json runs cases rebuilt from audio; --out names the results file.
+const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+const CASES = arg('--json') ? JSON.parse(await readFile(arg('--json'), 'utf8'))
+  : arg('--set') === 'v2' ? (await import('./heldout-v2.mjs')).HELDOUT_V2
+  : process.argv.includes('--heldout') ? HELDOUT : MAIN;
+const OUT = arg('--out') ? `./${arg('--out')}` : process.argv.includes('--heldout') ? './results-heldout.json' : './results.json';
+const ONLY = arg('--arms') ? arg('--arms').split(',') : null;
 import * as ai from '../lib/sarvam.mjs';
 import { transcriptText, extractPromise as extractNow } from '../lib/promise.mjs';
 import { extractPromise as extractBefore } from './promise-before.mjs';
@@ -73,17 +79,18 @@ const rows = [];
 for (const c of CASES) {
   const text = transcript(c);
   const row = { id: c.id, group: c.group, label: c.label };
-  for (const [arm, fn] of Object.entries(ARMS)) {
+  for (const [arm, fn] of Object.entries(ARMS).filter(([a]) => !ONLY || ONLY.includes(a))) {
     const r = await timed(() => fn(text));
     row[arm] = { got: r.out, ms: r.ms, error: r.error, ...score(c.label, r.out) };
   }
   rows.push(row);
-  process.stdout.write(`${c.id} ${Object.keys(ARMS).map((a) => `${a}:${row[a].falseCommitment ? 'FALSE' : row[a].amount && row[a].days && row[a].reference ? 'ok' : 'miss'}`).join(' ')}\n`);
+  process.stdout.write(`${c.id} ${Object.keys(row).filter((a) => ARMS[a]).map((a) => `${a}:${row[a].falseCommitment ? 'FALSE' : row[a].amount && row[a].days && row[a].reference ? 'ok' : 'miss'}`).join(' ')}\n`);
 }
 
 const pct = (n, d) => `${d ? Math.round((100 * n) / d) : 0}%`;
 const summary = {};
-for (const arm of Object.keys(ARMS)) {
+const USED = Object.keys(ARMS).filter((a) => !ONLY || ONLY.includes(a));
+for (const arm of USED) {
   const r = rows.map((x) => x[arm]);
   summary[arm] = {
     falseCommitments: r.filter((x) => x.falseCommitment).length,
@@ -98,6 +105,6 @@ for (const arm of Object.keys(ARMS)) {
   };
 }
 const groups = [...new Set(CASES.map((c) => c.group))];
-const byGroup = Object.fromEntries(groups.map((g) => [g, Object.fromEntries(Object.keys(ARMS).map((a) => [a, rows.filter((x) => x.group === g && x[a].falseCommitment).length]))]));
+const byGroup = Object.fromEntries(groups.map((g) => [g, Object.fromEntries(USED.map((a) => [a, rows.filter((x) => x.group === g && x[a].falseCommitment).length]))]));
 await writeFile(new URL(OUT, import.meta.url), JSON.stringify({ ran: new Date().toISOString(), model: 'sarvam-105b', cases: CASES.length, summary, falseCommitmentsByGroup: byGroup, rows }, null, 2));
 console.log(JSON.stringify({ summary, falseCommitmentsByGroup: byGroup }, null, 2));
