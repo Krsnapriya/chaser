@@ -12,7 +12,7 @@ import { owed, SOURCE } from './lib/rights.mjs';
 import { transcriptText, extractPromise, seal, verifySeals, promiseText } from './lib/promise.mjs';
 import SAMPLE from './demo/sample-case.json' with { type: 'json' };
 // The recording of a real test call, replayed by the sample case. Absent until one is recorded.
-const RECORDED = await import('./demo/call-transcript.json', { with: { type: 'json' } }).then((m) => m.default, () => null);
+import RECORDED from './demo/call-transcript.json' with { type: 'json' };
 
 const ROOT = import.meta.dirname;
 const FAKE = process.env.CHASER_FAKE === '1' || !process.env.SARVAM_API_KEY;
@@ -175,7 +175,7 @@ export async function callOutcome(id, { status, transcript, toolRef }) {
 // test call instead of dialling (judges can't add their number to the test list).
 async function demoCall(id) {
   const rec = RECORDED;
-  if (!rec) throw Object.assign(new Error('the sample call recording is not available yet'), { code: 'no_sample' });
+  if (!rec?.transcript) throw Object.assign(new Error('the sample call recording is not available yet'), { code: 'no_sample' });
   await ledger.addCall(id, { phone: 'sample', attempt: 'recorded-call', follow_up: false, sample: true });
   const c = await ledger.move(id, 'called', 'sample call: replaying the recording of a real test call');
   await notify(c, 'Chaser is on the call', 'Sample case: replaying a real recorded call.');
