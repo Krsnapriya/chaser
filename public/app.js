@@ -22,6 +22,7 @@ $('care').value = localStorage.care || '';
 $('lang').onchange = () => { localStorage.lang = lang(); };
 $('callLang').value = localStorage.callLang || 'English';
 $('callLang').onchange = () => { localStorage.callLang = $('callLang').value; };
+api('/api/status').then((st) => $('sampleBox').classList.toggle('hidden', !st.sample)).catch(() => {});
 $('sample').onclick = async () => {
   try { const r = await post('/api/sample', { language: lang() }); banner(r.message); load(); $('cases').scrollIntoView({ behavior: 'smooth' }); }
   catch (e) { say(e.message); }
@@ -174,14 +175,19 @@ function caseRow(c) {
 
 // What the bank owes, worked out by code from the RBI rule (never by the model).
 function owedCard(c) {
-  const r = c.rights;
+  const r = c.rights, rs = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
+  const mine = r.payee === 'you';
+  const title = mine ? (r.compensation ? 'The bank owes you extra' : 'Within the RBI deadline')
+    : r.daysLate ? `The bank is ${r.daysLate} day${r.daysLate > 1 ? 's' : ''} past the RBI deadline` : 'Within the RBI deadline';
+  const note = mine
+    ? (r.compensation ? `Your money: ${rs(c.amount)}. Compensation: ${r.daysLate} day${r.daysLate > 1 ? 's' : ''} past the deadline (${r.deadline}) × ₹100, credited to you without a claim.`
+      : `The bank has until ${r.deadline} to return it. After that it owes you ₹100 a day.`)
+    : `It had to reverse your ${rs(c.amount)} by ${r.deadline}. RBI's ₹100-a-day penalty for this kind of payment goes ${r.payee === 'receiver' ? 'to the receiver' : 'to whoever the rule names'}, so Chaser asks for your money back, not the penalty.`;
   return el('div', { className: 'owed' },
-    el('b', { textContent: r.compensation ? 'The bank owes you extra' : 'Within the RBI deadline' }),
-    r.compensation ? el('div', { className: 'big', textContent: `₹${(c.amount || 0).toLocaleString('en-IN')} + ₹${r.compensation.toLocaleString('en-IN')}` }) : null,
-    el('div', { className: 'muted', textContent: r.compensation
-      ? `Your money: ₹${(c.amount || 0).toLocaleString('en-IN')}. Compensation: ${r.daysLate} day${r.daysLate > 1 ? 's' : ''} past the deadline (${r.deadline}) × ₹100.`
-      : `The bank has until ${r.deadline} to return it. After that it owes ₹100 a day.` }),
-    el('div', { className: 'muted', textContent: r.rule }),
+    el('b', { textContent: title }),
+    mine && r.compensation ? el('div', { className: 'big', textContent: `${rs(c.amount)} + ${rs(r.compensation)}` }) : null,
+    el('div', { className: 'muted', textContent: note }),
+    el('div', { className: 'muted', textContent: `As of ${r.asOf}. ${r.rule}` }),
     c.source ? el('a', { href: c.source.url, target: '_blank', rel: 'noopener', textContent: `Source: ${c.source.ref}`, className: 'muted' }) : null);
 }
 

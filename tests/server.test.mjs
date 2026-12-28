@@ -110,14 +110,21 @@ test('each phone sees and acts on its own cases only', async () => {
   assert.equal((await fetch(base + '/api/cases')).status, 401, 'no owner, no cases');
 });
 
-test('failed UPI payment: code works out the RBI compensation; it goes on the permission card', async () => {
+test('failed UPI transfer: deadline worked out by code; no compensation claimed (it is the receiver\'s)', async () => {
   const { case: c0 } = await (await task({ said: 'Sent ₹2,000 by UPI on 18-12-2026, debited but not received', bill: undefined })).json(); await idle();
   const c = await get(c0.id);
   assert.equal(c.kind, 'failed_payment'); assert.equal(c.paymentType, 'upi_transfer'); assert.equal(c.txnDate, '2026-12-18');
-  assert.equal(c.rights.deadline, '2026-12-19');
+  assert.equal(c.rights.deadline, '2026-12-19'); assert.equal(c.rights.payee, 'receiver'); assert.equal(c.rights.compensation, 0);
+  assert.ok(!c.permission.will.some((w) => /compensation/.test(w)));
+  assert.match(c.source.ref, /RBI\/DPSS\/2026-27\/484/);
+});
+
+test('failed ATM withdrawal: ₹100 a day for you goes on the permission card', async () => {
+  const { case: c0 } = await (await task({ said: 'ATM did not give cash on 20-12-2026 but ₹5,000 was debited', bill: undefined })).json(); await idle();
+  const c = await get(c0.id);
+  assert.equal(c.paymentType, 'atm'); assert.equal(c.rights.payee, 'you'); assert.equal(c.rights.deadline, '2026-12-25');
   assert.equal(c.rights.compensation, c.rights.daysLate * 100);
   if (c.rights.compensation) assert.ok(c.permission.will.some((w) => /compensation under RBI rules/.test(w)));
-  assert.match(c.source.ref, /RBI\/DPSS\/2026-27\/484/);
 });
 
 test('webhook: needs the per-call secret; transcript gives a sealed promise and moves the case', async () => {

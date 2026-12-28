@@ -42,3 +42,17 @@ test('seals detect a changed promise or transcript', () => {
 test('plain sentence', () => {
   assert.match(promiseText({ reference: 'CMP-4471', amount: 2000, days: 3, quote: null, outcome: 'registered' }, { biller: 'Sunrise Bank' }), /Sunrise Bank registered your complaint\. Reference CMP-4471\. They agreed to ₹2,000\. They promised it within 3 days\./);
 });
+
+test('Chaser\'s own words never count as the company\'s promise', () => {
+  const t = transcriptText([
+    { role: 'agent', content: 'Please also register compensation of 900 rupees, which is due for the delay as per RBI rules today.' },
+    { role: 'user', content: 'Noted. Your ticket is double four seven one. Money will be credited within 3 days to your account.' },
+  ]);
+  const p = checkPromise({ reference: '4471', amount: 900, days: 5, quote: 'Please also register compensation of 900 rupees, which is due for the delay as per RBI rules today.' }, t);
+  assert.equal(p.reference, '4471', 'spoken digits match');
+  assert.equal(p.amount, null, 'Chaser asked for 900; company never agreed');
+  assert.equal(p.quote, null, 'Chaser\'s words are not a company quote');
+  const q = checkPromise({ reference: '4471', days: 5, quote: 'Money will be credited within 3 days to your account.' }, t);
+  assert.equal(q.days, null, '5 is not in their promise');
+  assert.equal(checkPromise({ reference: '4471', days: 3, quote: 'Money will be credited within 3 days to your account.' }, t).days, 3);
+});

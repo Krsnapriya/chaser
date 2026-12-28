@@ -1,10 +1,10 @@
 {
   "note": "Sample case for judges. Sunrise Bank is fictional. The call is replayed from demo/call-transcript.json, the recording of a real test call.",
   "callLanguage": "English",
-  "sms": "Sunrise Bank: Rs 2,000.00 debited from A/c XX5678 on 18-12-2026 for UPI transfer to RAVI KUMAR. UPI Ref No 435812907761. Not you? Call Sunrise Bank customer care.",
+  "sms": "Sunrise Bank: Rs 5,000.00 debited from A/c XX5678 on 20-12-2026 at ATM ID SBK04512 (cash withdrawal). Avl bal Rs 12,340.00. Not you? Call Sunrise Bank customer care.",
   "said": {
-    "en-IN": "On 18 December I sent ₹2,000 to my brother on UPI. The money left my account but he never got it. Please get it back.",
-    "hi-IN": "मैंने 18 दिसंबर को UPI से अपने भाई को ₹2,000 भेजे। पैसे मेरे खाते से कट गए लेकिन उसे नहीं मिले। वापस दिलाइए।",
-    "te-IN": "నేను డిసెంబర్ 18న UPI ద్వారా మా తమ్ముడికి ₹2,000 పంపాను. డబ్బు నా ఖాతా నుండి కట్ అయింది కానీ వాడికి రాలేదు. దయచేసి వెనక్కి ఇప్పించండి."
+    "en-IN": "On 20 December the ATM did not give me cash, but ₹5,000 was taken from my account. It still hasn't come back. Please get it back.",
+    "hi-IN": "20 दिसंबर को ATM से पैसे नहीं निकले, लेकिन मेरे खाते से ₹5,000 कट गए। अब तक वापस नहीं आए। वापस दिलाइए।",
+    "te-IN": "డిసెంబర్ 20న ATM నుండి డబ్బు రాలేదు, కానీ నా ఖాతా నుండి ₹5,000 కట్ అయింది. ఇంకా తిరిగి రాలేదు. దయచేసి వెనక్కి ఇప్పించండి."
   }
 }
