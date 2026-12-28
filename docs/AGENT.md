@@ -5,7 +5,7 @@ Chaser starts the call; a Sarvam voice agent does the talking. Set it up once at
 ## 1. Agent variables
 Create these variables. Chaser fills them in for every call:
 
-- `customer_name`, `biller`, `account_last4`, `problem`, `ask`, `amount`, `case_id`, `previous_reference`, `is_follow_up`, `mode`, `summary`
+- `customer_name`, `biller`, `account_last4`, `problem`, `ask`, `amount`, `case_id`, `previous_reference`, `is_follow_up`, `mode`, `summary`, `compensation`, `rule`
 
 ## 2. Instructions (paste into the agent)
 
@@ -20,6 +20,7 @@ Goal: get a complaint registered for this problem and get a complaint/reference 
 - Problem: {problem}
 - What the customer wants: a {ask} of ₹{amount}
 - Account ending: {account_last4}
+- If compensation is not 0: after the main request, say calmly: {rule} So please also register compensation of Rs {compensation}, which is due for the delay. If they cannot, ask them to note it in the complaint anyway; do not argue.
 - If is_follow_up is "yes": say this is a follow-up on reference {previous_reference} and ask for the status and a date.
 
 Rules:
@@ -55,3 +56,11 @@ Put only test numbers you control in `CHASER_ALLOWED_NUMBERS`. During the hackat
 ## 5. Check
 Start one call to your own phone from the Chaser page. Play customer care, give a reference such as `CMP-4471`,
 and check the case moves to **Waiting** with that reference.
+
+## 6. Call outcome (webhook)
+Chaser sends `webhook_config` with every call: `https://<your-deployment>/api/agent/webhook` and metadata `{case_id, secret}` (a fresh secret per call; Chaser stores only its hash).
+When the call ends Sarvam posts the status and `interaction_transcript`. Chaser reads the promise from the transcript, seals it, and moves the case to **Waiting** (or asks permission to call again if there was no answer or no reference).
+With the webhook on, `save_reference` and `call_ended` are only hints; the transcript decides.
+
+## 7. Call language
+Chaser sets `app_overrides.initial_language_name` to the language chosen for the company ("English", "Hindi", …). Those languages must be allowed in the agent's Settings → Languages allowed.
