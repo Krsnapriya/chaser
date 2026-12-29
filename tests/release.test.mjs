@@ -26,3 +26,11 @@ test('full record exact match cannot be inferred from amount or absent labels',(
  const l=[{id:'1',record:{amount:5000,reference:'ABC-123'}}],p=[{id:'1',record:{amount:5000,reference:'ABC-124'}}];
  const r=evaluate(l,p);assert.equal(r.completeLabels,0);assert.equal(r.exactMatchRate,null);assert.equal(r.perField.amount.correct,1);assert.equal(r.perField.reference.correct,0);
 });
+test('real Sarvam transcript shape: JSON string of {role, en_text}; "5 thousand 400 rupees" is 5400', async () => {
+  const { transcriptText } = await import('../lib/promise.mjs');
+  const { moneyWords } = await import('../lib/statements.mjs');
+  const t = transcriptText(JSON.stringify([{ role: 'agent', en_text: 'Hello' }, { role: 'user', en_text: 'Yes.' }]));
+  assert.equal(t, 'Chaser: Hello\nCompany: Yes.');
+  assert.match(moneyWords('5 thousand 400 rupees'), /5400 rupees/);
+  assert.match(moneyWords('5 thousand rupees in 3 days'), /5000 rupees/);
+});

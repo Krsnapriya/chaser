@@ -289,7 +289,7 @@ export async function processPending(id) {
   });
   if(!claimed) return false;
   try {
-    const o=claimed.outcome, c=claimed.case, text=typeof o.transcript==='string'&&!FAKE?'Unknown: unstructured transcript; requires review':transcriptText(o.transcript);
+    const o=claimed.outcome, c=claimed.case, text=typeof o.transcript==='string'&&!FAKE&&!/^\s*\[/.test(o.transcript)?'Unknown: unstructured transcript; requires review':transcriptText(o.transcript);
     const missed=/busy|no.?answer|not.?answered|unanswered|fail|reject|cancel|not.?connected|unreachable/i.test(o.status)||!/^Company: .+/m.test(text);
     const found=missed?null:await extractPromise(text,ai);
     const updated=await ledger.change(d=>{
