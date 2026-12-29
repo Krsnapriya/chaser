@@ -30,6 +30,8 @@ const cleanPhone = (s) => {
   else if (/^91[6-9]\d{9}$/.test(n)) n = '+' + n;
   return n;
 };
+const ALLOW_ANY = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').includes('*');
+const MAX_CALLS_PER_NUMBER = Number(process.env.CHASER_MAX_CALLS_PER_NUMBER || 2);
 const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => cleanPhone(s.trim())).filter(Boolean);
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
 const MAX_BODY = 6 * 1024 * 1024;
@@ -149,6 +151,11 @@ async function readAndPlan(id, bill, givenText = '') {
   }
 }
 
+async function callsTodayTo(phone) {
+  const t = today(), m = maskPhone(phone);
+  return (await ledger.list()).reduce((n, c) => n + c.calls.filter((x) => x.at.startsWith(t) && x.phone === m && c.careNumber === phone).length, 0);
+}
+
 async function callsToday() {
   const t = today();
   return (await ledger.list()).reduce((n, c) => n + c.calls.filter((x) => x.at.startsWith(t)).length, 0);
@@ -159,7 +166,10 @@ async function placeCall(id) {
   const follow = c.status === 'follow_up';
   try {
     if (c.demo) return demoCall(id);
-    if (!ALLOW.includes(c.careNumber)) throw Object.assign(new Error('number not on the allowlist'), { code: 'not_allowed' });
+    // CHASER_ALLOWED_NUMBERS="*" opens calls to any Indian mobile number, with a per-number cap.
+    const open = ALLOW_ANY && /^\+91[6-9]\d{9}$/.test(c.careNumber);
+    if (!open && !ALLOW.includes(c.careNumber)) throw Object.assign(new Error('number not on the allowlist'), { code: 'not_allowed' });
+    if (open && (await callsTodayTo(c.careNumber)) >= MAX_CALLS_PER_NUMBER) throw Object.assign(new Error('this number was already called today'), { code: 'limit' });
     if (await callsToday() >= MAX_CALLS_PER_DAY) throw Object.assign(new Error('daily call limit reached'), { code: 'limit' });
     // A fresh secret per call: the webhook must send it back, so nobody else can post a fake outcome.
     const secret = randomBytes(16).toString('hex');
@@ -341,7 +351,7 @@ export async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   try {
-    if (p === '/api/status') return send(res, 200, { fake: FAKE, calls: !!process.env.SARVAM_APP_ID, push: push.configured(), allowlist: ALLOW.length, store: ledger.store.kind, webhook: ORIGIN ? `${ORIGIN}/api/agent/webhook` : null, sample: !!RECORDED?.transcript, sampleKind: RECORDED.kind });
+    if (p === '/api/status') return send(res, 200, { fake: FAKE, calls: !!process.env.SARVAM_APP_ID, push: push.configured(), allowlist: ALLOW_ANY ? 'any Indian mobile' : ALLOW.length, store: ledger.store.kind, webhook: ORIGIN ? `${ORIGIN}/api/agent/webhook` : null, sample: !!RECORDED?.transcript, sampleKind: RECORDED.kind });
 
     if (p === '/api/settings' && req.method === 'GET') { const st = await ledger.settings(ownerOf(req)); return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) }); }
     if (p === '/api/settings' && req.method === 'POST') {
