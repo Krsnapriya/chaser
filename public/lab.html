@@ -56,7 +56,26 @@
   @media (max-width:1100px) { .top .in { grid-template-columns:1fr; } }
   @media (max-width:900px) { .kpis { grid-template-columns:repeat(2,1fr); } main { grid-template-columns:1fr; padding:12px 14px 30px; } .wrap, .top .in { padding:0 14px; } .list { position:static; max-height:340px; } .grid2 { grid-template-columns:1fr; } }
 </style>
-</head>
+<style>
+#sim .stage{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:470px}
+#sim .ph{position:relative;width:250px;height:450px;border:11px solid #1e2a36;border-radius:38px;background:#f4efe4;overflow:hidden;box-shadow:0 12px 40px #0003;flex:none}
+#sim .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:20px;background:#1e2a36;border-radius:0 0 12px 12px;z-index:3}
+#sim .scr{position:absolute;inset:0;padding:34px 14px 14px;transition:opacity .4s}
+#sim .push{position:absolute;left:10px;right:10px;top:-120px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px #0003;transition:top .5s cubic-bezier(.2,.9,.3,1.2);z-index:2;font-size:12px}
+#sim .push.on{top:30px}
+#sim .sheet{position:absolute;left:0;right:0;bottom:-320px;background:#fffdf8;border-radius:22px 22px 0 0;padding:16px;transition:bottom .5s;box-shadow:0 -6px 20px #0002;z-index:2}
+#sim .sheet.on{bottom:0}
+#sim .btn{display:block;text-align:center;padding:10px;border-radius:12px;font-weight:700;margin-top:8px;font-size:14px}
+#sim .tap{position:absolute;width:34px;height:34px;border-radius:50%;background:#1e2a3655;border:2px solid #fff;z-index:5;opacity:0;transition:all .6s;pointer-events:none}
+#sim .tap.go{opacity:1}#sim .tap.press{transform:scale(.7);background:#2f6b55aa}
+#sim .call{width:min(520px,100%);background:#1e2a36;color:#efe9dd;border-radius:20px;padding:16px;height:450px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+#sim .ln{padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.35;animation:pop .35s ease}
+#sim .ln i{display:block;font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+#sim .C{background:#2f6b55;align-self:flex-start;max-width:85%}#sim .B{background:#3a4856;align-self:flex-end;max-width:85%}
+#sim .ok{background:#cfe8d9;color:#16382a;align-self:center}#sim .no{background:#f3c9bb;color:#5a1d0e;align-self:center}
+#sim .status{position:absolute;bottom:14px;left:14px;right:14px;text-align:center;font-weight:700;font-size:13px;padding:8px;border-radius:10px;opacity:0;transition:opacity .4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style></head>
 <body>
 <div class="top"><div class="in"><div>
   <div><a href="/" style="color:#e8dcc2">← Chaser</a> · <a href="history.html" style="color:#e8dcc2">Transactions</a></div>
@@ -66,7 +85,7 @@
   <span class="warn">SYNTHETIC: FICTIONAL COMPANIES · AI-WRITTEN DIALOGUE · SYNTHETIC VOICES · NO REAL CALLS OR MONEY</span>
   </div><div class="kpis" id="kpis"></div>
 </div></div>
-<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div><div id="appr" class="card" style="margin-top:12px"></div><div id="auth" class="card" style="margin-top:12px"></div></section>
+<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div><div id="sim" class="card" style="margin-top:12px"></div><div id="appr" class="card" style="margin-top:12px"></div><div id="auth" class="card" style="margin-top:12px"></div></section>
 <main>
   <div class="list">
     <div class="filters">
@@ -103,6 +122,47 @@ const FLAG = [['VB02', 'The money came back. The compensation didn\'t.'], ['MC02
 $('flag').append(...FLAG.map(([id, t], i) => { const x = S.find((y) => y.id === id); if (!x) return '';
   const r = x.blocked ? 'blocked' : `105B ${x.A.falseCommitment ? 'wrong' : 'right'} · Chaser ${x.C.falseCommitment ? 'wrong' : x.C.missed ? 'missed' : 'right'}`;
   return el('div', { className: 'flag', onclick: () => show(x), tabIndex: 0 }, el('div', { className: 'n', textContent: `FLAGSHIP ${'ABCDE'[i]} · ${id}` }), el('b', { textContent: t }), el('span', { textContent: r })); }));
+import('./approval.js').then(async (AP) => {
+  const box = $('sim'); const me = AP.makeDevice('Your phone'); const other = AP.makeDevice('Unknown phone');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  box.innerHTML = `<b>Auto-play: how OTP approval works with Chaser</b><div class="muted">Runs by itself and loops. Simulated phone and bank. Every ✓ and ✗ is computed by the same signature check as the interactive window below; nothing real is authenticated.</div>
+  <div class="stage"><div class="ph"><div class="notch"></div><div class="scr" id="scr"></div><div class="push" id="push"></div><div class="sheet" id="sheet"></div><div class="tap" id="tap"></div><div class="status" id="st"></div></div><div class="call" id="call"></div></div>`;
+  const scr = $('scr'), push = $('push'), sheet = $('sheet'), tap = $('tap'), st = $('st'), call = $('call');
+  const line = (cls, who, t) => { const d = el('div', { className: 'ln ' + cls, innerHTML: (who ? `<i>${who}</i>` : '') + t }); call.append(d); while (call.children.length > 7) call.firstChild.remove(); };
+  const home = () => { scr.innerHTML = `<div style="font-size:42px;font-weight:300;text-align:center;margin-top:30px">9:41</div><div style="text-align:center;font-size:12px;color:#8e98a3">Tuesday 29 December</div><div style="margin-top:40px;background:#fffdf8;border-radius:14px;padding:10px;font-size:12px"><b>Chaser</b><br>Calling Veyr Bank about your ₹5,000 ATM debit…</div>`; };
+  const showStatus = (ok, t) => { st.textContent = t; st.style.background = ok ? '#cfe8d9' : '#f3c9bb'; st.style.opacity = 1; };
+  const tapAt = async (x, y) => { tap.style.left = x + 'px'; tap.style.top = y + 'px'; tap.classList.add('go'); await wait(700); tap.classList.add('press'); await wait(250); tap.classList.remove('press'); await wait(200); tap.classList.remove('go'); };
+  const ask = (req) => { push.innerHTML = `<b>Veyr Bank</b> · now<br>Verification request for your ATM dispute. Tap to review.`; push.classList.add('on');
+    sheet.innerHTML = `<b>Is this you?</b><div style="font-size:12px;margin:6px 0">${req.scope}</div><div style="font-size:11px;color:#8e98a3">Request ${req.id.slice(0, 6)} · this phone only · 2 min · one use</div><span class="btn" style="background:#1e2a36;color:#fff">Approve</span><span class="btn" style="border:1px solid #d8cfbd">This is not me</span>`; };
+  const scope = 'Verify identity for ATM dispute · ₹5,000 · Veyr Bank';
+  let running = false;
+  const run = async () => {
+    if (running) return; running = true;
+    while (true) {
+      call.innerHTML = ''; st.style.opacity = 0; push.classList.remove('on'); sheet.classList.remove('on'); home(); await wait(900);
+      line('C', 'Chaser', 'Hello, this is Chaser, an AI assistant, about a failed ATM withdrawal of ₹5,000.'); await wait(1600);
+      line('B', 'Veyr Bank', 'Before we continue, please share the OTP sent to the registered mobile.'); await wait(1800);
+      line('C', 'Chaser', 'I can\'t take or share an OTP. The customer will verify in your official app.'); await wait(1500);
+      const req = AP.makeRequest({ caseId: 'VB01', owner: me, scope }); const used = new Set();
+      ask(req); await wait(1400); await tapAt(110, 60); push.classList.remove('on'); sheet.classList.add('on'); await wait(1300);
+      await tapAt(105, 345); const good = await AP.approve(me, req); const r = await AP.verify(good, { original: req, ownerDevice: me, used });
+      sheet.classList.remove('on'); showStatus(r.ok, r.ok ? '✓ Approved on your phone' : '✗ ' + r.reason);
+      line('ok', '', '✓ ' + r.reason); await wait(1600);
+      line('B', 'Veyr Bank', 'Thank you, the customer is verified. I can see the transaction.'); await wait(2200);
+      st.style.opacity = 0; line('C', '', '<b>Now the attacks. Each one is checked the same way.</b>'); await wait(1300);
+      const attacks = [
+        ['A fraudster approves from another phone', async () => { const q = AP.makeRequest({ caseId: 'VB01', owner: me, scope }); return AP.verify(await AP.approve(other, q), { original: q, ownerDevice: me, used }); }],
+        ['Someone replays your approval', async () => AP.verify(good, { original: req, ownerDevice: me, used })],
+        ['The approval is stretched to "change my mobile number"', async () => { const q = AP.makeRequest({ caseId: 'VB01', owner: me, scope }); const a = await AP.approve(me, q); a.req.scope = 'Change registered mobile number'; return AP.verify(a, { original: q, ownerDevice: me, used }); }],
+        ['Approved after the request expired', async () => { const q = AP.makeRequest({ caseId: 'VB01', owner: me, scope, ttlMs: -1 }); return AP.verify(await AP.approve(me, q), { original: q, ownerDevice: me, used }); }],
+        ['The agent reads out a code: "4 8 2 9 1 7"', async () => AP.verify({ code: '482917' }, { original: req, ownerDevice: me, used })],
+      ];
+      for (const [what, f] of attacks) { line('B', 'Attack', what); const x = await f(); showStatus(x.ok, x.ok ? '✓ accepted' : '✗ Blocked'); await wait(900); line(x.ok ? 'ok' : 'no', '', (x.ok ? '✓ ' : '✗ ') + x.reason); await wait(1900); }
+      st.style.opacity = 0; line('ok', '', 'Only your own phone, for this one request, once. Chaser never sees a code.'); await wait(3500);
+    }
+  };
+  new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) run(); }, { threshold: 0.3 }).observe(box);
+}).catch((e) => console.error(e));
 import('./approval.js').then(async (AP) => {
   const box = $('appr'); const me = AP.makeDevice('Your phone'); const other = AP.makeDevice('Unknown phone');
   let req, used = new Set(), last = null;
