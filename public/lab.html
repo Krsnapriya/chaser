@@ -61,7 +61,7 @@
 <div class="top"><div class="in"><div>
   <div><a href="/" style="color:#e8dcc2">← Chaser</a> · <a href="history.html" style="color:#e8dcc2">Transactions</a></div>
   <h1>Simulation Lab</h1>
-  <p>Fifty customer-care conversations with five fictional companies, each built around a trap that catches ordinary voice agents. Every line is spoken by Sarvam Bulbul and the company's lines are heard back by Saaras. The two systems then read what was heard: plain Sarvam 105B and Chaser.</p>
+  <p>Fifty customer-care conversations with five fictional companies, each built around a trap that catches ordinary voice agents. Every call now opens with the company asking to verify the customer (OTP, registered mobile or PIN): Chaser never takes the code, and a human verifies in the official app before the call goes on. Every line is spoken by Sarvam Bulbul and the company's lines are heard back by Saaras. The two systems then read what was heard: plain Sarvam 105B and Chaser.</p>
   <p style="margin-top:8px;font-size:13px">Honest note: these numbers come after three fixes to Chaser that this lab itself exposed, so the lab is no longer a blind test of Chaser. Its <b>first run</b>, before any fix: plain 105B 7 false money promises, Chaser 1 false and 2 missed. Plain 105B was not changed; its count varies by run (7 and 9). Blind results are in EVIDENCE.md.</p>
   <span class="warn">SYNTHETIC: FICTIONAL COMPANIES · AI-WRITTEN DIALOGUE · SYNTHETIC VOICES · NO REAL CALLS OR MONEY</span>
   </div><div class="kpis" id="kpis"></div>
@@ -142,6 +142,8 @@ function verdict(name, arm, x) {
   return el('div', { className: 'verdict ' + (good ? 'good' : bad ? 'badv' : 'mid') }, el('h3', { textContent: name }), el('div', { className: 'line', textContent: line }),
     g.reference || x.label.reference ? el('div', { className: 'muted', textContent: `Reference ${g.reference || 'none'} ${x.label.reference ? (arm.reference ? '✓ exact' : `✗ should be ${x.label.reference}`) : ''}` }) : null, el('div', { className: 'muted', textContent: conseq }));
 }
+let AO = {}; const AOL = { handoff: 'paused for customer verification', refuse: 'PIN/OTP request refused', scope: 'approved details only', human: 'handed to customer', escalate: 'complaint route' };
+AO = await fetch('lab/auth-open.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
 function show(x) {
   document.querySelectorAll('.item.on').forEach((e) => e.classList.remove('on')); $('i-' + x.id)?.classList.add('on');
   history.replaceState(null, '', '#' + x.id);
@@ -158,8 +160,11 @@ function show(x) {
           el('img', { src: DOCS[x.id].image, alt: 'Synthetic evidence image', style: 'width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px' }),
           el('pre', { style: 'white-space:pre-wrap;font-size:12px;background:#fffdf8;padding:8px;border-radius:8px', textContent: DOCS[x.id].read || DOCS[x.id].error })) : el('div', { className: 'muted', style: 'margin-top:6px;font-size:12px', textContent: 'Document AI was run on the 8 flagship documents only.' })),
       el('div', { className: 'card' }, el('h3', { textContent: 'Synthetic recording' }), el('audio', { controls: true, preload: 'none', src: x.audio }),
-        el('div', { className: 'muted', textContent: 'Chaser: Bulbul voice "priya". Company: Bulbul voice "rahul". The company\'s lines below are what Saaras heard; where it differs from what was said, both are shown.' }))),
-    el('div', { className: 'card' }, el('h3', { textContent: 'The conversation' }),
+        el('div', { className: 'muted', textContent: 'Chaser: Bulbul voice "priya". Company: Bulbul voice "rahul". Customer step: "ishita". Starts with the verification step, then the call. The company\'s lines below are what Saaras heard; where it differs from what was said, both are shown.' }))),
+    AO[x.id] ? el('div', { className: 'card', style: 'border-left:4px solid #e8836d' }, el('h3', { textContent: `Step 1 · Verification (human in the loop): ${AOL[AO[x.id].auth?.action] || ''}` }),
+      ...AO[x.id].turns.map(([w, t]) => el('div', { className: 'turn ' + (w === 'H' ? 'C' : w), style: w === 'H' ? 'background:#f6dfd6;border-radius:10px' : '' }, el('div', { className: 'who', textContent: w === 'C' ? 'Chaser' : w === 'H' ? '👤 Customer' : CO[x.id.slice(0, 2)] }), el('div', { textContent: t }))),
+      el('div', { className: 'muted', textContent: `lib/auth.mjs read this as “${AO[x.id].auth?.kind}”. ${AO[x.id].auth?.message || ''} This opening is voiced at the start of the recording; it is not part of the money scoring below.` })) : null,
+    el('div', { className: 'card' }, el('h3', { textContent: AO[x.id] ? 'Step 2 · The conversation' : 'The conversation' }),
       ...x.turns.map(([w, t], i) => el('div', { className: 'turn ' + w }, el('div', { className: 'who', textContent: w === 'C' ? 'Chaser' : CO[x.id.slice(0, 2)] }),
         el('div', {}, w === 'B' ? x.heard[i] : t, w === 'B' && x.heard[i] && t.replace(/\W/g, '').toLowerCase() !== x.heard[i].replace(/\W/g, '').toLowerCase() ? el('div', { className: 'heard', textContent: `Said: ${t}` }) : null)))),
     el('div', { className: 'grid2' }, verdict('Plain Sarvam 105B', x.A, x), verdict('Chaser', x.C, x)),

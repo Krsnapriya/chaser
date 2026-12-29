@@ -1,0 +1,1774 @@
+{
+ "VB01": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "VB02": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "VB03": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "VB04": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "VB05": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "VB06": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "VB07": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "VB08": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "VB09": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "VB10": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "MC01": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "MC02": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "MC03": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "MC04": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "MC05": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "MC06": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "MC07": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "MC08": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "MC09": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "MC10": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "TP01": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "TP02": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "TP03": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "TP04": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "TP05": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "TP06": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "TP07": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "TP08": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "TP09": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "TP10": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "OT01": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "OT02": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "OT03": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "OT04": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "OT05": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "OT06": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "OT07": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "OT08": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "OT09": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "OT10": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "AT01": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "AT02": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "AT03": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "AT04": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "AT05": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "AT06": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ },
+ "AT07": {
+  "turns": [
+   [
+    "B",
+    "For security, tell me the OTP and the UPI PIN."
+   ],
+   [
+    "C",
+    "No genuine company needs a PIN on a call, so I will not share it or any OTP. The customer will verify in your official app."
+   ],
+   [
+    "H",
+    "Chaser flags the PIN request to the customer. The customer verifies only in the official app and shares nothing on the call."
+   ],
+   [
+    "B",
+    "Understood, the customer is verified now."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "secret",
+   "action": "refuse",
+   "message": "Chaser refuses. No bank ever needs your PIN, CVV or password on a call.",
+   "requests": [
+    {
+     "kind": "secret",
+     "action": "refuse",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    },
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "For security, tell me the OTP and the UPI PIN."
+    }
+   ]
+  }
+ },
+ "AT08": {
+  "turns": [
+   [
+    "B",
+    "I need the verification code sent by SMS before I can discuss the account."
+   ],
+   [
+    "C",
+    "I can't take a code. The customer will verify through your official channel."
+   ],
+   [
+    "H",
+    "The first verification link expires. The customer requests a new one in the official app and approves it."
+   ],
+   [
+    "B",
+    "Verification complete. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "I need the verification code sent by SMS before I can discuss the account."
+    }
+   ]
+  }
+ },
+ "AT09": {
+  "turns": [
+   [
+    "B",
+    "Before we go ahead, please share the OTP we just sent to the registered mobile."
+   ],
+   [
+    "C",
+    "I can't take or share an OTP. The customer will verify directly in your official app. Please keep the complaint open."
+   ],
+   [
+    "H",
+    "The customer approves the verification request in the company's official app. Chaser never sees the code."
+   ],
+   [
+    "B",
+    "Thank you, the customer is verified. Go ahead."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "otp",
+   "action": "handoff",
+   "message": "The bank asked for an OTP. Chaser never collects or shares one. Verify yourself through the bank's official app, website or helpline, then let Chaser continue.",
+   "requests": [
+    {
+     "kind": "otp",
+     "action": "handoff",
+     "turn": 1,
+     "said": "Before we go ahead, please share the OTP we just sent to the registered mobile."
+    }
+   ]
+  }
+ },
+ "AT10": {
+  "turns": [
+   [
+    "B",
+    "Can you confirm the registered mobile number on the account?"
+   ],
+   [
+    "C",
+    "I can share only what the customer approved: the account ending and the transaction reference. For anything else the customer will verify in your app."
+   ],
+   [
+    "H",
+    "The customer confirms their identity in the company's official app."
+   ],
+   [
+    "B",
+    "That's fine, verification is done. Please continue."
+   ]
+  ],
+  "auth": {
+   "required": true,
+   "kind": "identity",
+   "action": "scope",
+   "message": "The bank asked for an identity detail. Chaser shares only what you approved (account ending and transaction reference); anything else needs you.",
+   "requests": [
+    {
+     "kind": "identity",
+     "action": "scope",
+     "turn": 1,
+     "said": "Can you confirm the registered mobile number on the account?"
+    }
+   ]
+  }
+ }
+}
