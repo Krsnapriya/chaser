@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b6e4f">
+<meta name="theme-color" content="#1e2a36">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Chaser</title>
 <style>
   /* Chaser: calm, legible, money-first. Colour always comes with words; numbers are tabular. */
-  :root { --ink:#0f1b2d; --mute:#556070; --line:#e2e6ec; --bg:#f5f6f3; --card:#fff;
-    --acc:#0b6e4f; --acc-soft:#e8f3ee; --open:#b42318; --open-soft:#fdecea; --prom:#a15c07; --prom-soft:#fef4e4;
-    --ask:#fff8eb; --ask-line:#f1d9a8; --r:16px; }
+  :root { /* deep slate on oat */
+    --slate:#1e2a36; --slate-2:#2c3a48; --ink:#1e2a36; --mute:#5f6670; --line:#e0d8c8; --bg:#efe9dd; --card:#fbf8f2;
+    --acc:#2f6b55; --acc-soft:#e3ece4; --open:#a8321f; --open-soft:#f6e3dc; --prom:#97600c; --prom-soft:#f6ead2;
+    --ask:#f7efdc; --ask-line:#e2cfa4; --r:16px; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { -webkit-text-size-adjust:100%; }
   body { margin:0; font:16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif; color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums; }
@@ -28,20 +29,20 @@
   .state b { display:block; font-size:14px; color:var(--ink); margin-bottom:2px; }
   .state.yes { border-color:#bfe0cf; background:var(--acc-soft); } .state.yes b { color:var(--acc); }
   .state s { text-decoration-thickness:2px; text-decoration-color:var(--open); }
-  section { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin:0 0 14px; box-shadow:0 1px 2px rgba(15,27,45,.04); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin:0 0 14px; box-shadow:0 1px 2px rgba(30,42,54,.05); }
   h3 { font-size:13px; margin:0 0 10px; color:var(--mute); font-weight:650; text-transform:uppercase; letter-spacing:.06em; }
-  button { font:inherit; font-weight:600; border:0; border-radius:12px; padding:12px 16px; min-height:44px; background:var(--acc); color:#fff; cursor:pointer; }
+  button { font:inherit; font-weight:600; border:0; border-radius:12px; padding:12px 16px; min-height:44px; background:var(--slate); color:#f4efe4; cursor:pointer; }
   button:hover { filter:brightness(.95); }
-  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); font-weight:550; }
+  button.ghost { background:var(--card); color:var(--ink); border:1px solid var(--line); font-weight:550; }
   button.small { padding:8px 12px; min-height:38px; font-size:14px; }
   button:disabled { opacity:.55; cursor:progress; }
   :focus-visible { outline:3px solid #6aa892; outline-offset:2px; }
-  textarea, input, select { font:inherit; width:100%; padding:12px; border:1px solid #cfd5dd; border-radius:12px; background:#fff; color:var(--ink); }
+  textarea, input, select { font:inherit; width:100%; padding:12px; border:1px solid #d6cdb9; border-radius:12px; background:#fffdf8; color:var(--ink); }
   textarea { min-height:84px; resize:vertical; }
   label { display:block; font-size:14px; color:var(--mute); margin:12px 0 4px; font-weight:550; }
   .row { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
   .muted { color:var(--mute); font-size:14px; } .err { color:var(--open); }
-  .banner { background:var(--acc-soft); color:#0a5a41; padding:11px 13px; border-radius:12px; margin:0 0 14px; font-size:15px; border:1px solid #cfe5da; }
+  .banner { background:var(--acc-soft); color:#24513f; padding:11px 13px; border-radius:12px; margin:0 0 14px; font-size:15px; border:1px solid #cfe5da; }
   .case { border-top:1px solid var(--line); padding:16px 0; } .case:first-child { border-top:0; padding-top:4px; }
   .case-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:650; font-size:17px; }
   .pill { display:inline-block; font-size:12px; font-weight:650; padding:3px 9px; border-radius:99px; background:var(--acc-soft); color:var(--acc); white-space:nowrap; }
@@ -49,26 +50,26 @@
   .steps { display:flex; gap:4px; margin:10px 0 4px; list-style:none; padding:0; }
   .steps li { flex:1; font-size:11px; color:var(--mute); text-align:center; }
   .steps li::before { content:""; display:block; height:4px; border-radius:4px; background:var(--line); margin-bottom:5px; }
-  .steps li.done::before { background:#7fb8a3; } .steps li.now::before { background:var(--acc); } .steps li.now { color:var(--ink); font-weight:650; }
+  .steps li.done::before { background:#8fa79a; } .steps li.now::before { background:var(--slate); } .steps li.now { color:var(--ink); font-weight:650; }
   .perm { background:var(--ask); border:1px solid var(--ask-line); border-radius:14px; padding:14px; margin-top:12px; }
   .perm b { display:block; margin-bottom:6px; font-size:16px; } .perm ul { margin:6px 0 8px; padding-left:18px; } .perm li { margin:4px 0; }
   .perm .row button { flex:1; }
-  .next { font-size:14px; background:#f1f3f6; padding:10px 12px; border-radius:10px; margin-top:10px; }
-  pre { white-space:pre-wrap; font:13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f6f7f9; padding:12px; border-radius:10px; border:1px solid var(--line); max-height:340px; overflow:auto; }
+  .next { font-size:14px; background:#f3ede1; padding:10px 12px; border-radius:10px; margin-top:10px; }
+  pre { white-space:pre-wrap; font:13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f3ede1; padding:12px; border-radius:10px; border:1px solid var(--line); max-height:340px; overflow:auto; }
   .hidden { display:none !important; }
-  .sample { border:1.5px solid #bfe0cf; background:linear-gradient(180deg,#f3faf6,#fff); }
+  .sample { border:0; background:var(--slate); color:#efe9dd; } .sample .muted { color:#c9c2b4; } .sample button { background:#efe9dd; color:var(--slate); }
   .sample b { font-size:17px; }
-  .owed { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:12px; }
+  .owed { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:12px; }
   .owed .big { font-size:26px; font-weight:750; letter-spacing:-.01em; margin:2px 0; }
-  .promise { background:#fff; border:1px solid var(--line); border-left:4px solid var(--prom); border-radius:14px; padding:14px; margin-top:12px; }
+  .promise { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--prom); border-radius:14px; padding:14px; margin-top:12px; }
   .promise.firm { border-left-color:var(--acc); } .promise.none { border-left-color:#98a2b3; }
-  .promise q { display:block; font-style:normal; margin:10px 0; padding:10px 12px; background:#f6f7f9; border-radius:10px; quotes:"“" "”"; }
+  .promise q { display:block; font-style:normal; margin:10px 0; padding:10px 12px; background:#f3ede1; border-radius:10px; quotes:"“" "”"; }
   .promise q::before { content:open-quote; color:var(--mute); } .promise q::after { content:close-quote; color:var(--mute); }
   .kind { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:var(--prom-soft); color:var(--prom); margin-bottom:6px; }
   .promise.firm .kind { background:var(--acc-soft); color:var(--acc); } .promise.none .kind { background:#eef0f3; color:#475467; }
   .seal { font-size:12px; color:var(--mute); } .seal.bad { color:var(--open); font-weight:650; }
   a { color:var(--acc); text-underline-offset:2px; }
-  .ledger { border:1.5px solid var(--ink); border-radius:16px; padding:14px; margin-top:12px; background:#fff; }
+  .ledger { border:1.5px solid var(--slate); border-radius:16px; padding:14px; margin-top:12px; background:var(--card); }
   .ledger .total { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
   .ledger .total b { font-size:15px; } .ledger .total .amt { font-size:28px; font-weight:800; color:var(--open); letter-spacing:-.02em; }
   .ledger.paid .total .amt { color:var(--acc); }
@@ -79,18 +80,32 @@
   .bar i { display:block; background:var(--acc); } .bar i.p { background:repeating-linear-gradient(45deg,#f5c77a 0 6px,#fbe2b8 6px 12px); }
   .oline .muted { margin-top:2px; }
   .clock { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
-  .clock span { font-size:12px; background:#f1f3f6; border-radius:8px; padding:4px 8px; color:#344054; }
+  .clock span { font-size:12px; background:#ede5d5; border-radius:8px; padding:4px 8px; color:#344054; }
   .clock span.miss { background:var(--open-soft); color:var(--open); font-weight:650; }
   .recv label { display:flex; flex-direction:column; gap:4px; margin:8px 0; }
   .trust { display:grid; gap:8px; margin:4px 0 16px; padding:0; list-style:none; font-size:14px; color:var(--mute); }
   .trust li { padding-left:22px; position:relative; } .trust li::before { content:"✓"; position:absolute; left:2px; color:var(--acc); font-weight:800; }
   footer { font-size:13px; color:var(--mute); text-align:center; padding:8px 0 0; }
+  /* Wide screens: a slate rail with the promise of the product, the work on oat beside it. */
+  @media (min-width:1000px) {
+    main { max-width:1240px; display:grid; grid-template-columns:minmax(360px, 38%) 1fr; column-gap:40px; padding:24px 32px 60px; align-items:start; }
+    .rail { position:sticky; top:24px; color:#efe9dd; background:var(--slate); border-radius:28px; padding:28px 30px 26px; max-height:calc(100vh - 48px); overflow:auto; }
+    .rail header h1, .rail .hero h2 { color:#f4efe4; } .rail header nav a { color:#e8dcc2; } .rail .hero p { color:#c9c2b4; }
+    .rail .hero h2 { font-size:44px; }
+    .rail .state { background:var(--slate-2); border-color:#3b4a59; color:#c9c2b4; } .rail .state b { color:#f4efe4; }
+    .rail .state.yes { background:#efe9dd; border-color:#efe9dd; color:var(--slate); } .rail .state.yes b { color:var(--acc); }
+    .rail .states { grid-template-columns:1fr; } .rail .trust { color:#c9c2b4; } .rail .trust li::before { color:#b9d3c4; }
+    .rail footer { text-align:left; color:#9aa3ad; }
+    .rail .sample { background:#efe9dd; color:var(--slate); } .rail .sample .muted { color:var(--mute); } .rail .sample button { background:var(--slate); color:#f4efe4; }
+    .work { padding-top:6px; }
+  }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
   @media (max-width:360px) { .states { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <main>
+ <div class="rail">
   <header><img src="icon.svg" alt=""><h1>Chaser</h1>
     <nav><a href="https://github.com/Krsnapriya/chaser/blob/main/EVIDENCE.md" target="_blank" rel="noopener">Evidence</a><a href="https://github.com/Krsnapriya/chaser" target="_blank" rel="noopener">Code</a></nav></header>
   <div class="hero">
@@ -108,7 +123,15 @@
     <div class="muted" id="sampleWhat">Replays a real recorded test call.</div>
     <button id="sample" style="margin-top:12px;width:100%">▶ Try the sample case: no phone needed</button>
   </section>
-
+  <ul class="trust">
+    <li>Asks your permission before every call, and shows exactly what it will say.</li>
+    <li>Never pays, and never asks for an OTP, PIN or password.</li>
+    <li>Counts only what the company firmly said, quoted word for word from the call.</li>
+    <li>RBI compensation is worked out by code from the published rule, not by the AI.</li>
+  </ul>
+  <footer>Calls go to test numbers only during the hackathon. Built on Sarvam AI.</footer>
+ </div>
+ <div class="work">
   <div id="banner" class="banner hidden"></div>
   <div id="notifBox" class="banner hidden">Turn on notifications so Chaser can ask your permission while the app is closed. <button id="notifOn" class="small" style="margin-top:8px">Turn on</button></div>
 
@@ -141,13 +164,7 @@
     <select id="callBack"><option value="never">Notifications only</option><option value="result">Also call me with the result (once per complaint)</option></select>
     <div id="myNumBox" class="row hidden"><input id="myNum" inputmode="tel" placeholder="Your number (test list only)" style="flex:1"><button id="saveSet" class="ghost small">Save</button></div>
   </section>
-  <ul class="trust">
-    <li>Asks your permission before every call, and shows exactly what it will say.</li>
-    <li>Never pays, and never asks for an OTP, PIN or password.</li>
-    <li>Counts only what the company firmly said, quoted word for word from the call.</li>
-    <li>RBI compensation is worked out by code from the published rule, not by the AI.</li>
-  </ul>
-  <footer>Calls go to test numbers only during the hackathon. Built on Sarvam AI.</footer>
+ </div>
 </main>
 <script type="module" src="app.js"></script>
 </body>

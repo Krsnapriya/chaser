@@ -4,7 +4,7 @@
   "description": "Hands off your bill disputes and refunds. Chaser calls and follows up in the background.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f7f5",
-  "theme_color": "#0b6e4f",
+  "background_color": "#efe9dd",
+  "theme_color": "#1e2a36",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
