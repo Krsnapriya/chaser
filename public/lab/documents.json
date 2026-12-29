@@ -1,0 +1,69 @@
+{
+ "generated": "2026-12-29T14:38:57.116Z",
+ "rows": [
+  {
+   "id": "VB02",
+   "image": "lab/doc-VB02.png",
+   "read": "Veyr Bank: INR 5,000.00 debited 01-Dec-2026\nATM ID VBK1102, txn VB-ATM-560771\nReversal credited 14-Dec-2026\nDelay: 8 days beyond T+5\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "5000",
+   "amountFound": true,
+   "ms": 2519
+  },
+  {
+   "id": "MC02",
+   "image": "lab/doc-MC02.png",
+   "read": "Merov Commerce return MRV-RT-30544\nItem: Running shoes, ₹3,199\nPaid by UPI 01-Dec-2026\nReturn QC passed 09-Dec-2026\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "3199",
+   "amountFound": true,
+   "ms": 2275
+  },
+  {
+   "id": "AT05",
+   "image": "lab/doc-AT05.png",
+   "read": "Avelorn booking AVL-BK-91330\nFlight CCU-BLR, ₹5,400\nCancelled 09-Dec-2026\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "5400",
+   "amountFound": true,
+   "ms": 2311
+  },
+  {
+   "id": "OT04",
+   "image": "lab/doc-OT04.png",
+   "read": "Orvanta bill ORV-BL-56011\nDec-2026: Late fee ₹350\nPayment was on time 05-Dec-2026\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "350",
+   "amountFound": true,
+   "ms": 2362
+  },
+  {
+   "id": "MC08",
+   "image": "lab/doc-MC08.png",
+   "read": "Merov Commerce invoice MRV-INV-91002\nBackpack, ₹1,799\nReturn picked 10-Dec-2026\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "1799",
+   "amountFound": true,
+   "ms": 2245
+  },
+  {
+   "id": "MC06",
+   "image": "lab/doc-MC06.png",
+   "read": "Merov Commerce invoice MRV-INV-90114\nBluetooth speaker, ₹8,499\nPaid 03-Dec-2026, credit card\nReturn approved 12-Dec-2026\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "8499",
+   "amountFound": true,
+   "ms": 2600
+  },
+  {
+   "id": "TP02",
+   "image": "lab/doc-TP02.png",
+   "read": "Terviq Pay: ₹750 debited 07-Dec-2026 10:02, UTR 641002211\nTerviq Pay: ₹750 debited 07-Dec-2026 10:02, UTR 641002212\nMerchant received one payment\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "750",
+   "amountFound": true,
+   "ms": 2255
+  },
+  {
+   "id": "VB09",
+   "image": "lab/doc-VB09.png",
+   "read": "Veyr Bank: INR 25,000.00 debited 11-Dec-2026\nBranch ATM VBK0005, txn VB-ATM-564118\nCash not dispensed\nSYNTHETIC TEST DOCUMENT — NOT A REAL FINANCIAL RECORD",
+   "expectAmount": "25000",
+   "amountFound": true,
+   "ms": 2260
+  }
+ ]
+}

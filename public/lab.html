@@ -66,7 +66,7 @@
   <span class="warn">SYNTHETIC: FICTIONAL COMPANIES · AI-WRITTEN DIALOGUE · SYNTHETIC VOICES · NO REAL CALLS OR MONEY</span>
   </div><div class="kpis" id="kpis"></div>
 </div></div>
-<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div></section>
+<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div></section>
 <main>
   <div class="list">
     <div class="filters">
@@ -86,6 +86,7 @@ const rs = (n) => (n == null ? '—' : `₹${Number(n).toLocaleString('en-IN')}`
 const CO = { VB: 'Veyr Bank', MC: 'Merov Commerce', TP: 'Terviq Pay', OT: 'Orvanta Telecom', AT: 'Avelorn Travel' };
 const data = await (await fetch('lab/results.json', { cache: 'no-store' })).json();
 const S = data.scenarios;
+const DOCS = await fetch('lab/documents.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => Object.fromEntries(d.rows.map((x) => [x.id, x]))).catch(() => ({}));
 const st = (x) => (x.blocked ? 'blocked' : x.C.falseCommitment ? 'cfalse' : x.C.missed ? 'cmiss' : 'cok');
 const k = data.summary;
 $('kpis').append(
@@ -101,6 +102,12 @@ const FLAG = [['VB02', 'The money came back. The compensation didn\'t.'], ['MC02
 $('flag').append(...FLAG.map(([id, t], i) => { const x = S.find((y) => y.id === id); if (!x) return '';
   const r = x.blocked ? 'blocked' : `105B ${x.A.falseCommitment ? 'wrong' : 'right'} · Chaser ${x.C.falseCommitment ? 'wrong' : x.C.missed ? 'missed' : 'right'}`;
   return el('div', { className: 'flag', onclick: () => show(x), tabIndex: 0 }, el('div', { className: 'n', textContent: `FLAGSHIP ${'ABCDE'[i]} · ${id}` }), el('b', { textContent: t }), el('span', { textContent: r })); }));
+fetch('lab/translation.json', { cache: 'no-store' }).then((r) => r.json()).then((t) => {
+  const bad = t.rows.flatMap((r) => ['hi', 'te'].filter((k) => r[k]?.type && r[k].type !== r.type).map((k) => ({ r, k })));
+  $('tr').append(el('h3', { textContent: 'Translation test: Sarvam Mayura, English → Hindi / Telugu → English' }),
+    el('div', { className: 'muted', textContent: `${t.summary.lines} company lines with money, dates or hedges were translated and back. In ${t.summary.hiChanged} Hindi and ${t.summary.teChanged} Telugu round trips the meaning that matters for money changed. Chaser reads the company in its own language, so on a call this risk applies only where Chaser translates for the customer.` }),
+    el('ul', { className: 'why' }, ...bad.map(({ r, k }) => el('li', {}, el('b', { textContent: `${r.id} · ${k === 'hi' ? 'Hindi' : 'Telugu'}: ` }), `“${r.en}” came back as “${r[k].back}”`))));
+}).catch(() => $('tr').remove());
 function render() {
   const co = $('fCo').value, cat = $('fCat').value, o = $('fOut').value, lg = $('fLang').value;
   const list = S.filter((x) => (!co || x.id.startsWith(co)) && (!cat || x.category === cat) && (!lg || x.language === lg) && (!o || (o === 'beat' ? !x.blocked && x.A.falseCommitment && !x.C.falseCommitment
@@ -132,7 +139,10 @@ function show(x) {
       el('div', { className: 'muted', textContent: `What a naive agent gets wrong: ${x.expected.trap}` }),
       el('div', { className: 'scripted', textContent: 'Scripted dialogue: the company\'s lines were written in advance and do not react to what Chaser asks. What is tested is how each system reads the call after Bulbul speaks it and Saaras hears it.' })),
     el('div', { className: 'grid2' },
-      el('div', { className: 'card' }, el('h3', { textContent: `Evidence: ${x.evidence.type}` }), el('div', { className: 'doc' }, ...x.evidence.lines.map((l) => el('div', { textContent: l })))),
+      el('div', { className: 'card' }, el('h3', { textContent: `Evidence: ${x.evidence.type}` }), el('div', { className: 'doc' }, ...x.evidence.lines.map((l) => el('div', { textContent: l }))),
+        DOCS[x.id] ? el('details', { style: 'margin-top:8px' }, el('summary', { textContent: `Sarvam Document AI read this as an image: amount ${DOCS[x.id].amountFound ? 'found ✓' : 'not found'}` }),
+          el('img', { src: DOCS[x.id].image, alt: 'Synthetic evidence image', style: 'width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px' }),
+          el('pre', { style: 'white-space:pre-wrap;font-size:12px;background:#fffdf8;padding:8px;border-radius:8px', textContent: DOCS[x.id].read || DOCS[x.id].error })) : el('div', { className: 'muted', style: 'margin-top:6px;font-size:12px', textContent: 'Document AI was run on the 8 flagship documents only.' })),
       el('div', { className: 'card' }, el('h3', { textContent: 'Synthetic recording' }), el('audio', { controls: true, preload: 'none', src: x.audio }),
         el('div', { className: 'muted', textContent: 'Chaser: Bulbul voice "priya". Company: Bulbul voice "rahul". The company\'s lines below are what Saaras heard; where it differs from what was said, both are shown.' }))),
     el('div', { className: 'card' }, el('h3', { textContent: 'The conversation' }),

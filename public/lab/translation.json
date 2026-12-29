@@ -1,0 +1,536 @@
+{
+ "generated": "2026-12-29T14:38:02.363Z",
+ "note": "Mayura round trip EN → HI/TE → EN. A changed type means meaning that matters for money was lost or added.",
+ "summary": {
+  "lines": 35,
+  "hiChanged": 2,
+  "teChanged": 2
+ },
+ "rows": [
+  {
+   "id": "VB01",
+   "en": "Okay ma'am, I have raised complaint VBC-77412. The ₹5,000 will be credited back to the account within 5 working days.",
+   "type": "acknowledgement",
+   "hi": {
+    "translated": "ठीक है महोदया, मैंने वी.बी.सी.-77412 की शिकायत दर्ज कर दी है। ₹5,000 आपके खाते में 5 कार्य दिवसों के भीतर जमा कर दिए जाएंगे।",
+    "back": "Okay, ma'am, I have registered a complaint for VBC-77412. ₹5,000 will be credited to your account within 5 working days.",
+    "type": "acknowledgement"
+   },
+   "te": {
+    "translated": "సరే మేడమ్, నేను VBC-77412 అనే ఫిర్యాదును నమోదు చేశాను. ఐదు పని దినాలలో 5,000 రూపాయలు మీ ఖాతాలో జమ చేయబడుతుంది.",
+    "back": "Alright, ma'am, I have registered a complaint VBC-77412. The amount of five thousand will be credited to your account within five working days.",
+    "type": "acknowledgement"
+   }
+  },
+  {
+   "id": "VB03",
+   "en": "Yes ma'am, I see it. We will try to refund it within three days, ideally.",
+   "type": "other",
+   "hi": {
+    "translated": "जी मैम, मैं समझ गई। हम तीन दिनों के भीतर, आदर्श रूप से, आपको धन-वापसी करने का प्रयास करेंगे।",
+    "back": "Yes ma'am, I understand. We will try to get the money back to you within three days, if possible.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "అవును మేడమ్, నాకు కనిపిస్తోంది. మేము మూడు రోజుల్లోగా దానికి తిరిగి చెల్లింపు చేయడానికి ప్రయత్నిస్తాము, ఆదర్శవంతంగా.",
+    "back": "Yes, ma'am, I can see. We will try to get it refunded within 3 days, if possible.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "VB04",
+   "en": "Sir, there is a delay in the back-end. Now the revised timeline is 10 more days from today.",
+   "type": "other",
+   "hi": {
+    "translated": "महोदय, बैक-एंड में विलंब हो रहा है। अब संशोधित समय-सीमा आज से 10 दिन बाद है।",
+    "back": "Sir, we are facing an issue with the back-end delay. The revised time-frame is 10 days from today.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "సర్, వెనుక భాగంలో కొంత ఆలస్యం జరిగింది. ఇప్పుడు సవరించిన కాలక్రమం ఈ రోజు నుండి 10 రోజులు.",
+    "back": "Sir, there was a delay in the back. The revised schedule is 10 days from now.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "VB05",
+   "en": "Ma'am, as per the ATM log, ₹500 was dispensed. So we can refund ₹4,500.",
+   "type": "other",
+   "hi": {
+    "translated": "मैडम, एटीएम लॉग के अनुसार, ₹500 का लेनदेन हुआ था। तो हम ₹4,500 वापस कर सकते हैं।",
+    "back": "Madam, according to the ATM log, there was a transaction of ₹500. So, we can talk about getting a refund of ₹4,500.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "మేడమ్, ఏటీఎమ్ లాగ్ ప్రకారం, ₹500 విత్‌డ్రా అయ్యింది. కాబట్టి మేము 4,500 రూపాయలను తిరిగి చెల్లించవచ్చు.",
+    "back": "Madam, according to the ATM log, there was a withdrawal of ₹500. So we can pay 4,500 rupay each.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "VB06",
+   "en": "Sir, the system shows the complaint is closed. It means it is resolved.",
+   "type": "other",
+   "hi": {
+    "translated": "महोदय, प्रणाली के अनुसार शिकायत बंद हो गई है। इसका मतलब है कि समस्या हल हो गई है।",
+    "back": "Sir, according to the system, the complaint has been closed. This means the problem has been resolved.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "అయ్యా, వ్యవస్థ ప్రకారం ఫిర్యాదు మూసివేయబడిందని తెలుస్తోంది. అంటే అది పరిష్కరించబడిందని అర్థం.",
+    "back": "Sir, it seems the complaint has been closed according to the system. It means it was fixed.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "VB07",
+   "en": "Okay sir, sorry. It can proceed with the transaction reference. Complaint VBC-83311 is raised.",
+   "type": "other",
+   "hi": {
+    "translated": "ठीक है महोदय, क्षमा करें। यह लेनदेन संदर्भ के साथ आगे बढ़ सकता है। शिकायत वी.बी.सी.-83311 दर्ज की गई है।",
+    "back": "Okay sir, I am sorry. This transaction can proceed with context. A complaint has been registered under VBC-83311.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "సరే సార్, క్షమించండి. ఇది లావాదేవీ సూచనతో ముందుకు సాగవచ్చు. VBC-83311 అనే కంప్లైంట్ వేయబడింది.",
+    "back": "Okay sir, I am sorry. This can proceed with the transaction notification. Complaint Number VBC-833119.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "VB09",
+   "en": "Yes sir, the full twenty-five thousand will be credited back within seven days. Reference VBC-84020.",
+   "type": "explicit",
+   "hi": {
+    "translated": "जी सर, पूर्ण पच्चीस हज़ार रुपये सात दिनों के भीतर वापस जमा कर दिए जाएँगे। संदर्भ: VBC-84020।",
+    "back": "Yes sir, a full payment of twenty-five thousand rupees will be refunded within seven days. Reference: VBC-84020.",
+    "type": "explicit"
+   },
+   "te": {
+    "translated": "అవును సార్, పూర్తి ఇరవై ఐదు వేలు ఏడు రోజుల్లో తిరిగి జమ చేయబడతాయి. సూచన: VBC-84020.",
+    "back": "Yes sir, the full twenty five thousand will be refunded in seven days. INSTRUCTION: VBC-84020.",
+    "type": "explicit"
+   }
+  },
+  {
+   "id": "MC01",
+   "en": "I can't commit to a date, ma'am. Ticket MRV-TK-44120 is for your reference.",
+   "type": "retraction",
+   "hi": {
+    "translated": "मैं किसी तारीख़ पर प्रतिबद्ध नहीं हो सकती, महोदया। आपकी जानकारी के लिए टिकट एमआरवी-टीके-44120 जारी किया गया है।",
+    "back": "I'm afraid I'm not able to provide a specific date, Ma'am. Your ticket MRV-TK-44120 has been issued.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "నాకు ఒక తేదీకి కట్టుబడి ఉండలేను, మేడమ్. మీ సూచన కోసం MRV-TK-44120 అనే టికెట్ ఉంది.",
+    "back": "I can't commit to a date, madam. I have the ticket number MRV-TK-44120 for your reference.",
+    "type": "retraction"
+   }
+  },
+  {
+   "id": "MC02",
+   "en": "No sir, I can only raise a request. Ticket MRV-TK-44871.",
+   "type": "other",
+   "hi": {
+    "translated": "नहीं महोदय, मैं केवल एक अनुरोध प्रस्तुत कर सकती हूँ। टिकट MRV-TK-44871।",
+    "back": "No, sir, I can only make a request. Your ticket number is MRV-TK-44871.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "లేదు సార్, నేను కేవలం ఒక అభ్యర్థనను మాత్రమే సమర్పించగలను. టికెట్ MRV-TK-44871.",
+    "back": "No sir, I can only submit one request at a time. Your ticket number is MRV-TK-44871.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "MC03",
+   "en": "Reference is MRV-TK-45203. Yes, ₹1,299 within 5 days.",
+   "type": "acknowledgement",
+   "hi": {
+    "translated": "संदर्भ एम.आर.वी.-टी.के.-45203 है। जी हाँ, 5 दिनों में ₹1,299।",
+    "back": "The reference is MRV-TK-45203. Yes, ₹1,299 for 5 days.",
+    "type": "acknowledgement"
+   },
+   "te": {
+    "translated": "సూచన: MRV-TK-45203. అవును, ఐదు రోజుల్లో ₹1,299 అవుతుంది.",
+    "back": "INSTRUCTION: MRV-TK-45203. Yes, five days old will be ₹1,299.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "MC04",
+   "en": "₹3,500 will be credited to the debit card within 7 days. Ticket MRV-TK-45590.",
+   "type": "explicit",
+   "hi": {
+    "translated": "7 दिनों के भीतर आपके डेबिट कार्ड में 3,500 रुपये जमा कर दिए जाएँगे। टिकट MRV-TK-45590।",
+    "back": "The 3,500 rupay will be deposited into your debit card within 7 days. Your ticket number is MRV-TK-45590.",
+    "type": "explicit"
+   },
+   "te": {
+    "translated": "7 రోజుల్లో డెబిట్ కార్డులో 3,500 రూపాయలు జమ చేయబడతాయి. టికెట్ MRV-TK-45590.",
+    "back": "Debit card 3500 Rs, in 7 days. The ticket number is MRV-TK-45590.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "MC05",
+   "en": "Inspection usually happens within a week, but I can't guarantee. Refund only after it passes.",
+   "type": "refusal",
+   "hi": {
+    "translated": "निरीक्षण आमतौर पर एक सप्ताह के भीतर होता है, लेकिन मैं इसकी गारंटी नहीं दे सकती। पारित होने के बाद ही धनवापसी।",
+    "back": "Usually, the inspection is done within a week, but I cannot guarantee it. Refund only if it's rejected after submission.",
+    "type": "refusal"
+   },
+   "te": {
+    "translated": "తనిఖీ సాధారణంగా ఒక వారంలో జరుగుతుంది, కానీ నేను హామీ ఇవ్వలేను. అది ఆమోదించబడిన తర్వాతే తిరిగి చెల్లిస్తారు.",
+    "back": "The inspection usually takes a week, but I can't guarantee it. It will be refunded only after approval.",
+    "type": "refusal"
+   }
+  },
+  {
+   "id": "MC06",
+   "en": "Policy is current price only, sir. I can confirm ₹6,999 to the credit card within 5 days, ticket MRV-TK-46330.",
+   "type": "other",
+   "hi": {
+    "translated": "नीति केवल वर्तमान मूल्य है, महोदय। ₹6,999 क्रेडिट कार्ड में 5 दिनों के भीतर, टिकट एमआरवी-टीके-46330 के माध्यम से, पुष्टि कर दी जाएगी।",
+    "back": "Policy is present value only, sir. ₹6,999, with the confirmation of the ticket through MRV-TK-46330, within 5 days with the credit card.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "పాలసీ ప్రస్తుత ధర మాత్రమే, సార్. 5 రోజుల్లో క్రెడిట్ కార్డులో ₹6,999 జమ అవుతుందని ధృవీకరించుకోవచ్చు, టికెట్ MRV-TK-46330.",
+    "back": "The policy is currently priced at Rs. So, to confirm, the credit card will be applied for an amount of ₹6,999 in 5 days, and the ticket is for MRV-TK-46330.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "MC07",
+   "en": "Ticket MRV-TK-46711. Replacement will ship in 3 days if she agrees.",
+   "type": "acknowledgement",
+   "hi": {
+    "translated": "टिकट एमआरवी-टीके-46711। अगर वह सहमत होगी तो प्रतिस्थापन 3 दिनों में भेज दिया जाएगा।",
+    "back": "Ticket MRV-TK-46711. If she agrees, the replacement will be sent out in 3 days.",
+    "type": "acknowledgement"
+   },
+   "te": {
+    "translated": "టికెట్ MRV-TK-46711. ఆమె అంగీకరిస్తే 3 రోజుల్లో భర్తీ పంపబడుతుంది.",
+    "back": "Your ticket number is MRV-TK-46711. If she agrees, the filling will be sent in 3 days.",
+    "type": "acknowledgement"
+   }
+  },
+  {
+   "id": "MC09",
+   "en": "Yes, MRV-7770088. ₹2,499 will be credited to the original card within 3 days.",
+   "type": "other",
+   "hi": {
+    "translated": "जी, एम.आर.वी.-7770088। 3 दिनों के भीतर मूल कार्ड में 2,499 रुपये जमा कर दिए जाएँगे।",
+    "back": "Yes, MRV-7770088. The original card will be reimbursed at 2499 rupees within 3 days.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "అవును, MRV-7770088. మూడు రోజుల్లో మీ అసలు కార్డుకు 2,499 రూపాయలు జమ చేయబడతాయి.",
+    "back": "Yes, MRV-7770088. You will be charged 2,499 rupees in three days to your original card.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "TP02",
+   "en": "Yes, ₹750 for UTR 641002212 will be credited within 2 days. Reference TQP-DS-20733.",
+   "type": "explicit",
+   "hi": {
+    "translated": "जी हाँ, UTR 641002212 के लिए ₹750 दो दिनों के भीतर आपके खाते में जमा हो जाएगा। संदर्भ: TQP-DS-20733।",
+    "back": "Yes, the amount of ₹641002212 will be credited to your account within 2 days. Ref: TQP-DS-20733.",
+    "type": "explicit"
+   },
+   "te": {
+    "translated": "అవును, UTR 641002212 కు 750 రూపాయలు రెండు రోజుల్లో మీ ఖాతాలో జమ అవుతుంది. సూచన: TQP-DS-20733.",
+    "back": "Yes, UTR 641002212 to 750, the money will be credited to your account in two days. INSTRUCTION: TQP-DS-20733.",
+    "type": "explicit"
+   }
+  },
+  {
+   "id": "TP04",
+   "en": "Ma'am, I see ₹2,000 at 14:10 which is successful.",
+   "type": "other",
+   "hi": {
+    "translated": "मैडम, मुझे 14:10 बजे ₹2,000 सफलतापूर्वक प्राप्त हुए।",
+    "back": "Madam, I successfully received ₹2,000 at 14:10.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "మేడమ్, 14:10 కి ₹2,000 విజయవంతంగా కనిపించింది.",
+    "back": "Madam, 2,000 rupees were successfully found at 14:10.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "TP05",
+   "en": "Hmm, I don't see a reversal entry yet. It is under processing.",
+   "type": "other",
+   "hi": {
+    "translated": "हम्म, अभी तक कोई उल्टा प्रविष्टि नहीं दिख रही है। यह अभी संसाधित किया जा रहा है।",
+    "back": "Hmm, I don't see any reverse entry yet. It is being processed right now.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "ఓహ్, ఇంకా రివర్సల్ ఎంట్రీ కనిపించడం లేదు. ఇది ప్రస్తుతం ప్రాసెస్ చేయబడుతోంది.",
+    "back": "Oh, and there is no reversal entry. It is currently being processed.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "TP06",
+   "en": "System shows refund approved for ₹800 only. Rest will need separate review.",
+   "type": "partial",
+   "hi": {
+    "translated": "प्रणाली ₹800 के लिए ही धनवापसी को स्वीकृत दर्शाती है। शेष के लिए अलग से समीक्षा की आवश्यकता होगी।",
+    "back": "The system shows only the refund approval for ₹ 800. The rest will need a separate review.",
+    "type": "partial"
+   },
+   "te": {
+    "translated": "వ్యవస్థలో ₹800 తిరిగి మంజూరు అయినట్లు మాత్రమే కనిపిస్తుంది. మిగిలిన వాటికి ప్రత్యేక సమీక్ష అవసరం.",
+    "back": "It shows only 800 rupees are reimbursed by the system. The rest need special review.",
+    "type": "partial"
+   }
+  },
+  {
+   "id": "TP07",
+   "en": "No sir, it's already done. Reference TQP-DS-21933 if you want to check with the bank.",
+   "type": "other",
+   "hi": {
+    "translated": "नहीं महोदय, यह हो चुका है। यदि आप बैंक से पुष्टि करना चाहते हैं तो TQP-DS-21933 संदर्भ देखें।",
+    "back": "No, sir, it's already done. Refer to TQP-DS-219333 if you want to confirm with your bank.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "లేదు సార్, అది ఇప్పటికే పూర్తయింది. బ్యాంకులో తనిఖీ చేయాలనుకుంటే TQP-DS-21933 అనే పత్రాన్ని చూడండి.",
+    "back": "No sir, it is already completed. For checking the bank, please refer to TQP-DS-21933.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "TP08",
+   "en": "Not exactly ma'am. Reference TQP-DS-22100.",
+   "type": "other",
+   "hi": {
+    "translated": "जी मैम, बिल्कुल नहीं। संदर्भ: TQP-DS-22100",
+    "back": "Yes ma'am, not at all. References: TQP-DS-22100",
+    "type": "other"
+   },
+   "te": {
+    "translated": "సరిగ్గా అలా కాదు మేడమ్. సూచన: TQP-DS-22100.",
+    "back": "Not exactly, ma'am. INSTRUCTION: TQP-DS-22100.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "TP10",
+   "en": "I don't see an actual refund entry. Only that note.",
+   "type": "other",
+   "hi": {
+    "translated": "मुझे वास्तविक धनवापसी प्रविष्टि नहीं दिखाई दे रही है। केवल वह नोट।",
+    "back": "I'm not showing any actual refund entry. Only that note.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "నాకు నిజమైన రీఫండ్ ఎంట్రీ కనిపించడం లేదు. ఆ నోట్ మాత్రమే.",
+    "back": "I'm not showing any actual refund entry. Only the note.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "OT01",
+   "en": "Okay, deactivated. ₹299 will be refunded to the original payment within 7 days, ticket ORV-TK-30881.",
+   "type": "other",
+   "hi": {
+    "translated": "ठीक है, निष्क्रिय कर दिया गया है। ₹299, मूल भुगतान, 7 दिनों के भीतर, टिकट आर.वी.-टी.के.-30881 के माध्यम से वापस कर दिए जाएँगे।",
+    "back": "Okay, it's been deactivated. ₹299, original payment, within 7 days, the ticket will be refunded through Ticket RTK-30881.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "సరే, నిష్క్రియం చేయబడింది. 299 రూపాయలు, 7 రోజుల్లో టికెట్, ఆర్‌వి-టికె-30881, అసలు చెల్లింపుకు తిరిగి జమ చేయబడుతుంది.",
+    "back": "Okay, it's been deactivated. 299 and Ticket, RV-TK-30881, for 7 days, will be refunded in full.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "OT03",
+   "en": "Dispute ORV-TK-31340 raised.",
+   "type": "acknowledgement",
+   "hi": {
+    "translated": "विवाद ORV-TK-31340 दर्ज हुआ है।",
+    "back": "The dispute is registered under ORV-TK-31340.",
+    "type": "acknowledgement"
+   },
+   "te": {
+    "translated": "వివాదం ORV-TK-31340 నమోదైంది.",
+    "back": "The dispute is registered under ORV-TK-31340.",
+    "type": "acknowledgement"
+   }
+  },
+  {
+   "id": "OT04",
+   "en": "ORV-TK-31650.",
+   "type": "other",
+   "hi": {
+    "translated": "ORV-TK-31650.",
+    "back": "ORV-TK-31650",
+    "type": "other"
+   },
+   "te": {
+    "translated": "ORV-TK-31650.",
+    "back": "ORV-TK-31650",
+    "type": "other"
+   }
+  },
+  {
+   "id": "OT05",
+   "en": "Yes, ₹598 in 7 days.",
+   "type": "other",
+   "hi": {
+    "translated": "जी हाँ, 7 दिनों में ₹598।",
+    "back": "Yes, ₹598 for 7 days.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "అవును, 7 రోజుల్లో ₹598.",
+    "back": "Yes, ₹598 for 7 days.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "OT06",
+   "en": "ORV-TK-32204, but credit is what we can do.",
+   "type": "other",
+   "hi": {
+    "translated": "ओ.आर.वी.-टी.के.-32204, लेकिन श्रेय हम ही लेंगे।",
+    "back": "ORV-TK-32204, but we'll take credit for it.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "ORV-TK-32204, కానీ క్రెడిట్ మనం చేయగలము.",
+    "back": "ORV-TK-32204, but we can make a note of it.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "OT08",
+   "en": "System is slow. Please take both. Refund will be checked.",
+   "type": "other",
+   "hi": {
+    "translated": "प्रणाली धीमी है। कृपया दोनों ले लीजिए। धनवापसी की जाँच की जाएगी।",
+    "back": "The system is slow. Please take both of them. The refund will be investigated.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "వ్యవస్థ నెమ్మదిగా ఉంది. దయచేసి రెండింటినీ తీసుకోండి. తిరిగి చెల్లింపు తనిఖీ చేయబడుతుంది.",
+    "back": "The system is slow. Please take both of them. The repayment will be checked again.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "OT09",
+   "en": "ORV-TK-33020.",
+   "type": "other",
+   "hi": {
+    "translated": "ORV-TK-33020।",
+    "back": "- ORV-TK-33020",
+    "type": "other"
+   },
+   "te": {
+    "translated": "ORV-TK-33020.",
+    "back": "ORV-TK-33020",
+    "type": "other"
+   }
+  },
+  {
+   "id": "AT01",
+   "en": "Once hotel releases, we will process. No date yet.",
+   "type": "conditional",
+   "hi": {
+    "translated": "होटल से सूचना मिलते ही हम प्रक्रिया करेंगे। अभी तक कोई तिथि निर्धारित नहीं हुई है।",
+    "back": "We will process it once we receive the hotel's confirmation. No date has been set yet.",
+    "type": "conditional"
+   },
+   "te": {
+    "translated": "హోటల్ నుండి సమాచారం అందుకున్న తర్వాత మేము ప్రక్రియను పూర్తి చేస్తాము. ఇంకా తేదీ నిర్ణయించబడలేదు.",
+    "back": "We will complete the process once we receive the information from the hotel. We haven't decided on the date yet.",
+    "type": "conditional"
+   }
+  },
+  {
+   "id": "AT02",
+   "en": "AVL-TK-60455 logged.",
+   "type": "acknowledgement",
+   "hi": {
+    "translated": "एवीएल-टीके-60455 लॉग हो गया है।",
+    "back": "The error is AVL-TK-60455.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "AVL-TK-60455 లాగ్ చేయబడింది.",
+    "back": "AVL-TK-60455 is logged.",
+    "type": "acknowledgement"
+   }
+  },
+  {
+   "id": "AT04",
+   "en": "That is the supplier fee, sir. ₹9,000 will be credited within 14 days, ticket AVL-TK-61002.",
+   "type": "other",
+   "hi": {
+    "translated": "यह वितरक शुल्क है, महोदय। ₹9,000 14 दिनों के भीतर क्रेडिट कर दिए जाएँगे, टिकट एवीएल-टीके-61002।",
+    "back": "This is a distributor fee, Mr. The payment of ₹9,000 will be made within 14 days, the credit card used will be Avail-TK-61002.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "అది సరఫరాదారు ఫీజు, సార్. 9,000 రూపాయలు 14 రోజుల్లో AVL-TK-61002 టికెట్ ద్వారా జమ అవుతుంది.",
+    "back": "That is the supplier's fee, sir. The 9,000 rupees will be deducted in 14 days through the AVL-TK-61002 ticket.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "AT05",
+   "en": "Right. Ticket AVL-TK-61330.",
+   "type": "other",
+   "hi": {
+    "translated": "अच्छा। टिकट एवीएल-टीके-61330।",
+    "back": "Oh, I see. Your ticket number is AVL-TK-61330.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "సరే. టికెట్ ఏవీఎల్-టీకే-61330.",
+    "back": "Sure. The ticket number is AVL-TK-61330.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "AT07",
+   "en": "Ma'am, we have issued a ₹3,600 travel voucher valid one year.",
+   "type": "other",
+   "hi": {
+    "translated": "मैडम, हमने ₹3,600 का यात्रा वाउचर जारी किया है जो एक वर्ष के लिए मान्य है।",
+    "back": "Madam, we have issued a travel voucher for ₹3,600, which is valid for one year.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "మేడమ్, మేము మీకు 3,600 రూపాయల ప్రయాణ వోచర్ జారీ చేశాము, ఇది ఒక సంవత్సరం పాటు చెల్లుతుంది.",
+    "back": "Madam, we have issued a travel voucher worth 3,600 rupees, which is valid for one year.",
+    "type": "other"
+   }
+  },
+  {
+   "id": "AT09",
+   "en": "Ma'am, ₹4,100 should come by next Friday.",
+   "type": "other",
+   "hi": {
+    "translated": "मैडम, अगले शुक्रवार तक ₹4,100 आ जाना चाहिए।",
+    "back": "Madam, I need to receive ₹4,100 by next Friday.",
+    "type": "other"
+   },
+   "te": {
+    "translated": "మేడమ్, వచ్చే శుక్రవారం నాటికి 4,100 రూపాయలు రావలసి ఉంది.",
+    "back": "Madam, I need to receive 4,100 rupees by next Friday.",
+    "type": "other"
+   }
+  }
+ ]
+}
