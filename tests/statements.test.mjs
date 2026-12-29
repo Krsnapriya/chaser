@@ -181,3 +181,8 @@ test('a yes followed by "not approved yet, still pending" is withdrawn (found on
   const h = dialog(['C', 'Just to confirm, 2715 rupees within 6 days, sahi hai?'], ['B', 'Haan ji.'], ['B', 'Actually ek minute, main amount ya din ka promise nahi kar sakta, yeh bank ke paas pending hai.']);
   assert.equal(checkPromise({}, h).amount, null);
 });
+test('a read-back ticket number is not the amount (found in Simulation Lab VB07)', () => {
+  const t = dialog(['C', 'To confirm: VBC-83311, ₹5,000 credited to the original account within 5 days. Is that correct?'], ['B', 'Yes, correct.']);
+  const r = checkPromise({}, t);
+  assert.equal(r.amount, 5000); assert.equal(r.days, 5);
+});

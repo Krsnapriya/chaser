@@ -38,7 +38,7 @@ const LANGS = ['hi-IN', 'bn-IN', 'ta-IN', 'te-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'g
 const CALL_LANGS = ['English', 'Hindi', 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Marathi', 'Bengali', 'Gujarati', 'Punjabi', 'Odia'];
 const ORIGIN = (process.env.CHASER_ORIGIN || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/$/, '');
 const sha = (x) => createHash('sha256').update(x).digest('hex');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.json': 'application/json; charset=utf-8' };
 
 // ---------- background work ----------
 // Keeps work running after the response is sent. On Vercel this uses the platform's waitUntil.
@@ -482,7 +482,7 @@ export async function handle(req, res) {
 
     if (req.method === 'GET' && !p.startsWith('/api/')) {
       const file = ['', '/', '/index'].includes(p) ? 'index.html' : p.slice(1);
-      if (file.includes('..') || file.includes('/') || !TYPES[extname(file)]) return send(res, 404, 'Not found', 'text/plain');
+      if (file.includes('..') || !/^(lab\/)?[\w.-]+$/.test(file) || !TYPES[extname(file)]) return send(res, 404, 'Not found', 'text/plain');
       try { return send(res, 200, await readFile(join(ROOT, 'public', file)), TYPES[extname(file)]); }
       catch {
         // On Vercel the page files are served by its CDN, not bundled with the function.
