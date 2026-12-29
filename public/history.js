@@ -78,3 +78,6 @@ function showCall(box,d){
 banks();
 
 $('dlcsv').onclick=()=>{if(!lastCSV)return;const u=URL.createObjectURL(new Blob([lastCSV],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='statement-from-pdf.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+
+// Demo statement: the synthetic Marigold Bank PDF, already turned into CSV by Sarvam Document AI + Chaser.
+$('demoCsv').onclick=async()=>{try{const t=await (await fetch('demo-statement.csv',{cache:'no-store'})).text();const data=importCSV(t);$('importError').textContent='Loaded the demo statement (synthetic Marigold Bank PDF, converted by Document AI). Upload your own above to replace it.';load({id:'demo',bank:'Marigold Bank (synthetic demo statement)',title:'Demo PDF statement',synthetic:true,asOf:'2026-12-29',rows:data})}catch(e){$('importError').textContent=e.message}};

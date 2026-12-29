@@ -1,0 +1,6 @@
+date,amount,direction,merchant,channel,status,reference,originalRef,kind,due
+2026-12-02,412,debit,UPI/Swiggy,upi,unknown,UPI4410021,,,
+2026-12-05,649,debit,NETFLIX SUBSCRIPTION,card,unknown,CRD9921,,,
+2026-12-12,1299,credit,UPI/Amazon refund,upi,refund,UPI4410777,,,
+2026-12-20,5000,debit,ATM WDL SUNRISE ATM 0931,atm,unknown,ATM558120,,,
+2026-12-26,649,debit,NETFLIX SUBSCRIPTION,card,unknown,CRD9922,,,
