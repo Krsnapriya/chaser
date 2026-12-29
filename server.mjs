@@ -31,6 +31,7 @@ const cleanPhone = (s) => {
   return n;
 };
 const ALLOW_ANY = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').includes('*');
+const MAX_RETRIES = Number(process.env.CHASER_MAX_RETRIES || 0); // call-backs are off until the transcript shape is confirmed
 const RETRY_MS = Number(process.env.CHASER_RETRY_MS || 45000);
 const MAX_CALLS_PER_NUMBER = Number(process.env.CHASER_MAX_CALLS_PER_NUMBER || 1);
 const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => cleanPhone(s.trim())).filter(Boolean);
@@ -495,8 +496,9 @@ export async function handle(req, res) {
       if (!claimed) return send(res, 200, { ok: true, duplicate: true });
       // Busy, unanswered or cut off before the company said anything: call back shortly, up to 3 times.
       const said = Array.isArray(b.interaction_transcript) ? b.interaction_transcript.filter((x) => /user|customer|human/i.test(x.role || x.speaker || '') && String(x.content || x.text || '').trim()).length : String(b.interaction_transcript || '').trim().length;
-      const missed = /busy|no.?answer|not.?answered|unanswered|fail|reject|cancel|not.?connected|unreachable/i.test(String(b.status || '')) || !said;
-      if (missed && (c.retries || 0) < 3) {
+      // Only the status decides: a "connected" call was answered, whatever the transcript's role names are.
+      const missed = /busy|no.?answer|not.?answered|unanswered|fail|reject|cancel|not.?connected|unreachable/i.test(String(b.status || '')) && !/^connected$/i.test(String(b.status || ''));
+      if (missed && (c.retries || 0) < MAX_RETRIES) {
         await ledger.update(c.id, { retries: (c.retries || 0) + 1, lastCall: { attempt: b.attempt_id || null, status: b.status || 'no answer' } }, `line busy or no answer (${b.status || 'no speech'}); calling back`);
         later(async () => { await new Promise((r) => setTimeout(r, RETRY_MS)); await ledger.move(c.id, 'approved', 'calling back'); await placeCall(c.id, { retry: true }); });
         return send(res, 200, { ok: true, retry: (c.retries || 0) + 1 });
