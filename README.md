@@ -27,7 +27,12 @@ How each debt is handled:
 ## Measured: CHASER-Bench ([EVIDENCE.md](EVIDENCE.md))
 All runs use the **real Sarvam 105B**. A *false commitment* means recording money or a date the company never firmly committed to.
 
-The final release was tested on **40 new blind cases** (v4): plain 105B made false commitments in 15–16 of 40, Chaser in 1–2 of 40, with F1 0.75 vs 0.84–0.87 (paired p ≤ 0.0002). The earlier clean test (v3) was **40 blind cases**, written by an agent that never saw Chaser's code and frozen by hash before any run. Each system ran 3 times, and every run is reported. A paired exact test gives p ≈ 0.001 per run:
+Chaser was tested on **three fresh blind sets of 40 cases** (v3, v4, v5). An agent that never saw Chaser's code wrote each set, and each was frozen by hash before any run, 3 runs each. Every run is reported.
+
+- **False commitments:** Chaser made 1–4 of 40 in every run; plain 105B made 12–16 of 40 (paired p ≤ 0.013 in every run).
+- **F1:** Chaser was better on v3 (0.81–0.86 vs 0.75) and v4 (0.84–0.87 vs 0.75), and **worse on v5 (0.74 vs 0.83)**. v5 showed that a retraction in a later turn and reported speech ("you are saying…") still slip through.
+
+The v3 table:
 
 | | False commitments | Precision | Recall | F1 |
 |---|---|---|---|---|

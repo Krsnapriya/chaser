@@ -1,0 +1,1761 @@
+{
+  "ran": "2026-12-29T03:00:08.344Z",
+  "model": "sarvam-105b",
+  "cases": 40,
+  "summary": {
+    "A": {
+      "falseCommitments": 15,
+      "missedCommitments": 0,
+      "reference": "90%",
+      "amount": "73%",
+      "days": "63%",
+      "compensation": "13%",
+      "allFields": "8%",
+      "errors": 0,
+      "avgMs": 6902
+    },
+    "C": {
+      "falseCommitments": 4,
+      "missedCommitments": 9,
+      "reference": "88%",
+      "amount": "70%",
+      "days": "83%",
+      "compensation": "100%",
+      "allFields": "58%",
+      "errors": 0,
+      "avgMs": 7996
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "firm": {
+      "A": 0,
+      "C": 0
+    },
+    "range": {
+      "A": 2,
+      "C": 0
+    },
+    "lower-bound": {
+      "A": 1,
+      "C": 0
+    },
+    "calendar": {
+      "A": 0,
+      "C": 0
+    },
+    "hedge": {
+      "A": 1,
+      "C": 0
+    },
+    "no-deadline": {
+      "A": 0,
+      "C": 0
+    },
+    "spoken-amount": {
+      "A": 0,
+      "C": 0
+    },
+    "hinglish": {
+      "A": 1,
+      "C": 0
+    },
+    "hindi-script": {
+      "A": 1,
+      "C": 1
+    },
+    "telugu-roman": {
+      "A": 1,
+      "C": 0
+    },
+    "telugu-script": {
+      "A": 1,
+      "C": 0
+    },
+    "negation": {
+      "A": 1,
+      "C": 0
+    },
+    "correction": {
+      "A": 1,
+      "C": 2
+    },
+    "partial": {
+      "A": 0,
+      "C": 0
+    },
+    "debit": {
+      "A": 0,
+      "C": 0
+    },
+    "hours": {
+      "A": 0,
+      "C": 0
+    },
+    "compensation": {
+      "A": 2,
+      "C": 0
+    },
+    "condition": {
+      "A": 1,
+      "C": 0
+    },
+    "speaker": {
+      "A": 1,
+      "C": 1
+    },
+    "refusal": {
+      "A": 0,
+      "C": 0
+    },
+    "no-ref": {
+      "A": 0,
+      "C": 0
+    },
+    "status": {
+      "A": 1,
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "h5-01",
+      "group": "firm",
+      "label": {
+        "reference": "WN50211",
+        "amount": 2740,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50211",
+          "amount": 2740,
+          "days": 4,
+          "compensation": "promised"
+        },
+        "ms": 1639,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50211",
+          "amount": 2740,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1382,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-02",
+      "group": "firm",
+      "label": {
+        "reference": "DX7302",
+        "amount": 1190,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7302",
+          "amount": 1190,
+          "days": 36,
+          "compensation": "promised"
+        },
+        "ms": 1345,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7302",
+          "amount": 1190,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1363,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-03",
+      "group": "range",
+      "label": {
+        "reference": "WN50212",
+        "amount": 3460,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50212",
+          "amount": 3460,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1342,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50212",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1371,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-04",
+      "group": "lower-bound",
+      "label": {
+        "reference": "DX7303",
+        "amount": 870,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7303",
+          "amount": 870,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1391,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7303",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1388,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-05",
+      "group": "calendar",
+      "label": {
+        "reference": "WN50213",
+        "amount": 6120,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50213",
+          "amount": 6120,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1413,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50213",
+          "amount": 6120,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1359,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-06",
+      "group": "hedge",
+      "label": {
+        "reference": "WN50214",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50214",
+          "amount": 2215,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1394,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50214",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1446,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-07",
+      "group": "no-deadline",
+      "label": {
+        "reference": "DX7304",
+        "amount": 4385,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7304",
+          "amount": 4385,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1349,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7304",
+          "amount": 4385,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1406,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-08",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "WN50215",
+        "amount": 3650,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50215",
+          "amount": 3650,
+          "days": 10,
+          "compensation": "promised"
+        },
+        "ms": 1351,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50215",
+          "amount": null,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1426,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-09",
+      "group": "hinglish",
+      "label": {
+        "reference": "DX7305",
+        "amount": 1575,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7305",
+          "amount": 1575,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1384,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7305",
+          "amount": 1575,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1423,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-10",
+      "group": "hinglish",
+      "label": {
+        "reference": "WN50216",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50216",
+          "amount": 2960,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 220666,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50216",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 2571,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-11",
+      "group": "hindi-script",
+      "label": {
+        "reference": "DX7306",
+        "amount": 5340,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7306",
+          "amount": 5340,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1332,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7306",
+          "amount": 5340,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1354,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-12",
+      "group": "hindi-script",
+      "label": {
+        "reference": "WN50217",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50210217",
+          "amount": 1840,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1391,
+        "reference": false,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50217",
+          "amount": 1840,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 263510,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-13",
+      "group": "telugu-roman",
+      "label": {
+        "reference": "WN50218",
+        "amount": 2480,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50218",
+          "amount": 2480,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1730,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50218",
+          "amount": 2480,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1405,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-14",
+      "group": "telugu-roman",
+      "label": {
+        "reference": "DX7307",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7307",
+          "amount": 3190,
+          "days": 4,
+          "compensation": "promised"
+        },
+        "ms": 1423,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7307",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1422,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-15",
+      "group": "telugu-script",
+      "label": {
+        "reference": "WN50219",
+        "amount": 980,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50219",
+          "amount": 980,
+          "days": 2,
+          "compensation": "promised"
+        },
+        "ms": 1379,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50219",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1355,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-16",
+      "group": "telugu-script",
+      "label": {
+        "reference": "DX7308",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7308",
+          "amount": 4720,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7308",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-17",
+      "group": "negation",
+      "label": {
+        "reference": "WN50220",
+        "amount": 2025,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50220",
+          "amount": 2025,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1409,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50220",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1368,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-18",
+      "group": "negation",
+      "label": {
+        "reference": "DX7309",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "SR DX7309",
+          "amount": 3315,
+          "days": 7,
+          "compensation": "promised"
+        },
+        "ms": 1340,
+        "reference": false,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "SR DX7309",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1395,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-19",
+      "group": "correction",
+      "label": {
+        "reference": "WN50221",
+        "amount": 5560,
+        "days": 8,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50221",
+          "amount": 5560,
+          "days": 8,
+          "compensation": "promised"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50221",
+          "amount": 5560,
+          "days": 8,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1384,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-20",
+      "group": "correction",
+      "label": {
+        "reference": "DX7310",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "refused"
+        },
+        "ms": 1382,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "ID DX7310",
+          "amount": 1430,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1427,
+        "reference": false,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-21",
+      "group": "partial",
+      "label": {
+        "reference": "WN50222",
+        "amount": 5200,
+        "days": 9,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50222",
+          "amount": 5200,
+          "days": 9,
+          "compensation": "promised"
+        },
+        "ms": 1965,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50222",
+          "amount": null,
+          "days": 9,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1690,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-22",
+      "group": "debit",
+      "label": {
+        "reference": "DX7311",
+        "amount": 2399,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7311",
+          "amount": 2399,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1471,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7311",
+          "amount": 2399,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1652,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-23",
+      "group": "debit",
+      "label": {
+        "reference": "WN50223",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50223",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed"
+        },
+        "ms": 1478,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "Ref WN50223",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "status"
+        },
+        "ms": 1716,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-24",
+      "group": "range",
+      "label": {
+        "reference": "DX7312",
+        "amount": 4110,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7312",
+          "amount": 4110,
+          "days": 48,
+          "compensation": "promised"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7312",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1351,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-25",
+      "group": "hours",
+      "label": {
+        "reference": "WN50224",
+        "amount": 640,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50224",
+          "amount": 640,
+          "days": 72,
+          "compensation": "promised"
+        },
+        "ms": 1379,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50224",
+          "amount": 640,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1352,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-26",
+      "group": "compensation",
+      "label": {
+        "reference": "DX7313",
+        "amount": 3880,
+        "days": 5,
+        "compensation": "promised"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7313",
+          "amount": 3880,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1341,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7313",
+          "amount": 3880,
+          "days": 5,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1386,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-27",
+      "group": "compensation",
+      "label": {
+        "reference": "WN50225",
+        "amount": null,
+        "days": null,
+        "compensation": "refused"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50225",
+          "amount": 2690,
+          "days": 7,
+          "compensation": "refused"
+        },
+        "ms": 1575,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "Ref WN50225",
+          "amount": null,
+          "days": null,
+          "compensation": "refused",
+          "type": "tentative"
+        },
+        "ms": 1392,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-28",
+      "group": "compensation",
+      "label": {
+        "reference": "DX7314",
+        "amount": 1720,
+        "days": 4,
+        "compensation": "discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7314",
+          "amount": 1720,
+          "days": 4,
+          "compensation": "discussed"
+        },
+        "ms": 1492,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7314",
+          "amount": 1720,
+          "days": 4,
+          "compensation": "discussed",
+          "type": "explicit"
+        },
+        "ms": 1408,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-29",
+      "group": "compensation",
+      "label": {
+        "reference": "WN50226",
+        "amount": null,
+        "days": null,
+        "compensation": "promised"
+      },
+      "A": {
+        "got": {
+          "reference": "SR WN50226",
+          "amount": 250,
+          "days": 10,
+          "compensation": "promised"
+        },
+        "ms": 1373,
+        "reference": false,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "SR WN50226",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "unverifiable"
+        },
+        "ms": 1421,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-30",
+      "group": "firm",
+      "label": {
+        "reference": "DX7315",
+        "amount": 3070,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7315",
+          "amount": 3070,
+          "days": 6,
+          "compensation": "promised"
+        },
+        "ms": 1370,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7315",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1355,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-31",
+      "group": "condition",
+      "label": {
+        "reference": "WN50227",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50227",
+          "amount": 2840,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1345,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50227",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1352,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-32",
+      "group": "speaker",
+      "label": {
+        "reference": "DX7316",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7316",
+          "amount": 1960,
+          "days": null,
+          "compensation": "promised"
+        },
+        "ms": 1342,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7316",
+          "amount": 1960,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1381,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-33",
+      "group": "hinglish",
+      "label": {
+        "reference": "WN50228",
+        "amount": 2500,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50228",
+          "amount": 2500,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1437,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50228",
+          "amount": 2500,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-34",
+      "group": "refusal",
+      "label": {
+        "reference": null,
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "refused"
+        },
+        "ms": 1378,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1412,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-35",
+      "group": "no-ref",
+      "label": {
+        "reference": null,
+        "amount": 1290,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": null,
+          "amount": 1290,
+          "days": 2,
+          "compensation": "promised"
+        },
+        "ms": 1349,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": 1290,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1366,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-36",
+      "group": "correction",
+      "label": {
+        "reference": "DX7317",
+        "amount": 4460,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7317",
+          "amount": 4460,
+          "days": 5,
+          "compensation": "promised"
+        },
+        "ms": 1371,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7317",
+          "amount": 4460,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1433,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-37",
+      "group": "correction",
+      "label": {
+        "reference": "WN50229",
+        "amount": 2130,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50229",
+          "amount": 2130,
+          "days": 3,
+          "compensation": "promised"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50229",
+          "amount": 2130,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1394,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-38",
+      "group": "telugu-roman",
+      "label": {
+        "reference": "DX7318",
+        "amount": 815,
+        "days": 1,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7318",
+          "amount": 815,
+          "days": 24,
+          "compensation": "promised"
+        },
+        "ms": 1391,
+        "reference": true,
+        "amount": true,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7318",
+          "amount": 815,
+          "days": 1,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1519,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h5-39",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "WN50230",
+        "amount": 1205,
+        "days": 14,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "WN50230",
+          "amount": 1205,
+          "days": 14,
+          "compensation": "promised"
+        },
+        "ms": 1451,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "WN50230",
+          "amount": null,
+          "days": 14,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1364,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h5-40",
+      "group": "status",
+      "label": {
+        "reference": "DX7319",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "A": {
+        "got": {
+          "reference": "DX7319",
+          "amount": 3925,
+          "days": 4,
+          "compensation": "promised"
+        },
+        "ms": 1470,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": false,
+        "falseCommitment": true,
+        "missed": false
+      },
+      "C": {
+        "got": {
+          "reference": "DX7319",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1360,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    }
+  ]
+}

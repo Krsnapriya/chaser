@@ -29,7 +29,27 @@ The git history shows the order: v2 frozen, v2 run, the fixes committed and name
 
 ## Results, text transcripts (3 runs each, all runs reported)
 
-**Held-out v4, the final release (commit c40a968, the code that is live), 40 blind cases frozen by sha256 `31664325239edee8…` before running:**
+**Held-out v5, the current release (commit 4eca053, with typed deadlines), 40 blind cases frozen by sha256 `5dfc131bfde90927…` before running:**
+
+| | False commitments per run | Precision | Recall (amounts) | F1 |
+|---|---|---|---|---|
+| A plain 105B | 14, 15, 16 of 40 | 0.70–0.72 | 1.00 | **0.83–0.84** |
+| C Chaser | 4, 4, 4 of 40 | 0.85 | 0.65 | **0.74** |
+
+- **Paired McNemar test, A vs C.** A alone made a false commitment in 12–13 cases per run, C alone in 1–2. p = 0.002–0.013.
+- **On this set Chaser's F1 is lower than plain 105B's.** It still makes far fewer false commitments, but it missed the amount or the date on 9 of 26 firm cases.
+- **C's 4 false commitments show three gaps in the design, not just parsing:**
+  - A **retraction in a later turn** doesn't cancel an earlier firm line ("Actually sir, I take that back… I cannot commit").
+  - **Reported speech** isn't recognised ("Sir, you are saying 1960 within 2 days, but…").
+  - A **Hindi-script condition** isn't recognised ("जांच पूरी होने के बाद ही", only after the check is complete).
+- These gaps are reported here, **not fixed and rerun on the same set.**
+
+**Across the three blind sets on recent code (v3, v4, v5):**
+- Chaser's false commitments were **1–4 of 40** every run, against **12–16 of 40** for plain 105B.
+- F1 was higher on v3 and v4 and **lower on v5.**
+- The claim we stand behind is fewer false money commitments. "Better overall" depends on the set.
+
+**Held-out v4 (commit c40a968, before typed deadlines), 40 blind cases frozen by sha256 `31664325239edee8…` before running:**
 
 | | False commitments per run (95% Wilson, n=40) | Precision | Recall (amounts) | F1 | Abstained |
 |---|---|---|---|---|---|
@@ -40,7 +60,7 @@ The git history shows the order: v2 frozen, v2 run, the fixes committed and name
 - **C's false commitments are h4-25 and h4-40.** h4-25 is a "2–3 days" range read as 3 days. h4-40 is a hedge read as firm.
 - **C misses the amount or the date on 8 of 21 firm cases.** The misses are "24/48 hours", weekday or calendar dates, and phrasings with no firm cue.
 
-This replicates the v3 result on the release code. Nothing was changed after this run.
+This replicates the v3 result. Typed deadlines were added afterwards, partly because of h4-25, so v4 is now spent.
 
 **Held-out v3, the clean test** (measured on the classifier from commit b812af2, before the later regression fixes):
 
