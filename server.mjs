@@ -184,7 +184,7 @@ async function placeCall(id, { retry = false } = {}) {
     const webhook = ORIGIN ? { url: `${ORIGIN}/api/agent/webhook`, metadata: { case_id: id, secret } } : null;
     const r = await ai.startCall({
       phone: c.careNumber, webhook, language: c.callLanguage || 'English',
-      variables: { ...callVariables(c), ...(follow && c.promises?.length ? followVariables(c) : {}), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none', test_call: ALLOW.includes(c.careNumber) ? 'no' : 'yes' },
+      variables: { ...callVariables(c), ...(follow && c.promises?.length ? followVariables(c) : {}), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none' },
     });
     await ledger.addCall(id, { phone: maskPhone(c.careNumber), attempt: r.attempt_id || null, follow_up: follow, webhook: !!webhook, secretHash: webhook ? sha(secret) : null });
     c = await ledger.move(id, 'called', follow ? 'follow-up call started' : 'call started');
