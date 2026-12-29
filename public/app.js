@@ -22,7 +22,7 @@ $('care').value = localStorage.care || '';
 $('lang').onchange = () => { localStorage.lang = lang(); };
 $('callLang').value = localStorage.callLang || 'English';
 $('callLang').onchange = () => { localStorage.callLang = $('callLang').value; };
-api('/api/status').then((st) => $('sampleBox').classList.toggle('hidden', !st.sample)).catch(() => {});
+api('/api/status').then((st) => { $('sampleBox').classList.toggle('hidden', !st.sample); if (st.sampleKind === 'script') $('sampleWhat').textContent = 'Plays a written call with a fictional bank that dodges: says it is resolved, offers less, then commits. No one is dialled; this is not a real call.'; }).catch(() => {});
 $('sample').onclick = async () => {
   try { const r = await post('/api/sample', { language: lang() }); banner(r.message); load(); $('cases').scrollIntoView({ behavior: 'smooth' }); }
   catch (e) { say(e.message); }
@@ -214,7 +214,7 @@ function promiseCard(c) {
     el('div', { className: 'muted', textContent: [p.amount ? `₹${p.amount.toLocaleString('en-IN')}${p.amountRole === 'offered' ? ' offered' : ''}` : null, p.days ? `within ${p.days} ${p.dayType === 'working' ? 'working ' : ''}day${p.days > 1 ? 's' : ''}` : null, p.indicativeDays ? `"${p.indicativeDays} days" said, not promised` : null, p.compensation === 'refused' ? 'compensation refused' : null, p.at ? `on ${p.at.slice(0, 10)}` : null].filter(Boolean).join(' · ') }),
     p.quote ? el('q', { textContent: p.quote }) : null,
     el('div', { className: 'seal' + (c.sealsOK === false ? ' bad' : ''), textContent: c.sealsOK === false ? '⚠ Record changed after sealing' : `🔒 Sealed from the call transcript · ${p.hash.slice(0, 12)}` }),
-    c.calls.some((k) => k.sample) ? el('div', { className: 'muted', textContent: 'Sample case: this is the recording of a real test call.' }) : null,
+    c.calls.some((k) => k.sample) ? el('div', { className: 'muted', textContent: c.calls.some((k) => k.sampleKind === 'script') ? 'Sample case: a written call script with a fictional bank, not a real call.' : 'Sample case: this is the recording of a real test call.' }) : null,
     el('div', { className: 'row' }, hear, show));
   return d;
 }

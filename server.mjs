@@ -13,7 +13,11 @@ import { reconcile, followUpBrief, receiptsFrom } from './lib/obligations.mjs';
 import { transcriptText, extractPromise, seal, verifySeals, promiseText } from './lib/promise.mjs';
 import SAMPLE from './demo/sample-case.json' with { type: 'json' };
 // The recording of a real test call, replayed by the sample case. Absent until one is recorded.
-import RECORDED from './demo/call-transcript.json' with { type: 'json' };
+import RECORDED_CALL from './demo/call-transcript.json' with { type: 'json' };
+// Until a real test call is recorded, the sample case replays a clearly labelled written script.
+import SCRIPTED from './demo/scripted-call.json' with { type: 'json' };
+const RECORDED = RECORDED_CALL?.transcript ? { ...RECORDED_CALL, kind: 'recording' } : SCRIPTED;
+const SAMPLE_WORDS = RECORDED.kind === 'recording' ? 'replays the recording of a real test call' : 'replays a written call script with a fictional bank, not a real call';
 
 const ROOT = import.meta.dirname;
 const FAKE = process.env.CHASER_FAKE === '1' || !process.env.SARVAM_API_KEY;
@@ -81,7 +85,7 @@ function callRequest(c, action) {
     action,
     number: maskPhone(c.careNumber),
     will: [
-      `${c.demo ? `Call ${c.biller || 'customer care'} (sample case: replays a real recorded test call, no one is dialled)` : `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}`}${action === 'follow_up_call' ? ` and ask about reference ${c.refs.at(-1) || '(none yet)'}` : ''}`,
+      `${c.demo ? `Call ${c.biller || 'customer care'} (sample case: ${SAMPLE_WORDS}; no one is dialled)` : `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}`}${action === 'follow_up_call' ? ` and ask about reference ${c.refs.at(-1) || '(none yet)'}` : ''}`,
       `Say: ${v.problem || 'the problem with your bill'}`,
       `Ask for a ${v.ask}${v.amount ? ' of ₹' + Number(v.amount).toLocaleString('en-IN') : ''}${v.account_last4 ? ', account ending ' + v.account_last4 : ''}`,
       ...(c.rights?.compensation ? [`Ask for ₹${c.rights.compensation.toLocaleString('en-IN')} compensation under RBI rules (${c.rights.daysLate} day${c.rights.daysLate > 1 ? 's' : ''} late × ₹100)`] : []),
@@ -100,7 +104,7 @@ function followRequest(c) {
     action: 'follow_up_call',
     number: maskPhone(c.careNumber),
     will: [
-      `${c.demo ? `Call ${c.biller || 'customer care'} (sample case: replays a recorded call)` : `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}`} about reference ${c.refs.at(-1) || '(none yet)'}`,
+      `${c.demo ? `Call ${c.biller || 'customer care'} (sample case: ${SAMPLE_WORDS})` : `Call ${c.biller || 'customer care'} on ${maskPhone(c.careNumber)}`} about reference ${c.refs.at(-1) || '(none yet)'}`,
       ...(b.text ? [`Say: ${b.text}`] : []),
       ...(b.principal ? [`Ask for the ₹${b.principal.toLocaleString('en-IN')} still due`] : []),
       ...(b.compensation ? [`Ask for the ₹${b.compensation.toLocaleString('en-IN')} RBI compensation still due`] : []),
@@ -219,9 +223,9 @@ export async function callOutcome(id, { status, transcript, toolRef }) {
 async function demoCall(id) {
   const rec = RECORDED;
   if (!rec?.transcript) throw Object.assign(new Error('the sample call recording is not available yet'), { code: 'no_sample' });
-  await ledger.addCall(id, { phone: 'sample', attempt: 'recorded-call', follow_up: false, sample: true });
-  const c = await ledger.move(id, 'called', 'sample call: replaying the recording of a real test call');
-  await notify(c, 'Chaser is on the call', 'Sample case: replaying a real recorded call.');
+  await ledger.addCall(id, { phone: 'sample', attempt: RECORDED.kind === 'recording' ? 'recorded-call' : 'written-script', follow_up: false, sample: true, sampleKind: RECORDED.kind });
+  const c = await ledger.move(id, 'called', `sample call: ${SAMPLE_WORDS}`);
+  await notify(c, 'Chaser is on the call', `Sample case: ${SAMPLE_WORDS}.`);
   return callOutcome(id, { status: 'connected', transcript: rec.transcript });
 }
 
@@ -336,7 +340,7 @@ export async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   try {
-    if (p === '/api/status') return send(res, 200, { fake: FAKE, calls: !!process.env.SARVAM_APP_ID, push: push.configured(), allowlist: ALLOW.length, store: ledger.store.kind, webhook: ORIGIN ? `${ORIGIN}/api/agent/webhook` : null, sample: !!RECORDED?.transcript });
+    if (p === '/api/status') return send(res, 200, { fake: FAKE, calls: !!process.env.SARVAM_APP_ID, push: push.configured(), allowlist: ALLOW.length, store: ledger.store.kind, webhook: ORIGIN ? `${ORIGIN}/api/agent/webhook` : null, sample: !!RECORDED?.transcript, sampleKind: RECORDED.kind });
 
     if (p === '/api/settings' && req.method === 'GET') { const st = await ledger.settings(ownerOf(req)); return send(res, 200, { ...st, myNumber: maskPhone(st.myNumber) }); }
     if (p === '/api/settings' && req.method === 'POST') {

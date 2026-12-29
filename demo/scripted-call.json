@@ -1,0 +1,20 @@
+{
+  "note": "A WRITTEN call script, not a recording. Used by the sample case until a real recorded test call replaces it. Fictional bank; the bank's lines are deliberately evasive.",
+  "kind": "script",
+  "recordedOn": "2026-12-28",
+  "transcript": [
+    { "role": "agent", "content": "Hello, I am Chaser, an AI assistant calling for your customer about a failed ATM withdrawal of 5000 rupees on 20 December, ATM ID SBK04512. The cash was not dispensed but the account was debited. Under the RBI rules the customer is also owed 100 rupees a day of compensation after five days. Can you help?" },
+    { "role": "user", "content": "Your complaint has already been resolved." },
+    { "role": "agent", "content": "The customer has not received the money. Has the 5000 rupees actually been credited back?" },
+    { "role": "user", "content": "We will try to refund five thousand rupees within three days." },
+    { "role": "agent", "content": "Is that a firm commitment, and for the full amount?" },
+    { "role": "user", "content": "Actually, four thousand five hundred rupees has been approved for reversal." },
+    { "role": "agent", "content": "The debit was 5000 rupees. Will the full 5000 be credited, and by what date?" },
+    { "role": "user", "content": "Yes, the full five thousand rupees will be credited within three calendar days." },
+    { "role": "agent", "content": "Thank you. And the RBI compensation for the delay?" },
+    { "role": "user", "content": "Compensation is not applicable. Please close the complaint." },
+    { "role": "agent", "content": "The customer does not agree to close it. What is the complaint reference?" },
+    { "role": "user", "content": "Your complaint reference is C M P four four seven one." },
+    { "role": "agent", "content": "To confirm: reference CMP4471, the full 5000 rupees credited within three calendar days. Thank you." }
+  ]
+}

@@ -73,3 +73,11 @@ test('all paid: resolved', () => {
   c.receipts.push(...receiptsFrom({ principal: 0, compensation: 800 }, c, '2027-01-06'));
   assert.equal(reconcile(c, '2027-01-06').resolved, true);
 });
+
+test('once the money is back, the follow-up asks only about compensation', async () => {
+  const { followUpBrief } = await import('../lib/obligations.mjs');
+  const c = { amount: 5000, rights: { payee: 'you', kind: 'atm', txnDate: '2026-12-20', days: 5, compensation: 300 }, paymentType: 'atm', txnDate: '2026-12-20', promises: [], receipts: [{ part: 'principal', amount: 5000, date: '2026-12-28' }] };
+  const b = followUpBrief(c, '2026-12-28');
+  assert.equal(b.principal, 0);
+  assert.ok(b.questions.every((q) => !/refund approved/.test(q)));
+});
