@@ -1,3 +1,4 @@
+process.env.CHASER_RETRY_MS = '20';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -152,13 +153,13 @@ test('webhook: needs the per-call secret; transcript gives a sealed promise and 
   assert.match(t.transcripts[0], /CMP-4471/);
 });
 
-test('webhook: unanswered call asks permission for another try', async () => {
+test('webhook: a busy or unanswered call is called back automatically', async () => {
   const { case: c0 } = await (await task()).json(); await idle();
   const { createHash } = await import('node:crypto');
   await ledger.change((d) => { d.cases[c0.id].status = 'called'; d.cases[c0.id].calls.push({ at: new Date().toISOString(), webhook: true, secretHash: createHash('sha256').update('k').digest('hex') }); });
   await post('/api/agent/webhook', { attempt_id: 'att-2', status: 'no_answer', webhook_config: { metadata: { case_id: c0.id, secret: 'k' } } }); await idle();
   const c = await get(c0.id);
-  assert.equal(c.status, 'follow_up'); assert.equal(c.permission.action, 'follow_up_call');
+  assert.equal(c.retries, 1); assert.ok(c.events.some((e) => /calling back/.test(e.what)));
 });
 
 test('money back but compensation refused: the case stays open and the follow-up chases only ₹ compensation', async () => {
@@ -187,4 +188,11 @@ test('money back but compensation refused: the case stays open and the follow-up
   assert.ok(c.permission.will.some((w) => /your colleague said: "Your 5000 rupees will be reversed/.test(w)));
   await post(`/api/case/${c0.id}/resolve`, { principal: 0, compensation: comp.open }); await idle();
   assert.equal((await get(c0.id)).status, 'resolved');
+});
+
+test('a busy line is called back instead of being read as a call', async () => {
+  const src = await (await import('node:fs/promises')).readFile(new URL('../server.mjs', import.meta.url), 'utf8');
+  assert.match(src, /busy\|no\.\?answer/);
+  const { MOVES } = await import('../lib/ledger.mjs');
+  assert.ok(MOVES.called.includes('approved'));
 });

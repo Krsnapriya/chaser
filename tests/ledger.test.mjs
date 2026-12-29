@@ -11,7 +11,7 @@ const fresh = (now) => new Ledger(fileStore(path()), now);
 test('only allowed moves', async () => {
   const l = fresh(); const c = await l.create({ amount: 800 });
   await assert.rejects(l.move(c.id, 'called'), /cannot move draft/);
-  await l.move(c.id, 'approved'); await l.move(c.id, 'called');
+  await l.move(c.id, 'approved'); await l.move(c.id, 'called'); await l.move(c.id, 'waiting');
   await assert.rejects(l.move(c.id, 'approved'));
 });
 

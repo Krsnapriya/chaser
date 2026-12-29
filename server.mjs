@@ -31,6 +31,7 @@ const cleanPhone = (s) => {
   return n;
 };
 const ALLOW_ANY = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').includes('*');
+const RETRY_MS = Number(process.env.CHASER_RETRY_MS || 45000);
 const MAX_CALLS_PER_NUMBER = Number(process.env.CHASER_MAX_CALLS_PER_NUMBER || 1);
 const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => cleanPhone(s.trim())).filter(Boolean);
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
@@ -166,7 +167,7 @@ async function callsToday() {
   return (await ledger.list()).reduce((n, c) => n + c.calls.filter((x) => x.at.startsWith(t)).length, 0);
 }
 
-async function placeCall(id) {
+async function placeCall(id, { retry = false } = {}) {
   let c = await ledger.get(id);
   const follow = c.status === 'follow_up';
   try {
@@ -175,8 +176,8 @@ async function placeCall(id) {
     const open = ALLOW_ANY && /^\+91[6-9]\d{9}$/.test(c.careNumber);
     if (!open && !ALLOW.includes(c.careNumber)) throw Object.assign(new Error('number not on the allowlist'), { code: 'not_allowed' });
     if (open && !c.ownNumber) throw Object.assign(new Error('the caller did not confirm this is their own number'), { code: 'not_allowed' });
-    if (open && (await callsByOwnerToday(c.owner)) >= 2) throw Object.assign(new Error('two test calls a day per device'), { code: 'limit' });
-    if (open && (await callsTodayTo(c.careNumber)) >= MAX_CALLS_PER_NUMBER) throw Object.assign(new Error('this number was already called today'), { code: 'limit' });
+    if (open && !retry && (await callsByOwnerToday(c.owner)) >= 2) throw Object.assign(new Error('two test calls a day per device'), { code: 'limit' });
+    if (open && !retry && (await callsTodayTo(c.careNumber)) >= MAX_CALLS_PER_NUMBER) throw Object.assign(new Error('this number was already called today'), { code: 'limit' });
     if (await callsToday() >= MAX_CALLS_PER_DAY) throw Object.assign(new Error('daily call limit reached'), { code: 'limit' });
     // A fresh secret per call: the webhook must send it back, so nobody else can post a fake outcome.
     const secret = randomBytes(16).toString('hex');
@@ -492,6 +493,14 @@ export async function handle(req, res) {
       // together cannot both be processed.
       const claimed = await ledger.change((d) => { const k = d.cases[c.id]?.calls.at(-1); if (!k || k.outcomeClaimed) return false; k.outcomeClaimed = new Date().toISOString(); return true; });
       if (!claimed) return send(res, 200, { ok: true, duplicate: true });
+      // Busy, unanswered or cut off before the company said anything: call back shortly, up to 3 times.
+      const said = Array.isArray(b.interaction_transcript) ? b.interaction_transcript.filter((x) => /user|customer|human/i.test(x.role || x.speaker || '') && String(x.content || x.text || '').trim()).length : String(b.interaction_transcript || '').trim().length;
+      const missed = /busy|no.?answer|not.?answered|unanswered|fail|reject|cancel|not.?connected|unreachable/i.test(String(b.status || '')) || !said;
+      if (missed && (c.retries || 0) < 3) {
+        await ledger.update(c.id, { retries: (c.retries || 0) + 1, lastCall: { attempt: b.attempt_id || null, status: b.status || 'no answer' } }, `line busy or no answer (${b.status || 'no speech'}); calling back`);
+        later(async () => { await new Promise((r) => setTimeout(r, RETRY_MS)); await ledger.move(c.id, 'approved', 'calling back'); await placeCall(c.id, { retry: true }); });
+        return send(res, 200, { ok: true, retry: (c.retries || 0) + 1 });
+      }
       const t = b.interaction_transcript;
       const shape = Array.isArray(t) ? `list of ${t.length}: ${Object.keys(t[0] || {}).join(',')}` : t && typeof t === 'object' ? `object: ${Object.keys(t).join(',')}` : typeof t;
       await ledger.update(c.id, { lastCall: { attempt: b.attempt_id || null, status: b.status || null, duration: b.duration ?? null, transcriptShape: shape.slice(0, 120) } }, `call outcome: ${b.status || 'unknown'}`);
