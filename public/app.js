@@ -161,6 +161,11 @@ function caseRow(c) {
   if (c.rights) d.append(owedCard(c));
   if (c.promises?.length) d.append(promiseCard(c));
   if (c.reconciliation?.obligations?.length && c.promises?.length) d.append(ledgerCard(c));
+  if (c.auth) d.append(el('div', { className: 'perm', style: 'border-color:#e8836d' },
+    el('b', { textContent: c.auth.action === 'refuse' ? 'Chaser refused a request for a secret' : c.auth.action === 'escalate' ? 'The bank would not deal with Chaser' : 'Customer verification required' }),
+    el('div', { className: 'muted', textContent: c.auth.message }),
+    el('div', { className: 'muted', textContent: `The bank said: “${c.auth.requests[0].said}”` }),
+    el('div', { className: 'muted', textContent: 'Chaser never reads, stores or shares an OTP, PIN, CVV or password. Your case, amounts and deadlines are kept as they were.' })));
   if (c.permission) d.append(permCard(c));
   if (c.checks?.length && ['draft', 'approved'].includes(c.status)) d.append(el('div', { className: 'muted', textContent: 'Good to keep handy: ' + c.checks.join(' ') }));
 

@@ -1,5 +1,6 @@
 // Chaser server. You hand it a task from your phone; it does the work in the background,
 // asks permission before every action, and tells you by notification. No dependencies: Node 20.11+.
+import { authCheck, redactSecrets } from './lib/auth.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -290,6 +291,7 @@ export async function processPending(id) {
   if(!claimed) return false;
   try {
     const o=claimed.outcome, c=claimed.case, text=typeof o.transcript==='string'&&!FAKE&&!/^\s*\[/.test(o.transcript)?'Unknown: unstructured transcript; requires review':transcriptText(o.transcript);
+    const auth=authCheck(text);
     const missed=/busy|no.?answer|not.?answered|unanswered|fail|reject|cancel|not.?connected|unreachable/i.test(o.status)||!/^Company: .+/m.test(text);
     const found=missed?null:await extractPromise(text,ai);
     const updated=await ledger.change(d=>{
@@ -298,7 +300,7 @@ export async function processPending(id) {
       const event=(what,note)=>k.events.push({at:new Date().toISOString(),what,note});
       if(found) {
         const p=seal({...found,at:new Date().toISOString(),attempt:o.attempt},text,k.promises?.at(-1)?.hash||'');
-        (k.promises ||= []).push(p); (k.transcripts ||= []).push(text); event('promise sealed',found.reference||found.outcome);
+        (k.promises ||= []).push(p); (k.transcripts ||= []).push(redactSecrets(text)); event('promise sealed',found.reference||found.outcome);
       }
       if(found?.reference && !found.needsConfirm) {
         if(!k.refs.includes(found.reference)) k.refs.push(found.reference);
@@ -311,6 +313,7 @@ export async function processPending(id) {
         k.status='follow_up'; k.lastError=missed?'No verified company response':'No verified commitment/reference';
         k.permission=callRequest(k,'follow_up_call');
       }
+      if(auth){ k.auth={...auth,at:new Date().toISOString()}; event('verification required', auth.kind); if(!['waiting'].includes(k.status)||auth.action!=='scope'){ k.status='follow_up'; k.permission=null; k.lastError=auth.message; } }
       a.outcomeDone=true; delete a.pendingOutcome; delete a.lease;
       event(k.status, missed?'Fresh approval required; no automatic retry':'Outcome reconciled');
       return k;
