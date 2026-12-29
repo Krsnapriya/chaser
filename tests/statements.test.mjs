@@ -175,3 +175,9 @@ test('model and rules must both agree before an uncued sentence counts, and it i
   const hedged = dialog(['C', 'Calling about 2750 rupees.'], ['B', 'Your 2750 rupees may go out in 6 days.']);
   assert.equal(checkPromise({ amount: 2750, firm: true }, hedged).amount, null);
 });
+test('a yes followed by "not approved yet, still pending" is withdrawn (found on blind set v7)', () => {
+  const t = dialog(['C', 'To confirm: 6040 rupees within 10 days. Is that correct?'], ['B', 'Yes.'], ['B', 'Correction, sir — the refund is not approved yet, it is still pending verification.']);
+  assert.equal(checkPromise({}, t).amount, null);
+  const h = dialog(['C', 'Just to confirm, 2715 rupees within 6 days, sahi hai?'], ['B', 'Haan ji.'], ['B', 'Actually ek minute, main amount ya din ka promise nahi kar sakta, yeh bank ke paas pending hai.']);
+  assert.equal(checkPromise({}, h).amount, null);
+});

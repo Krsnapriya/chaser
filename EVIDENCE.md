@@ -29,7 +29,20 @@ The git history shows the order: v2 frozen, v2 run, the fixes committed and name
 
 ## Results, text transcripts (3 runs each, all runs reported)
 
-**Held-out v6, the current release (classifier at commit 1d3685d, after fixing the v5 gaps), 40 blind cases frozen by sha256 `744afe5944eb89c8…` before running:**
+**Held-out v7: the latest result, and the one we report.** Classifier at commit 56dfa3b, with read-back confirmation and two-key acceptance added. 40 blind cases, 12 of them multi-turn with Chaser reading the terms back. Frozen by sha256 `95218c2c4ce0c7e1…` before running.
+
+| | False commitments per run | Precision | Recall (amounts) | F1 |
+|---|---|---|---|---|
+| A plain Sarvam 105B | 12, 12, 11 of 40 | 0.71–0.74 | 1.00 | 0.83–0.85 |
+| **C Chaser** | **3, 3, 3 of 40** | 0.85 | **0.85** | **0.85** |
+
+- **Paired McNemar test, A vs C.** A alone made a false commitment in 9–10 cases per run, C alone in 1. p = 0.012–0.022.
+- **Recall rose from 0.65–0.70 on v6 to 0.85.** C lost the amount or the date on 3 of 20 firm cases. F1 is now level with the plain model, and false commitments are about 4× fewer.
+- **C's 3 false commitments:**
+  - **h7-13:** "call you back within 24 hours" read as a refund deadline, the same gap as h6-36.
+  - **h7-31 and h7-38:** a plain yes to the read-back, followed by "not approved yet, still pending" or "I can't promise". The read-back check looked for only some kinds of taking-back. Fixed after this run, with a regression test, so **v7 is spent for that part.**
+
+**Held-out v6 (classifier at commit 1d3685d, after fixing the v5 gaps, before read-back), 40 blind cases frozen by sha256 `744afe5944eb89c8…` before running:**
 
 | | False commitments per run | Precision | Recall (amounts) | F1 |
 |---|---|---|---|---|
