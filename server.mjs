@@ -627,7 +627,7 @@ export async function handle(req, res) {
 
     if (req.method === 'GET' && !p.startsWith('/api/')) {
       const file = ['', '/', '/index'].includes(p) ? 'index.html' : p.slice(1);
-      if (file.includes('..') || !/^(lab\/)?[\w.-]+$/.test(file) || !TYPES[extname(file)]) return send(res, 404, 'Not found', 'text/plain');
+      if (file.includes('..') || !/^(lab\/(auth\/)?)?[\w.-]+$/.test(file) || !TYPES[extname(file)]) return send(res, 404, 'Not found', 'text/plain');
       try { return send(res, 200, await readFile(join(ROOT, 'public', file)), TYPES[extname(file)]); }
       catch {
         // On Vercel the page files are served by its CDN, not bundled with the function.

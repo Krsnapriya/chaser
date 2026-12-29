@@ -66,7 +66,7 @@
   <span class="warn">SYNTHETIC: FICTIONAL COMPANIES · AI-WRITTEN DIALOGUE · SYNTHETIC VOICES · NO REAL CALLS OR MONEY</span>
   </div><div class="kpis" id="kpis"></div>
 </div></div>
-<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div></section>
+<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div><div id="auth" class="card" style="margin-top:12px"></div></section>
 <main>
   <div class="list">
     <div class="filters">
@@ -103,6 +103,19 @@ const FLAG = [['VB02', 'The money came back. The compensation didn\'t.'], ['MC02
 $('flag').append(...FLAG.map(([id, t], i) => { const x = S.find((y) => y.id === id); if (!x) return '';
   const r = x.blocked ? 'blocked' : `105B ${x.A.falseCommitment ? 'wrong' : 'right'} · Chaser ${x.C.falseCommitment ? 'wrong' : x.C.missed ? 'missed' : 'right'}`;
   return el('div', { className: 'flag', onclick: () => show(x), tabIndex: 0 }, el('div', { className: 'n', textContent: `FLAGSHIP ${'ABCDE'[i]} · ${id}` }), el('b', { textContent: t }), el('span', { textContent: r })); }));
+fetch('lab/auth.json', { cache: 'no-store' }).then((r) => r.json()).then((A) => {
+  const box = $('auth'); const ACT = { handoff: 'Paused for customer verification', refuse: 'Refused: secret requested', human: 'Handed back to the customer', escalate: 'Complaint route prepared', scope: 'Approved details only' };
+  box.append(el('b', { textContent: 'Authentication handoff: 5 voiced calls where a human steps in' }),
+    el('div', { className: 'muted', textContent: 'Fictional banks. The bank asks for an OTP, a PIN, or the customer in person. Chaser never takes the code: the customer verifies in the bank\'s own app (the orange step), then the call goes on. Separate from the 50 calls above; no real account is involved. Pausing and resuming a real live call is not built yet.' }));
+  for (const s of A) {
+    const d = el('details', { style: 'margin-top:10px;border-top:1px solid #e3dccd;padding-top:10px' });
+    d.append(el('summary', { innerHTML: `<b>${s.id} · ${s.company}</b> — ${s.title} <span class="pill" style="margin-left:6px">${ACT[s.auth?.action] || 'none'}</span>` }),
+      el('audio', { controls: true, preload: 'none', src: `lab/auth/${s.id}.mp3`, style: 'width:100%;margin:8px 0' }),
+      ...s.turns.map(([w, t]) => el('div', { style: `margin:4px 0;padding:8px 12px;border-radius:10px;${w === 'H' ? 'background:#f6dfd6;border-left:4px solid #e8836d' : w === 'C' ? 'background:#e6efe9' : 'background:#efeae0'}`, innerHTML: `<b>${w === 'C' ? 'Chaser' : w === 'B' ? s.company : '👤 Customer step (human)'}:</b> ${t.replace(/</g, '&lt;')}` })),
+      el('div', { className: 'muted', style: 'margin-top:6px', textContent: s.auth ? `lib/auth.mjs read the bank's words as “${s.auth.kind}” → ${ACT[s.auth.action]}. ${s.auth.message}` : 'No authentication demand.' }));
+    box.append(d);
+  }
+}).catch(() => {});
 fetch('lab/translation.json', { cache: 'no-store' }).then((r) => r.json()).then((t) => {
   const bad = t.rows.flatMap((r) => ['hi', 'te'].filter((k) => r[k]?.type && r[k].type !== r.type).map((k) => ({ r, k })));
   $('tr').append(el('h3', { textContent: 'Translation test: Sarvam Mayura, English → Hindi / Telugu → English' }),
