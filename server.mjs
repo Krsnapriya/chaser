@@ -469,6 +469,10 @@ export async function handle(req, res) {
       const call = c?.calls.at(-1);
       if (!c || !call?.secretHash || !meta.secret || sha(String(meta.secret)) !== call.secretHash) return send(res, 401, { error: 'unauthorized' });
       if (c.promises?.some((x) => x.attempt === b.attempt_id) || c.status !== 'called') return send(res, 200, { ok: true, duplicate: true });
+      // Claim this call's outcome in one conditional write, so two copies of the webhook arriving
+      // together cannot both be processed.
+      const claimed = await ledger.change((d) => { const k = d.cases[c.id]?.calls.at(-1); if (!k || k.outcomeClaimed) return false; k.outcomeClaimed = new Date().toISOString(); return true; });
+      if (!claimed) return send(res, 200, { ok: true, duplicate: true });
       const t = b.interaction_transcript;
       const shape = Array.isArray(t) ? `list of ${t.length}: ${Object.keys(t[0] || {}).join(',')}` : t && typeof t === 'object' ? `object: ${Object.keys(t).join(',')}` : typeof t;
       await ledger.update(c.id, { lastCall: { attempt: b.attempt_id || null, status: b.status || null, duration: b.duration ?? null, transcriptShape: shape.slice(0, 120) } }, `call outcome: ${b.status || 'unknown'}`);

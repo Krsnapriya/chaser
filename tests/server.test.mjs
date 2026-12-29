@@ -138,7 +138,10 @@ test('webhook: needs the per-call secret; transcript gives a sealed promise and 
     { role: 'user', content: 'Your complaint is registered, reference number is CMP-4471.' },
     { role: 'user', content: 'The correction of 800 rupees will be done within 4 days for sure.' },
   ];
-  assert.equal((await post('/api/agent/webhook', { attempt_id: 'att-1', status: 'connected', interaction_transcript: transcript, webhook_config: { metadata: { case_id: c0.id, secret: 's3cret' } } })).status, 200);
+  // The same webhook twice at once: processed exactly once.
+  const body = { attempt_id: 'att-1', status: 'connected', interaction_transcript: transcript, webhook_config: { metadata: { case_id: c0.id, secret: 's3cret' } } };
+  const [w1, w2] = await Promise.all([post('/api/agent/webhook', body), post('/api/agent/webhook', body)]);
+  assert.equal(w1.status, 200); assert.equal(w2.status, 200);
   await idle();
   const c = await get(c0.id);
   assert.equal(c.status, 'waiting'); assert.deepEqual(c.refs, ['CMP-4471']);
