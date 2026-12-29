@@ -11,6 +11,7 @@ const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.a
 const CASES = arg('--json') ? JSON.parse(await readFile(arg('--json'), 'utf8'))
   : arg('--set') === 'v2' ? (await import('./heldout-v2.mjs')).HELDOUT_V2
   : arg('--set') === 'v3' ? (await import('./heldout-v3.mjs')).HELDOUT_V3
+  : arg('--set') === 'v4' ? (await import('./heldout-v4.mjs')).HELDOUT_V4
   : process.argv.includes('--heldout') ? HELDOUT : MAIN;
 const OUT = arg('--out') ? `./${arg('--out')}` : process.argv.includes('--heldout') ? './results-heldout.json' : './results.json';
 const ONLY = arg('--arms') ? arg('--arms').split(',') : null;
