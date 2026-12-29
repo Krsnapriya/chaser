@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k.includes('-') || k === 'role') e.setAttribute(k, v); else e[k] = v; } e.append(...kids.filter((k) => k != null)); return e; };
 let recorder = null, chunks = [];
 
 // A random id for this phone: the server shows and acts on this phone's cases only.
@@ -135,12 +135,22 @@ async function act(id, action, body) {
   } catch (e) { say(e.message); }
 }
 
+// Where the case is, in five plain steps. "Money back" lights only when you confirmed every debt.
+const STEPS = ['Read', 'Your OK', 'Call', 'Promise', 'Money back'];
+function steps(c) {
+  const at = { reading: 0, draft: 1, approved: 2, called: 2, waiting: 3, follow_up: 3, escalated: 3, resolved: 5, dropped: -1, failed: -1 }[c.status] ?? 0;
+  if (at < 0) return null;
+  return el('ol', { className: 'steps', 'aria-label': `Step ${Math.min(at + 1, 5)} of 5` },
+    ...STEPS.map((t, i) => el('li', { className: i < at ? 'done' : i === at ? 'now' : '', textContent: t })));
+}
+
 function caseRow(c) {
   const btn = (text, fn, ghost = true) => el('button', { className: (ghost ? 'ghost ' : '') + 'small', textContent: text, onclick: fn });
   const amt = c.amount != null ? ` · ₹${c.amount.toLocaleString('en-IN')}` : '';
   const meta = [c.account ? 'A/c ' + c.account : null, c.refs.length ? 'Ref ' + c.refs.at(-1) : null, c.due ? 'Check-back ' + c.due : null, c.calls.length ? c.calls.length + ' call(s)' : null].filter(Boolean).join(' · ');
   const d = el('div', { className: 'case', id: 'case-' + c.id },
-    el('div', {}, `${c.biller || 'Bill'}${amt}`, el('span', { className: 'pill' + (HOT.includes(c.status) || c.permission ? ' hot' : ''), textContent: c.permission ? 'Needs your OK' : LABEL[c.status] || c.status })),
+    el('div', { className: 'case-head' }, el('span', { textContent: `${c.biller || 'Bill'}${amt}` }), el('span', { className: 'pill' + (HOT.includes(c.status) || c.permission ? ' hot' : ''), textContent: c.permission ? 'Needs your OK' : LABEL[c.status] || c.status })),
+    steps(c),
     meta ? el('div', { className: 'muted', textContent: meta }) : null,
     c.status === 'reading' ? el('div', { className: 'muted', textContent: 'Chaser is reading the bill in the background. You can close the app.' }) : null);
 
@@ -195,7 +205,24 @@ function owedCard(c) {
 // What kind of statement it was, as code typed it.
 const TYPE = { explicit: 'They committed', superseding: 'They asked for more time', partial: 'Part offered only', tentative: 'No commitment ("we\'ll try")',
   conditional: 'Conditional only', status: 'Status update only', settlement: 'They say it was paid', refusal: 'Refused', acknowledgement: 'Complaint noted only',
-  contradiction: 'Contradicted earlier promise', unverifiable: 'Nothing verifiable' };
+  contradiction: 'Contradicted earlier promise', unverifiable: 'Nothing verifiable', withdrawn: 'Promise taken back', retraction: 'Taken back', reported: 'Repeated your request only' };
+// Everything else the company said, each line with the reason it is not a promise.
+const WHY = { tentative: 'a hedge, not a promise', conditional: 'only if a condition is met', status: 'a status update, not a promise', settlement: 'a claim it was paid: stays open until you confirm',
+  refusal: 'a refusal', acknowledgement: 'complaint noted only', other: 'no commitment', reported: 'repeating your request', retraction: 'taking it back', contradiction: 'contradicts an earlier line' };
+function whyNot(p) {
+  const rest = (p.statements || []).filter((x) => x.text !== p.quote && WHY[x.type]);
+  if (!rest.length) return null;
+  return el('details', { style: 'margin:6px 0' }, el('summary', { className: 'muted', textContent: `What else they said, and why it doesn't count (${rest.length})` }),
+    el('ul', { style: 'margin:6px 0;padding-left:18px' }, ...rest.map((x) => el('li', { className: 'muted' }, `“${x.text}” `, el('b', { textContent: `→ ${why(x)}` })))));
+}
+// Plain reasons for the commonest evasions, before the generic type.
+function why(x) {
+  const t = x.text.toLowerCase();
+  if (/\b(resolved|closed|close the complaint|close this)\b/.test(t)) return 'closing a ticket is not paying you';
+  if (/\bapproved\b/.test(t)) return 'approved is not paid, and not a date';
+  if (/\b(reference|ticket|complaint (number|id))\b/.test(t) && x.type !== 'refusal') return 'reference noted';
+  return WHY[x.type];
+}
 // What the company promised on the call, from the transcript, sealed.
 function promiseCard(c) {
   const p = c.promises.at(-1);
@@ -209,33 +236,44 @@ function promiseCard(c) {
       d.append(el('pre', { textContent: t.transcripts.at(-1) || '(empty)' }));
     } catch (e) { say(e.message); }
   } });
-  const d = el('div', { className: 'promise' },
-    el('b', { textContent: `${TYPE[p.type] || 'Call result'}${p.reference ? ` · Ref ${p.reference}` : ''}` }),
+  const firm = ['explicit', 'superseding', 'partial'].includes(p.type) && (p.amount || p.days);
+  const d = el('div', { className: 'promise ' + (firm ? 'firm' : ['unverifiable', 'acknowledgement', 'withdrawn'].includes(p.type) ? 'none' : '') },
+    el('span', { className: 'kind', textContent: TYPE[p.type] || 'Call result' }),
+    el('b', { style: 'display:block', textContent: p.reference ? `Complaint reference ${p.reference}` : 'No reference given' }),
     el('div', { className: 'muted', textContent: [p.amount ? `₹${p.amount.toLocaleString('en-IN')}${p.amountRole === 'offered' ? ' offered' : ''}` : null, p.days ? `within ${p.days} ${p.dayType === 'working' ? 'working ' : ''}day${p.days > 1 ? 's' : ''}` : null, !p.days && p.deadline?.kind === 'range' ? `${p.deadline.min}–${p.deadline.max} days said, no firm date` : null, !p.days && p.deadline?.kind === 'date' ? `"by ${p.deadline.text}", date not firm` : null, p.indicativeDays ? `"${p.indicativeDays} days" said, not promised` : null, p.compensation === 'refused' ? 'compensation refused' : null, p.at ? `on ${p.at.slice(0, 10)}` : null].filter(Boolean).join(' · ') }),
     p.quote ? el('q', { textContent: p.quote }) : null,
+    p.withdrawn ? el('div', { className: 'muted', textContent: `Then they took it back: "${p.withdrawn}"` }) : null,
+    whyNot(p),
     el('div', { className: 'seal' + (c.sealsOK === false ? ' bad' : ''), textContent: c.sealsOK === false ? '⚠ Record changed after sealing' : `🔒 Sealed from the call transcript · ${p.hash.slice(0, 12)}` }),
     c.calls.some((k) => k.sample) ? el('div', { className: 'muted', textContent: c.calls.some((k) => k.sampleKind === 'script') ? 'Sample case: a written call script with a fictional bank, not a real call.' : 'Sample case: this is the recording of a real test call.' }) : null,
     el('div', { className: 'row' }, hear, show));
   return d;
 }
 
-// What is still owed: each debt on its own line. Only you can close a line.
+// What is still owed: each debt on its own line, with a bar of received / promised / open.
+// Only you can close a line. Words always say the state; colour only repeats it.
 function ledgerCard(c) {
   const r = c.reconciliation, rs = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
   const k = r.clocks;
-  const lines = r.obligations.map((o) => el('div', { className: 'oline' + (o.open ? ' open' : ' done') },
-    el('span', { textContent: o.label }),
-    el('span', { textContent: `owed ${rs(o.owed)} · received ${rs(o.received)}` }),
-    el('b', { textContent: o.open ? `${rs(o.open)} open` : 'paid ✓' }),
-    o.part === 'compensation' && o.stance === 'refused' ? el('div', { className: 'muted', textContent: 'They refused this on the call. Refusal does not cancel an RBI entitlement.' }) : null,
-    o.part === 'compensation' && o.frozen ? el('div', { className: 'muted', textContent: `Stopped growing on ${o.asOf}, when your money came back (${o.daysLate} days late).` }) : null,
-    o.part === 'principal' && o.companySaysPaid && o.open ? el('div', { className: 'muted', textContent: 'They said it was already paid. It stays open until you confirm it arrived.' }) : null));
-  const clock = [k.transaction ? `Paid ${k.transaction}` : null, k.rbiDeadline ? `RBI deadline ${k.rbiDeadline}` : null,
-    ...k.promised.map((p) => `They promised ${p.due}${p.type === 'superseding' ? ' (extension)' : ''}`), k.settled ? `Money back ${k.settled}` : null].filter(Boolean);
-  return el('div', { className: 'ledger' },
-    el('b', { textContent: r.resolved ? 'Fully paid' : `Still owed to you: ${rs(r.open)}` }),
+  const pct = (n, o) => `${Math.max(0, Math.min(100, (100 * n) / (o || 1)))}%`;
+  const lines = r.obligations.map((o) => {
+    const prom = o.open && o.promised ? Math.min(o.open, o.promised - (o.received || 0)) : 0;
+    return el('div', { className: 'oline' + (o.open ? ' open' : ' done') },
+      el('div', { className: 'top' }, el('span', { textContent: o.label }), el('span', { className: 'st', textContent: o.open ? `${rs(o.open)} still owed` : 'Received ✓' })),
+      el('div', { className: 'bar', role: 'img', 'aria-label': `${rs(o.received)} received${prom > 0 ? `, ${rs(prom)} promised` : ''}, ${rs(o.open)} open of ${rs(o.owed)}` },
+        el('i', { style: `width:${pct(o.received, o.owed)}` }), prom > 0 ? el('i', { className: 'p', style: `width:${pct(prom, o.owed)}` }) : null),
+      el('div', { className: 'muted', textContent: `Owed ${rs(o.owed)} · received ${rs(o.received)}${prom > 0 ? ` · ${rs(prom)} promised, not yet received` : ''}` }),
+      o.part === 'compensation' && o.stance === 'refused' ? el('div', { className: 'muted', textContent: 'They refused this on the call. A refusal does not cancel an RBI entitlement.' }) : null,
+      o.part === 'compensation' && o.frozen ? el('div', { className: 'muted', textContent: `Stopped growing on ${o.asOf}, when your money came back (${o.daysLate} days late).` }) : null,
+      o.part === 'principal' && o.companySaysPaid && o.open ? el('div', { className: 'muted', textContent: 'They said it was already paid. It stays open until you confirm it arrived.' }) : null);
+  });
+  const chips = [k.transaction ? ['Paid', k.transaction] : null, k.rbiDeadline ? ['RBI deadline', k.rbiDeadline] : null,
+    ...k.promised.map((p) => [p.type === 'superseding' ? 'Extension to' : 'They promised', p.due]), k.settled ? ['Money back', k.settled] : null].filter(Boolean);
+  return el('div', { className: 'ledger' + (r.resolved ? ' paid' : '') },
+    el('div', { className: 'total' }, el('b', { textContent: r.resolved ? 'Fully paid, confirmed by you' : 'Still owed to you' }), el('span', { className: 'amt', textContent: r.resolved ? '₹0' : rs(r.open) })),
     ...lines,
-    el('div', { className: 'muted', textContent: clock.join(' → ') + (k.missed ? ` · ${k.missed} promise${k.missed > 1 ? 's' : ''} missed` : '') }));
+    el('div', { className: 'clock', 'aria-label': 'Dates, each kept separately' }, ...chips.map(([t, d]) => el('span', { textContent: `${t} ${d}` })),
+      k.missed ? el('span', { className: 'miss', textContent: `${k.missed} promise${k.missed > 1 ? 's' : ''} missed` }) : null));
 }
 
 // You say what actually arrived, per debt. Chaser never takes the company's word for it.
