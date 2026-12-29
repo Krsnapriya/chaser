@@ -1,5 +1,9 @@
 # Chaser
 
+▶ **[Watch the 2-minute demo on YouTube](https://youtu.be/AqJiqaxwc4k)** · [Live app](https://chaser-drab.vercel.app) · [Simulation Lab](https://chaser-drab.vercel.app/lab.html) · [Transactions](https://chaser-drab.vercel.app/history.html)
+
+[![Chaser demo video](https://img.youtube.com/vi/AqJiqaxwc4k/hqdefault.jpg)](https://youtu.be/AqJiqaxwc4k)
+
 **A closed complaint is not a paid complaint.** Chaser is a phone agent that tracks exactly what a company still owes you, and why, even after customer care says the case is closed.
 
 You tell Chaser about a failed ATM withdrawal, a stuck refund or a wrong bill, in any of 10 Indian languages or English. It works out what you're owed. After you say yes, a Sarvam voice agent phones the company in the company's language and comes back with a checked record of what they *actually* committed to. Chaser then keeps each debt open until **you** confirm the money arrived.
