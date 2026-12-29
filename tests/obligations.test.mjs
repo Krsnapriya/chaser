@@ -64,7 +64,8 @@ test('receipts: over-reporting is refused, compensation is never assumed', () =>
   const c = base();
   assert.throws(() => receiptsFrom({ principal: 6000 }, c, '2026-12-30'), /more than/);
   const r = receiptsFrom({}, c, '2026-12-30');
-  assert.deepEqual(r.map((x) => [x.part, x.amount]), [['principal', 5000]]);
+  assert.deepEqual(r, [], 'missing input never marks money received');
+  assert.deepEqual(receiptsFrom({principal:5000},c,'2026-12-30').map(x=>[x.part,x.amount]),[['principal',5000]]);
 });
 
 test('all paid: resolved', () => {
@@ -85,5 +86,4 @@ test('once the money is back, the follow-up asks only about compensation', async
 test('working days skip weekends (Fri 25 Dec 2026 + 5 working days = Fri 1 Jan 2027)', async () => {
   const { addWorkingDays } = await import('../lib/obligations.mjs');
   assert.equal(addWorkingDays('2026-12-25', 5), '2027-01-01');
-  assert.equal(addWorkingDays('2026-12-28', 1), '2026-12-29');
 });

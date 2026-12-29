@@ -1,0 +1,1 @@
+NOT RUN: Playwright browser executable is unavailable in the build environment (/usr/bin/chromium wrapper exists but the binary does not). The optional browser smoke test is included in validation/ui-smoke.mjs. JS syntax and local HTTP workflow tests passed; no claim that the redesigned UI was visually validated. Run after installing Playwright/Chromium or set CHROMIUM_PATH.

@@ -153,13 +153,13 @@ test('webhook: needs the per-call secret; transcript gives a sealed promise and 
   assert.match(t.transcripts[0], /CMP-4471/);
 });
 
-test('webhook: an unanswered call asks permission for another try (automatic call-backs are off by default)', async () => {
+test('webhook: a busy or unanswered call requires fresh consent', async () => {
   const { case: c0 } = await (await task()).json(); await idle();
   const { createHash } = await import('node:crypto');
   await ledger.change((d) => { d.cases[c0.id].status = 'called'; d.cases[c0.id].calls.push({ at: new Date().toISOString(), webhook: true, secretHash: createHash('sha256').update('k').digest('hex') }); });
   await post('/api/agent/webhook', { attempt_id: 'att-2', status: 'no_answer', webhook_config: { metadata: { case_id: c0.id, secret: 'k' } } }); await idle();
   const c = await get(c0.id);
-  assert.equal(c.status, 'follow_up'); assert.equal(c.permission.action, 'follow_up_call');
+  assert.equal(c.calls.length,1); assert.equal(c.status,'follow_up'); assert.equal(c.permission.action,'follow_up_call'); assert.ok(c.events.some(e=>/Fresh approval/.test(e.note||'')));
 });
 
 test('money back but compensation refused: the case stays open and the follow-up chases only ₹ compensation', async () => {
@@ -190,9 +190,26 @@ test('money back but compensation refused: the case stays open and the follow-up
   assert.equal((await get(c0.id)).status, 'resolved');
 });
 
-test('a busy line is called back instead of being read as a call', async () => {
+test('a busy line requires approval instead of being read as a call', async () => {
   const src = await (await import('node:fs/promises')).readFile(new URL('../server.mjs', import.meta.url), 'utf8');
   assert.match(src, /busy\|no\.\?answer/);
   const { MOVES } = await import('../lib/ledger.mjs');
-  assert.ok(MOVES.called.includes('approved'));
+  assert.ok(MOVES.called.includes('follow_up'));
+});
+
+test('release: complete scripted sample has a consistent clock and compensation remains open',async()=>{
+ const {case:c0}=await (await post('/api/sample',{language:'en-IN'},{'x-chaser-owner':OTHER})).json();
+ await idle(); const before=await get(c0.id,OTHER);
+ assert.equal(before.rights.asOf,'2026-12-28');
+ assert.equal(before.reconciliation.open,5300);
+ const r=await post('/api/case/'+c0.id+'/allow',{action:'call'},{'x-chaser-owner':OTHER});assert.equal(r.status,202);await idle();
+ const c=await get(c0.id,OTHER);
+ assert.equal(c.promises[0].at.slice(0,10),'2026-12-28');assert.equal(c.promises[0].amount,5000);
+ assert.equal(c.due,'2026-12-31');assert.equal(c.calls[0].sampleKind,'script');
+ assert.equal((await post('/api/case/'+c.id+'/resolve',{}, {'x-chaser-owner':OTHER})).status,400);
+ await post('/api/case/'+c.id+'/resolve',{principal:5000,date:'2026-12-28'},{'x-chaser-owner':OTHER});await idle();
+ const paid=await get(c.id,OTHER);assert.equal(paid.reconciliation.open,300);assert.equal(paid.status,'follow_up');
+ assert.ok(paid.permission.will.some(w=>/₹300.*compensation/i.test(w)));
+ await post('/api/case/'+c.id+'/allow',{action:'follow_up_call'},{'x-chaser-owner':OTHER});await idle();
+ const next=await get(c.id,OTHER);assert.equal(next.reconciliation.open,300);assert.equal(next.promises.at(-1).amount,null);assert.equal(next.calls.at(-1).follow_up,true);
 });

@@ -1,0 +1,37 @@
+{
+  "participants": 0,
+  "scope": "Consenting pilot only; no simulated personas or synthetic recordings count",
+  "callSucceeded": {
+    "yes": 0,
+    "n": 0,
+    "rate": null
+  },
+  "consumerTrusted": {
+    "yes": 0,
+    "n": 0,
+    "rate": null
+  },
+  "authorityAccepted": {
+    "yes": 0,
+    "n": 0,
+    "rate": null
+  },
+  "priceAccepted": {
+    "yes": 0,
+    "n": 0
+  },
+  "actualCost": {
+    "n": 0,
+    "mean": null,
+    "meanMinutes": null
+  },
+  "paidContribution": {
+    "n": 0,
+    "mean": null
+  },
+  "recovered": {
+    "yes": 0,
+    "n": 0,
+    "rate": null
+  }
+}

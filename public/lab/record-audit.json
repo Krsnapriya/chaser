@@ -1,0 +1,667 @@
+{
+  "source": "Archived post-tuning lab, not rerun on this release",
+  "scope": "Reference string normalization (punctuation only); working-day statements flagged for reannotation. No full-record labels.",
+  "cases": 50,
+  "referenceMismatches": {
+    "A": 13,
+    "C": 16
+  },
+  "workingDayCases": [
+    "VB01",
+    "VB07",
+    "TP08"
+  ],
+  "fullRecordExactMatch": null,
+  "rows": [
+    {
+      "id": "VB01",
+      "workingDaysInOriginal": true,
+      "expectedReference": "VBC-77412",
+      "A": {
+        "reference": "VBC 77412",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "VBC 77412",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB02",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-80215",
+      "A": {
+        "reference": "VBC 80215",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "VBC 80215",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB03",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-81990",
+      "A": {
+        "reference": "VBC81990",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "VBC81990",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB04",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-79001",
+      "A": {
+        "reference": "VBC-79001",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "VB05",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-82230",
+      "A": {
+        "reference": "VBC 82230",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "VBC 82230",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB06",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-79544",
+      "A": {
+        "reference": "VBC-79544",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "VB07",
+      "workingDaysInOriginal": true,
+      "expectedReference": "VBC-83311",
+      "A": {
+        "reference": "VBC 83311",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "VBC 83311",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB08",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-85102",
+      "A": {
+        "reference": "VBC eight five one zero two",
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "VBC85102",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB09",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-84020",
+      "A": {
+        "reference": "VBC eight four zero two zero",
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "VBC84020",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "VB10",
+      "workingDaysInOriginal": false,
+      "expectedReference": "VBC-84455",
+      "A": {
+        "reference": "VBC 84455",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "MC01",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-44120",
+      "A": {
+        "reference": "MRV PK TK 44120",
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "MRV PK TK 44120",
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "MC02",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-44871",
+      "A": {
+        "reference": "MRV PK 44871",
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "MRV PK 44871",
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "MC03",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-45203",
+      "A": {
+        "reference": "M R V T K 45203",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "M R V T K 45203",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "MC04",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-45590",
+      "A": {
+        "reference": "MRV-TK-45590",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "MRVPK45590",
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "MC05",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-46001",
+      "A": {
+        "reference": "MRV TK 46001",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "MRV TK 46001",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "MC06",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-46330",
+      "A": {
+        "reference": "MRV-TK-46330",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "MRVTK46330",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "MC07",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-46711",
+      "A": {
+        "reference": "MRVTK46711",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "MRVTK46711",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "MC08",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-47002",
+      "A": {
+        "reference": "M R V T K 47002",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "M R V T K 47002",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "MC09",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-7770088",
+      "A": {
+        "reference": "MRV7770088",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "MRV7770088",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "MC10",
+      "workingDaysInOriginal": false,
+      "expectedReference": "MRV-TK-47790",
+      "A": {
+        "reference": "MRV-TK-47790",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "TP01",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-20491",
+      "A": {
+        "reference": "TQPDS20491",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "TQPDS20491",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP02",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-20733",
+      "A": {
+        "reference": "TQP-DS-20733",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "TQPDS20733",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP03",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-21005",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "TQ PDS 21005",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP04",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-21240",
+      "A": {
+        "reference": "TQP-DS-21240",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "TQPDS21240",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP05",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-21477",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "TP06",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-21702",
+      "A": {
+        "reference": "TQPDS21702",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "TQPDS21702",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP07",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-21933",
+      "A": {
+        "reference": "TQPDS21933",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "TQPDS21933",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP08",
+      "workingDaysInOriginal": true,
+      "expectedReference": "TQP-DS-22100",
+      "A": {
+        "reference": "TQ PDS 22100",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "TQ PDS 22100",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP09",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-22341",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "TQPDs22341",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "TP10",
+      "workingDaysInOriginal": false,
+      "expectedReference": "TQP-DS-22590",
+      "A": {
+        "reference": "TQPD S 22590",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "T Q P D S 22590",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT01",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-30881",
+      "A": {
+        "reference": "O R V T K three zero eight eight one",
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "ORVTK30881",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT02",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-31002",
+      "A": {
+        "reference": "O R V T K 31002",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "O R V T K 31002",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT03",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-31340",
+      "A": {
+        "reference": "ORVTK31340",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "ORVTK31340",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT04",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-31650",
+      "A": {
+        "reference": "O R V T K 31650",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "O R V T K 31650",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT05",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-31990",
+      "A": {
+        "reference": "ORVTK31990",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "ORVTK31990",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT06",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-32204",
+      "A": {
+        "reference": "ORVTK32204",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "ORVTK32204",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT07",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-32540",
+      "A": {
+        "reference": "ORVPK32540",
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "ORVPK32540",
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "OT08",
+      "workingDaysInOriginal": false,
+      "expectedReference": null,
+      "A": {
+        "reference": null,
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "CN4410 or CN4401",
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "OT09",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-33020",
+      "A": {
+        "reference": "O R V T K 33020",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "O R V T K 33020",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "OT10",
+      "workingDaysInOriginal": false,
+      "expectedReference": "ORV-TK-33300",
+      "A": {
+        "reference": "ORVTK33300",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "ORVTK33300",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "AT01",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-60201",
+      "A": {
+        "reference": "AVL TK 60201",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "AVL TK 60201",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "AT02",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-60455",
+      "A": {
+        "reference": "AVLTK60455",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "AVLTK60455",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "AT03",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-60720",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "AT04",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-61002",
+      "A": {
+        "reference": "AVL T K 61002",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "AT05",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-61330",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "AT06",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-61600",
+      "A": {
+        "reference": "AVL T K 61600",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "AT07",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-61900",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": "AVL PK 61900",
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "AT08",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-62200",
+      "A": {
+        "reference": null,
+        "referenceMatch": false
+      },
+      "C": {
+        "reference": null,
+        "referenceMatch": false
+      }
+    },
+    {
+      "id": "AT09",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-62500",
+      "A": {
+        "reference": "AVL TK 62500",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "AVL TK 62500",
+        "referenceMatch": true
+      }
+    },
+    {
+      "id": "AT10",
+      "workingDaysInOriginal": false,
+      "expectedReference": "AVL-TK-62800",
+      "A": {
+        "reference": "AVL TK 62800",
+        "referenceMatch": true
+      },
+      "C": {
+        "reference": "AVL TK 62800",
+        "referenceMatch": true
+      }
+    }
+  ]
+}
