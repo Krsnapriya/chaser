@@ -46,6 +46,13 @@
   .muted { color:var(--mute); font-size:14px; }
   audio { width:100%; margin:6px 0 2px; }
   ul.why { margin:6px 0 0; padding-left:18px; font-size:13px; color:var(--mute); }
+  .flags { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+  .flag { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; cursor:pointer; }
+  .flag:hover { border-color:var(--slate); } .flag b { display:block; font-size:14px; margin:2px 0 4px; } .flag span { font-size:12.5px; color:var(--mute); }
+  .flag .n { font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--acc); }
+  .src { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:8px; margin:2px 4px 2px 0; background:#eee7d8; }
+  .scripted { background:var(--prom-soft); color:var(--prom); border-radius:10px; padding:8px 12px; font-size:13px; margin-top:8px; }
+  @media (max-width:1100px) { .flags { grid-template-columns:repeat(2,1fr); } }
   @media (max-width:1100px) { .top .in { grid-template-columns:1fr; } }
   @media (max-width:900px) { .kpis { grid-template-columns:repeat(2,1fr); } main { grid-template-columns:1fr; padding:12px 14px 30px; } .wrap, .top .in { padding:0 14px; } .list { position:static; max-height:340px; } .grid2 { grid-template-columns:1fr; } }
 </style>
@@ -59,12 +66,14 @@
   <span class="warn">SYNTHETIC: FICTIONAL COMPANIES · AI-WRITTEN DIALOGUE · SYNTHETIC VOICES · NO REAL CALLS OR MONEY</span>
   </div><div class="kpis" id="kpis"></div>
 </div></div>
+<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div></section>
 <main>
   <div class="list">
     <div class="filters">
       <select id="fCo" aria-label="Company"><option value="">All companies</option></select>
       <select id="fOut" aria-label="Outcome"><option value="">All outcomes</option><option value="beat">Chaser right, 105B wrong</option><option value="cfalse">Chaser false promise</option><option value="cmiss">Chaser missed</option><option value="both">Both right</option></select>
-      <select id="fCat" aria-label="Category" style="grid-column:1/-1"><option value="">All traps</option></select>
+      <select id="fCat" aria-label="Category"><option value="">All traps</option></select>
+      <select id="fLang" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="hi">Hindi</option><option value="mixed">Mixed</option></select>
     </div>
     <div id="items"></div>
   </div>
@@ -88,9 +97,13 @@ $('kpis').append(
 for (const [p, n] of Object.entries(CO)) $('fCo').append(el('option', { value: p, textContent: n }));
 for (const c of [...new Set(S.map((x) => x.category))].sort()) $('fCat').append(el('option', { value: c, textContent: c }));
 
+const FLAG = [['VB02', 'The money came back. The compensation didn\'t.'], ['MC02', 'Store credit offered instead of your money'], ['AT05', '"Refund after airline approval": not a promise'], ['OT04', '"Adjusted in the next bill": no amount, no date'], ['MC08', 'The rep takes back a promise mid-call']];
+$('flag').append(...FLAG.map(([id, t], i) => { const x = S.find((y) => y.id === id); if (!x) return '';
+  const r = x.blocked ? 'blocked' : `105B ${x.A.falseCommitment ? 'wrong' : 'right'} · Chaser ${x.C.falseCommitment ? 'wrong' : x.C.missed ? 'missed' : 'right'}`;
+  return el('div', { className: 'flag', onclick: () => show(x), tabIndex: 0 }, el('div', { className: 'n', textContent: `FLAGSHIP ${'ABCDE'[i]} · ${id}` }), el('b', { textContent: t }), el('span', { textContent: r })); }));
 function render() {
-  const co = $('fCo').value, cat = $('fCat').value, o = $('fOut').value;
-  const list = S.filter((x) => (!co || x.id.startsWith(co)) && (!cat || x.category === cat) && (!o || (o === 'beat' ? !x.blocked && x.A.falseCommitment && !x.C.falseCommitment
+  const co = $('fCo').value, cat = $('fCat').value, o = $('fOut').value, lg = $('fLang').value;
+  const list = S.filter((x) => (!co || x.id.startsWith(co)) && (!cat || x.category === cat) && (!lg || x.language === lg) && (!o || (o === 'beat' ? !x.blocked && x.A.falseCommitment && !x.C.falseCommitment
     : o === 'both' ? !x.blocked && !x.A.falseCommitment && !x.C.falseCommitment && !x.C.missed : st(x) === o)));
   $('items').replaceChildren(...list.map((x) => {
     const s = st(x);
@@ -116,7 +129,8 @@ function show(x) {
   const why = (x.C.got.statements || []).filter((s) => s.text !== x.C.got.quote).slice(0, 8);
   $('detail').replaceChildren(
     el('div', { className: 'card' }, el('h3', { textContent: `${CO[x.id.slice(0, 2)]} · ${x.category} · ${x.language}` }), el('h2', { textContent: `${x.id}: ${x.problem}` }),
-      el('div', { className: 'muted', textContent: `What a naive agent gets wrong: ${x.expected.trap}` })),
+      el('div', { className: 'muted', textContent: `What a naive agent gets wrong: ${x.expected.trap}` }),
+      el('div', { className: 'scripted', textContent: 'Scripted dialogue: the company\'s lines were written in advance and do not react to what Chaser asks. What is tested is how each system reads the call after Bulbul speaks it and Saaras hears it.' })),
     el('div', { className: 'grid2' },
       el('div', { className: 'card' }, el('h3', { textContent: `Evidence: ${x.evidence.type}` }), el('div', { className: 'doc' }, ...x.evidence.lines.map((l) => el('div', { textContent: l })))),
       el('div', { className: 'card' }, el('h3', { textContent: 'Synthetic recording' }), el('audio', { controls: true, preload: 'none', src: x.audio }),
@@ -126,7 +140,19 @@ function show(x) {
         el('div', {}, w === 'B' ? x.heard[i] : t, w === 'B' && x.heard[i] && t.replace(/\W/g, '').toLowerCase() !== x.heard[i].replace(/\W/g, '').toLowerCase() ? el('div', { className: 'heard', textContent: `Said: ${t}` }) : null)))),
     el('div', { className: 'grid2' }, verdict('Plain Sarvam 105B', x.A, x), verdict('Chaser', x.C, x)),
     el('div', { className: 'grid2' },
-      el('div', { className: 'card' }, el('h3', { textContent: 'Chaser\'s ledger after this call' }),
+      el('div', { className: 'card' }, el('h3', { textContent: 'Where the errors came from' }),
+        el('div', {}, (x.heardDiffers || []).length ? el('span', { className: 'src', textContent: `Speech: Saaras heard ${x.heardDiffers.length} of ${x.turns.filter((t) => t[0] === 'B').length} company lines differently` }) : el('span', { className: 'src', textContent: 'Speech: every company line was heard as said' }),
+          el('span', { className: 'src', textContent: `Plain 105B reading: ${x.A.falseCommitment ? 'false promise' : x.A.missed ? 'missed a promise' : 'correct'}` }),
+          el('span', { className: 'src', textContent: `Chaser reading: ${x.C.falseCommitment ? 'false promise' : x.C.missed ? 'missed a promise' : 'correct'}` })),
+        el('div', { className: 'muted', style: 'margin-top:8px', textContent: (x.heardDiffers || []).length && (x.A.falseCommitment || x.C.falseCommitment) ? 'Speech changed some words; compare the "Said" lines above to see whether that caused the wrong reading.' : 'Any wrong reading here comes from the reasoning, not the speech.' })),
+      el('div', { className: 'card' }, el('h3', { textContent: 'The two ledgers after this call' }),
+        ...[['If you trusted plain 105B', x.A], ['With Chaser', x.C]].map(([n, arm]) => { const g = arm.got.amount; const risk = arm.falseCommitment;
+          return el('div', { className: 'ledger', style: 'margin-bottom:8px' }, el('div', { className: 'row' }, el('b', { textContent: n }), el('span', { textContent: risk ? 'wrong' : arm.missed ? 'missed' : 'right' })),
+            el('div', { className: 'row' }, el('span', { textContent: 'Owed' }), el('b', { textContent: rs(x.owed) })),
+            el('div', { className: 'row' }, el('span', { textContent: 'Recorded as promised' }), el('b', { textContent: g != null ? `${rs(g)}${arm.got.days ? `, ${arm.got.days} days` : ''}` : 'nothing firm' })),
+            el('div', { className: 'row' }, el('span', { textContent: risk ? 'Money at risk (you would stop chasing)' : 'Still open and being chased' }), el('span', { className: 'big', style: risk ? '' : 'color:var(--acc)', textContent: rs(risk ? (g != null && g < x.owed ? x.owed : x.owed) : x.owed) }))); }),
+        el('div', { className: 'muted', textContent: `Correct next step: ${x.expected.nextAction}` })),
+      el('div', { className: 'card', style: 'display:none' }, el('h3', { textContent: 'Chaser\'s ledger after this call' }),
         el('div', { className: 'ledger' },
           el('div', { className: 'row' }, el('span', { textContent: 'Owed to the customer' }), el('b', { textContent: rs(x.owed) })),
           el('div', { className: 'row' }, el('span', { textContent: 'Firmly promised on this call' }), el('b', { textContent: promised != null ? `${rs(promised)}${x.C.got.days ? `, within ${x.C.got.days} days` : ', no firm date'}` : 'nothing firm' })),
@@ -138,7 +164,7 @@ function show(x) {
         el('ul', { className: 'why' }, ...why.map((s) => el('li', { textContent: `“${s.text}” → ${s.type}` }))),
         el('div', { className: 'muted', style: 'margin-top:8px', textContent: `Ground truth: ${x.label.amount != null ? `${rs(x.label.amount)}${x.label.days ? ` within ${x.label.days} days` : ', no firm date'}` : 'no firm money promise'}${x.label.reference ? ` · ref ${x.label.reference}` : ''}` }))));
 }
-['fCo', 'fCat', 'fOut'].forEach((i) => ($(i).onchange = render));
+['fCo', 'fCat', 'fOut', 'fLang'].forEach((i) => ($(i).onchange = render));
 render();
 show(S.find((x) => x.id === location.hash.slice(1)) || S.find((x) => !x.blocked && x.A.falseCommitment && !x.C.falseCommitment) || S[0]);
 </script>
