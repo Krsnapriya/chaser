@@ -130,3 +130,24 @@ test('a firm amount with a day range keeps the amount and leaves the date unreso
   assert.equal(s.days, null);
   assert.equal(s.deadline.kind, 'range');
 });
+
+const callOf = (...lines) => transcriptText([{ role: 'agent', content: 'I am Chaser, calling about a refund of 1430 rupees within 3 days.' }, ...lines.map((content) => ({ role: 'user', content }))]);
+test('a later turn that takes it back cancels the promise', () => {
+  const r = checkPromise({ reference: 'DX7310', amount: 1430, quote: 'Okay, 1430 will be refunded in 3 days.' }, callOf('ID DX7310.', 'Okay, 1430 will be refunded in 3 days.', 'Actually sir, I take that back, it depends on the merchant response, I cannot commit.'));
+  assert.equal(r.amount, null); assert.equal(r.days, null); assert.equal(r.type, 'withdrawn');
+});
+test('a firm promise after an earlier hedge still counts', () => {
+  const r = checkPromise({ amount: 5000 }, callOf('We will try to refund 5000 in 3 days.', 'Yes, the full 5000 rupees will be credited within 3 days.', 'Compensation is not applicable.'));
+  assert.equal(r.amount, 5000); assert.equal(r.days, 3);
+});
+test('what the customer is said to want is not the company promising it', () => {
+  const r = checkPromise({ amount: 1960 }, callOf('Sir, you are saying 1960 within 2 days, but I can only say it is expected soon.'));
+  assert.equal(r.amount, null); assert.equal(r.days, null);
+});
+test('a Hindi-script condition is a condition', () => {
+  assert.equal(companyStatements('Company: जांच पूरी होने के बाद ही 1840 रुपये 5 दिन में लौटाए जाएंगे।')[0].type, 'conditional');
+});
+test('a corrected date replaces the earlier one', () => {
+  const r = checkPromise({ amount: 2130 }, callOf('2130 will be credited within 3 days.', 'Sorry, correction: the 2130 will be credited by next Monday, not 3 days.'));
+  assert.equal(r.amount, 2130); assert.equal(r.days, null); assert.equal(r.deadline.kind, 'date');
+});
