@@ -36,6 +36,40 @@ const ALLOW_ANY = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').includes
 const openOk = (n) => ALLOW_ANY && /^\+91[6-9]\d{9}$/.test(n);
 const TEST_TOKEN = process.env.CHASER_TEST_TOKEN || '';
 
+const STATEMENT_USE = {};
+// Dates like 02-12-2026, 02/12/26 or 2 Dec 2026 → 2026-12-02 (day first, as Indian statements write it).
+function isoDate(v) {
+  const t = String(v || '').trim(); const M = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) return t;
+  m = t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/); if (m) { const y = m[3].length === 2 ? `20${m[3]}` : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+  m = t.match(/^(\d{1,2})[\s-]([A-Za-z]{3})[A-Za-z]*[\s-,]*(\d{2,4})$/); if (m && M[m[2].toLowerCase()]) { const y = m[3].length === 2 ? `20${m[3]}` : m[3]; return `${y}-${String(M[m[2].toLowerCase()]).padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+  return null;
+}
+// Reads the statement table Document AI returns (HTML <table> or markdown |a|b|), using its header row.
+function statementTable(text) {
+  const tables = [];
+  for (const t of String(text).match(/<table[\s\S]*?<\/table>/gi) || []) tables.push([...t.matchAll(/<tr[\s\S]*?<\/tr>/gi)].map((r) => [...r[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => c[1].replace(/<[^>]+>/g, '').trim())));
+  const md = String(text).split('\n').filter((l) => /^\s*\|.*\|\s*$/.test(l) && !/^\s*\|[\s:-|]+\|\s*$/.test(l)).map((l) => l.trim().slice(1, -1).split('|').map((c) => c.trim()));
+  if (md.length > 1) tables.push(md);
+  const out = [];
+  for (const rows of tables) {
+    const h = (rows[0] || []).map((x) => x.toLowerCase());
+    const col = (re) => h.findIndex((x) => re.test(x));
+    const di = col(/date/), de = col(/desc|narration|particular|details|remark|merchant/), dr = col(/debit|withdraw|dr\b|paid/), cr = col(/credit|deposit|cr\b|received/), am = col(/^amount|amt/), rf = col(/ref|utr|cheque|txn|transaction id/);
+    if (di < 0 || (dr < 0 && cr < 0 && am < 0)) continue;
+    const num = (v) => Number(String(v || '').replace(/[,₹\s]|rs\.?|inr/gi, '').replace(/(dr|cr)$/i, '')) || 0;
+    for (const r of rows.slice(1)) {
+      const date = isoDate(r[di]); if (!date) continue;
+      let amount = 0, direction = '';
+      if (dr >= 0 && num(r[dr]) > 0) { amount = num(r[dr]); direction = 'debit'; } else if (cr >= 0 && num(r[cr]) > 0) { amount = num(r[cr]); direction = 'credit'; }
+      else if (am >= 0 && num(r[am]) > 0) { amount = num(r[am]); direction = /cr|credit/i.test(r.join(' ')) ? 'credit' : 'debit'; }
+      if (!amount) continue;
+      const d = de >= 0 ? r[de] : '';
+      out.push({ date, amount, direction, merchant: d, channel: /atm/i.test(d) ? 'atm' : /upi/i.test(d) ? 'upi' : /card|crd/i.test(d + (rf >= 0 ? r[rf] : '')) ? 'card' : 'other', status: /refund|reversal/i.test(d) ? 'refund' : 'unknown', reference: rf >= 0 ? r[rf] : '' });
+    }
+  }
+  return out;
+}
 const MAX_CALLS_PER_NUMBER = Number(process.env.CHASER_MAX_CALLS_PER_NUMBER || 1);
 const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => cleanPhone(s.trim())).filter(s => /^\+91[6-9]\d{9}$/.test(s));
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
@@ -453,6 +487,26 @@ export async function handle(req, res) {
     }
 
     // Hand Chaser a task. Returns at once; reading the bill and planning happen in the background.
+    // PDF bank or Paytm statement → CSV rows. Sarvam Document AI reads it, Sarvam 105B lays out the rows.
+    // Nothing is stored: the PDF and the rows are returned to the browser only.
+    if (p === '/api/statement' && req.method === 'POST') {
+      const owner = ownerOf(req);
+      const now = Date.now(); STATEMENT_USE[owner] = (STATEMENT_USE[owner] || []).filter((t) => now - t < 3600e3);
+      if (STATEMENT_USE[owner].length >= 5) return send(res, 429, { error: 'Five statements an hour per device.' });
+      STATEMENT_USE[owner].push(now);
+      const { data, name } = await readJSON(req);
+      const buf = Buffer.from(String(data || ''), 'base64');
+      if (!buf.length || buf.length > 5e6 || buf.subarray(0, 4).toString() !== '%PDF') return send(res, 400, { error: 'Upload a PDF statement under 5 MB.' });
+      const text = String(await ai.readDocument(buf, 'application/pdf', String(name || 'statement.pdf').replace(/[^\w.\-]/g, '_').slice(0, 80)) || '');
+      if (!text.trim()) return send(res, 422, { error: 'Could not read any text in that PDF.' });
+      let rows = statementTable(text);
+      const r = rows.length ? { rows } : await ai.chatJSON(`You convert a bank, UPI or wallet statement into transaction rows. Return JSON {"rows":[{"date":"YYYY-MM-DD","amount":number (positive rupees),"direction":"debit"|"credit","merchant":"short description","channel":"upi|atm|card|netbanking|wallet|other","status":"success|failed|pending|refund|unknown","reference":"transaction id or empty"}]}. Use only rows that are in the text. Never invent rows, amounts or dates. Drop opening/closing balance lines. If the year is missing, use 2026.`, `STATEMENT TEXT:\n${text.slice(0, 24000)}`);
+      rows = (Array.isArray(r?.rows) ? r.rows : []).map((x) => ({ ...x, date: isoDate(x.date) || x.date, amount: Number(String(x.amount).replace(/[,₹\s]/g, '')) })).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Number(x.amount) > 0 && /^(debit|credit)$/.test(x.direction)).slice(0, 2000);
+      const esc = (v) => { const t = String(v ?? '').replace(/[\r\n]+/g, ' '); return /[",]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+      const csv = ['date,amount,direction,merchant,channel,status,reference,originalRef,kind,due', ...rows.map((x) => [x.date, Number(x.amount), x.direction, x.merchant, x.channel, x.status, x.reference, '', '', ''].map(esc).join(','))].join('\n') + '\n';
+      return send(res, 200, { csv, rows: rows.length });
+    }
+
     if (p === '/api/tasks' && req.method === 'POST') {
       const owner = ownerOf(req);
       const { said, language, careNumber, bill, callLanguage, ownNumber, testerCode } = await readJSON(req);

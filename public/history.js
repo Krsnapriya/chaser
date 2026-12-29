@@ -3,7 +3,7 @@ const all=profiles(),$=id=>document.getElementById(id), fmt=money;
 const E=(t,props={},...children)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(props)){if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(v!==null)e.setAttribute(k,v);}e.append(...children.filter(x=>x!=null));return e};
 const btn=(text,click,secondary=false)=>E('button',{type:'button',class:secondary?'secondary':'',onclick:click},text);
 const tag=s=>E('span',{class:'tag '+s},({actionable:'Actionable',ordinary:'No action',confirm:'Confirm first',monitor:'Monitor',matched:'Reconciled',review:'Needs review',urgent:'Urgent',credit:'Credit'})[s]||s);
-let p=all[0],rows=[],answers={},selected='',call=null,clock=SIM_DATE,report,imported=false;
+let lastCSV='';let p=all[0],rows=[],answers={},selected='',call=null,clock=SIM_DATE,report,imported=false;
 function load(profile){p=profile;rows=profile.rows.map(r=>({...r}));imported=!profile.synthetic;clock=p.asOf;answers={};call=null;selected=p.targetId||rows[0]?.id||'';$('search').value='';$('filter').value='all';render()}
 function banks(){ $('bank').replaceChildren(...BANKS.map((name,i)=>E('option',{value:i},name)));chooseList()}
 function chooseList(){const bank=BANKS[Number($('bank').value)];const options=all.filter(x=>x.bank===bank);$('profile').replaceChildren(...options.map(x=>E('option',{value:x.id},x.id+' · '+x.title)));load(options[0]);}
@@ -11,7 +11,7 @@ $('bank').onchange=chooseList;$('profile').onchange=()=>load(all.find(x=>x.id===
 $('consent').onchange=()=>{$('file').disabled=!$('consent').checked;if(!$('consent').checked&&imported)chooseList();};
 $('clear').onclick=()=>{$('file').value='';$('consent').checked=false;$('file').disabled=true;chooseList()};
 $('template').onclick=()=>{const u=URL.createObjectURL(new Blob([CSV_TEMPLATE],{type:'text/csv'}));const a=E('a',{href:u,download:'chaser-statement-template.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f||!$('consent').checked)return;if(f.size>5000000)throw Error('Max 5 MB');const text=await f.text();if(!$('consent').checked)return;const data=importCSV(text);if(!data.length)throw Error('No rows to review');$('importError').textContent='';const date=new Date(Date.now()+330*60000).toISOString().slice(0,10);load({id:'local',bank:'Local imported history',title:'User export',synthetic:false,asOf:date,rows:data})}catch(e){$('importError').textContent=e.message}finally{$('file').value=''}};
+$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f||!$('consent').checked)return;if(f.size>5000000)throw Error('Max 5 MB');let text;if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){$('importError').textContent='Reading the PDF with Sarvam Document AI…';const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});let o=localStorage.owner;if(!o){o=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.owner=o}const res=await fetch('/api/statement',{method:'POST',headers:{'content-type':'application/json','x-chaser-owner':o},body:JSON.stringify({data:b64,name:f.name})});const j=await res.json();if(!res.ok)throw Error(j.error||'Could not read the PDF');text=j.csv;lastCSV=j.csv;$('dlcsv').classList.remove('hidden')}else text=await f.text();if(!$('consent').checked)return;const data=importCSV(text);if(!data.length)throw Error('No rows to review');$('importError').textContent='';const date=new Date(Date.now()+330*60000).toISOString().slice(0,10);load({id:'local',bank:'Local imported history',title:'User export',synthetic:false,asOf:date,rows:data})}catch(e){$('importError').textContent=e.message}finally{$('file').value=''}};
 $('search').oninput=renderTable;$('filter').onchange=renderTable;
 function render(){
  report=analyze(rows,{asOf:clock,answers,trustedEvidence:!imported});
@@ -76,3 +76,5 @@ function showCall(box,d){
  box.append(card)
 }
 banks();
+
+$('dlcsv').onclick=()=>{if(!lastCSV)return;const u=URL.createObjectURL(new Blob([lastCSV],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='statement-from-pdf.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
