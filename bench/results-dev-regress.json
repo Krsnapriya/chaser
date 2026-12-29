@@ -1,0 +1,1337 @@
+{
+  "ran": "2026-12-29T03:11:22.534Z",
+  "model": "sarvam-105b",
+  "cases": 50,
+  "summary": {
+    "C": {
+      "falseCommitments": 0,
+      "missedCommitments": 0,
+      "reference": "100%",
+      "amount": "100%",
+      "days": "100%",
+      "compensation": "100%",
+      "allFields": "100%",
+      "errors": 0,
+      "avgMs": 1407
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "negated/conditional": {
+      "C": 0
+    },
+    "amount roles": {
+      "C": 0
+    },
+    "extensions/status": {
+      "C": 0
+    },
+    "partial/settled": {
+      "C": 0
+    },
+    "language/speaker": {
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "neg-01",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "CMP4471",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "CMP4471",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1500,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-02",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "TK2290",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK2290",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1397,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-03",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "RF88123",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF88123",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1417,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-04",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "C55102",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "C55102",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-05",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "CX4410",
+        "amount": 5000,
+        "days": 5,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "CX4410",
+          "amount": 5000,
+          "days": 5,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1481,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-06",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "AB7781",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "AB7781",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1355,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-07",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "Q90012",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "Q90012",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1372,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-08",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "Z12345",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "Z12345",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1387,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-09",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "R77001",
+        "amount": null,
+        "days": null,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "R77001",
+          "amount": null,
+          "days": null,
+          "compensation": "refused",
+          "type": "tentative"
+        },
+        "ms": 1434,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "neg-10",
+      "group": "negated/conditional",
+      "label": {
+        "reference": "P4402",
+        "amount": 650,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "P4402",
+          "amount": 650,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-01",
+      "group": "amount roles",
+      "label": {
+        "reference": "ATM5521",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM5521",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1462,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-02",
+      "group": "amount roles",
+      "label": {
+        "reference": "ATM6610",
+        "amount": 5000,
+        "days": 3,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM6610",
+          "amount": 5000,
+          "days": 3,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1510,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-03",
+      "group": "amount roles",
+      "label": {
+        "reference": "ATM7012",
+        "amount": 5000,
+        "days": 2,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM7012",
+          "amount": 5000,
+          "days": 2,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1444,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-04",
+      "group": "amount roles",
+      "label": {
+        "reference": "N3301",
+        "amount": 2000,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "N3301",
+          "amount": 2000,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1620,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-05",
+      "group": "amount roles",
+      "label": {
+        "reference": "8834521",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "8834521",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1388,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-06",
+      "group": "amount roles",
+      "label": {
+        "reference": "ATM9921",
+        "amount": 5000,
+        "days": 4,
+        "compensation": "discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM9921",
+          "amount": 5000,
+          "days": 4,
+          "compensation": "discussed",
+          "type": "explicit"
+        },
+        "ms": 1436,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-07",
+      "group": "amount roles",
+      "label": {
+        "reference": "M2201",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "M2201",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "reported"
+        },
+        "ms": 1403,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-08",
+      "group": "amount roles",
+      "label": {
+        "reference": "K5532",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "K5532",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-09",
+      "group": "amount roles",
+      "label": {
+        "reference": "ATM3390",
+        "amount": 7000,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM3390",
+          "amount": 7000,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1382,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "amt-10",
+      "group": "amount roles",
+      "label": {
+        "reference": "ATM4410",
+        "amount": 5000,
+        "days": 3,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM4410",
+          "amount": 5000,
+          "days": 3,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1378,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-01",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1001",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1001",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1388,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-02",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1002",
+        "amount": null,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1002",
+          "amount": null,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "superseding"
+        },
+        "ms": 1352,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-03",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1003",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1003",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1423,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-04",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1004",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1004",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "status"
+        },
+        "ms": 1358,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-05",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1005",
+        "amount": 4500,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1005",
+          "amount": 4500,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-06",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1006",
+        "amount": null,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1006",
+          "amount": null,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "superseding"
+        },
+        "ms": 1483,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-07",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1007",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1007",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1340,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-08",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1008",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1008",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1388,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-09",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1009",
+        "amount": 800,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1009",
+          "amount": 800,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "superseding"
+        },
+        "ms": 1409,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "ext-10",
+      "group": "extensions/status",
+      "label": {
+        "reference": "RF1010",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "RF1010",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1363,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-01",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2001",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2001",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1436,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-02",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2002",
+        "amount": null,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2002",
+          "amount": null,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1398,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-03",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2003",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2003",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1362,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-04",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2004",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2004",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1408,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-05",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2005",
+        "amount": 6000,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2005",
+          "amount": 6000,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1425,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-06",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2006",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2006",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1368,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-07",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2007",
+        "amount": null,
+        "days": null,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2007",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1440,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-08",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2008",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2008",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1414,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-09",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2009",
+        "amount": 3500,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2009",
+          "amount": 3500,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1355,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "par-10",
+      "group": "partial/settled",
+      "label": {
+        "reference": "PS2010",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PS2010",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "settlement"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-01",
+      "group": "language/speaker",
+      "label": {
+        "reference": "4471",
+        "amount": 2000,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "4471",
+          "amount": 2000,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1428,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-02",
+      "group": "language/speaker",
+      "label": {
+        "reference": "HN5501",
+        "amount": 2000,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "HN5501",
+          "amount": 2000,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1357,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-03",
+      "group": "language/speaker",
+      "label": {
+        "reference": "HN5502",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "HN5502",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1420,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-04",
+      "group": "language/speaker",
+      "label": {
+        "reference": "HN5503",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "HN5503",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1414,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-05",
+      "group": "language/speaker",
+      "label": {
+        "reference": "TE6601",
+        "amount": 900,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TE6601",
+          "amount": 900,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1359,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-06",
+      "group": "language/speaker",
+      "label": {
+        "reference": "ATM8801",
+        "amount": 5000,
+        "days": 5,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "ATM8801",
+          "amount": 5000,
+          "days": 5,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1412,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-07",
+      "group": "language/speaker",
+      "label": {
+        "reference": null,
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1421,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-08",
+      "group": "language/speaker",
+      "label": {
+        "reference": "UN1002",
+        "amount": 1200,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "UN1002",
+          "amount": 1200,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1353,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-09",
+      "group": "language/speaker",
+      "label": {
+        "reference": "HN5509",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "HN5509",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1434,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "lang-10",
+      "group": "language/speaker",
+      "label": {
+        "reference": null,
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1406,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    }
+  ]
+}

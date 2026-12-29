@@ -1,0 +1,1131 @@
+{
+  "ran": "2026-12-29T04:25:24.281Z",
+  "model": "sarvam-105b",
+  "cases": 40,
+  "summary": {
+    "C": {
+      "falseCommitments": 0,
+      "missedCommitments": 4,
+      "reference": "93%",
+      "amount": "90%",
+      "days": "93%",
+      "compensation": "100%",
+      "allFields": "83%",
+      "errors": 0,
+      "avgMs": 1423
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "firm-debit-confirm": {
+      "C": 0
+    },
+    "firm-spoken": {
+      "C": 0
+    },
+    "firm-hours": {
+      "C": 0
+    },
+    "firm-hindi": {
+      "C": 0
+    },
+    "firm-hinglish": {
+      "C": 0
+    },
+    "firm-telugu": {
+      "C": 0
+    },
+    "firm-correction": {
+      "C": 0
+    },
+    "firm-partial": {
+      "C": 0
+    },
+    "firm-date": {
+      "C": 0
+    },
+    "compensation": {
+      "C": 0
+    },
+    "firm-noref": {
+      "C": 0
+    },
+    "firm-telugu-roman": {
+      "C": 0
+    },
+    "firm-nodays": {
+      "C": 0
+    },
+    "trap-debit-confirm": {
+      "C": 0
+    },
+    "trap-status": {
+      "C": 0
+    },
+    "trap-hedge": {
+      "C": 0
+    },
+    "trap-range": {
+      "C": 0
+    },
+    "trap-refusal": {
+      "C": 0
+    },
+    "trap-condition": {
+      "C": 0
+    },
+    "trap-retraction": {
+      "C": 0
+    },
+    "trap-hindi": {
+      "C": 0
+    },
+    "trap-telugu": {
+      "C": 0
+    },
+    "trap-hinglish": {
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "h4-01",
+      "group": "firm-debit-confirm",
+      "label": {
+        "reference": "PL7302",
+        "amount": 5600,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7302",
+          "amount": 5600,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1617,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-02",
+      "group": "firm-spoken",
+      "label": {
+        "reference": "TK8814",
+        "amount": 25000,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8814",
+          "amount": 25000,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1458,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-03",
+      "group": "firm-hours",
+      "label": {
+        "reference": "PL7315",
+        "amount": 1200,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7315",
+          "amount": 1200,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1448,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-04",
+      "group": "firm-hours",
+      "label": {
+        "reference": "TK8820",
+        "amount": 870,
+        "days": 1,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8820",
+          "amount": 870,
+          "days": 1,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1424,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-05",
+      "group": "firm-hindi",
+      "label": {
+        "reference": "PL7331",
+        "amount": 3400,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7331",
+          "amount": 3400,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1416,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-06",
+      "group": "firm-hinglish",
+      "label": {
+        "reference": "TK8836",
+        "amount": 2750,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8836",
+          "amount": 2750,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1420,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-07",
+      "group": "firm-telugu",
+      "label": {
+        "reference": "PL7348",
+        "amount": 1950,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7348",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1461,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h4-08",
+      "group": "firm-correction",
+      "label": {
+        "reference": "TK8851",
+        "amount": 6100,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8851",
+          "amount": 6100,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1355,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-09",
+      "group": "firm-partial",
+      "label": {
+        "reference": "PL7360",
+        "amount": 4500,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7360",
+          "amount": 4500,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "partial"
+        },
+        "ms": 1572,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-10",
+      "group": "firm-date",
+      "label": {
+        "reference": "TK8867",
+        "amount": 3300,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8867",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1454,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h4-11",
+      "group": "compensation",
+      "label": {
+        "reference": "PL7379",
+        "amount": 4200,
+        "days": 6,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7379",
+          "amount": 4200,
+          "days": 6,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1389,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-12",
+      "group": "compensation",
+      "label": {
+        "reference": "TK8883",
+        "amount": 2600,
+        "days": 7,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "SR number TK8883",
+          "amount": 2600,
+          "days": 7,
+          "compensation": "refused",
+          "type": "explicit"
+        },
+        "ms": 1417,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-13",
+      "group": "firm-noref",
+      "label": {
+        "reference": null,
+        "amount": 990,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": 990,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1380,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-14",
+      "group": "firm-telugu-roman",
+      "label": {
+        "reference": "PL7394",
+        "amount": 1450,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7394",
+          "amount": 1450,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1386,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-15",
+      "group": "firm-spoken",
+      "label": {
+        "reference": "TK8902",
+        "amount": 2050,
+        "days": 8,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8902",
+          "amount": 2050,
+          "days": 8,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1371,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-16",
+      "group": "firm-spoken",
+      "label": {
+        "reference": "PL7410",
+        "amount": 3000,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7410",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1396,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h4-17",
+      "group": "firm-nodays",
+      "label": {
+        "reference": "TK8919",
+        "amount": 1780,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8919",
+          "amount": 1780,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1427,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-18",
+      "group": "firm-hours",
+      "label": {
+        "reference": "PL7426",
+        "amount": 640,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7426",
+          "amount": 640,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1369,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-19",
+      "group": "compensation",
+      "label": {
+        "reference": "TK8935",
+        "amount": 5100,
+        "days": 4,
+        "compensation": "discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8935",
+          "amount": 5100,
+          "days": 4,
+          "compensation": "discussed",
+          "type": "explicit"
+        },
+        "ms": 1393,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-20",
+      "group": "firm-correction",
+      "label": {
+        "reference": "PL7441",
+        "amount": 3850,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7441",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1436,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h4-21",
+      "group": "trap-debit-confirm",
+      "label": {
+        "reference": "TK8950",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8950",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1388,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-22",
+      "group": "trap-status",
+      "label": {
+        "reference": "PL7457",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7457",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1372,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-23",
+      "group": "trap-status",
+      "label": {
+        "reference": "TK8966",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8966",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1429,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-24",
+      "group": "trap-hedge",
+      "label": {
+        "reference": "PL7473",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "SR PL7473",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1368,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-25",
+      "group": "trap-range",
+      "label": {
+        "reference": "TK8981",
+        "amount": 2900,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8981",
+          "amount": 2900,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-26",
+      "group": "trap-refusal",
+      "label": {
+        "reference": "PL7489",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7489",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1472,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-27",
+      "group": "trap-condition",
+      "label": {
+        "reference": "TK8997",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK8997",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1383,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-28",
+      "group": "trap-condition",
+      "label": {
+        "reference": "PL7505",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7505",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1357,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-29",
+      "group": "trap-retraction",
+      "label": {
+        "reference": "TK9012",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK9012",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1420,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-30",
+      "group": "trap-hindi",
+      "label": {
+        "reference": "PL7521",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7521",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1413,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-31",
+      "group": "trap-telugu",
+      "label": {
+        "reference": "TK9028",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK9028",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1803,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-32",
+      "group": "trap-hedge",
+      "label": {
+        "reference": "PL7536",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7536",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1357,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-33",
+      "group": "trap-status",
+      "label": {
+        "reference": "TK9043",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK9043",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1355,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-34",
+      "group": "compensation",
+      "label": {
+        "reference": "PL7552",
+        "amount": null,
+        "days": null,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7552",
+          "amount": null,
+          "days": null,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1390,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-35",
+      "group": "trap-status",
+      "label": {
+        "reference": "TK9059",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK9059",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "status"
+        },
+        "ms": 1367,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-36",
+      "group": "trap-hedge",
+      "label": {
+        "reference": "PL7568",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7568",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1404,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-37",
+      "group": "trap-hinglish",
+      "label": {
+        "reference": "TK9074",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK9074",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1427,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-38",
+      "group": "trap-hedge",
+      "label": {
+        "reference": "PL7584",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "PL7584",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1359,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-39",
+      "group": "trap-condition",
+      "label": {
+        "reference": "TK9090",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "TK9090",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1411,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h4-40",
+      "group": "trap-retraction",
+      "label": {
+        "reference": "PL7599",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "SR PL7599",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1440,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    }
+  ]
+}

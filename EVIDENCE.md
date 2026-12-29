@@ -29,7 +29,39 @@ The git history shows the order: v2 frozen, v2 run, the fixes committed and name
 
 ## Results, text transcripts (3 runs each, all runs reported)
 
-**Held-out v5, the current release (commit 4eca053, with typed deadlines), 40 blind cases frozen by sha256 `5dfc131bfde90927…` before running:**
+**Held-out v6, the current release (classifier at commit 1d3685d, after fixing the v5 gaps), 40 blind cases frozen by sha256 `744afe5944eb89c8…` before running:**
+
+| | False commitments per run | Precision | Recall (amounts) | F1 |
+|---|---|---|---|---|
+| A plain 105B | 13, 14, 15 of 40 | 0.67–0.71 | 1.00 | **0.80–0.83** |
+| C Chaser | 3, 3, 3 of 40 | 0.87 | 0.65–0.70 | **0.74–0.78** |
+
+- **Paired McNemar test, A vs C.** A alone made a false commitment in 11–13 cases per run, C alone in 1. p = 0.002–0.006.
+- **C lost the amount or the date on 6–7 of 20 firm cases.**
+- **C's 3 false commitments:**
+  - **h6-02:** a Hinglish compound amount, "teen hazaar do sau chaalis", read as 3000.
+  - **h6-30:** a romanised-Telugu condition, "confirm chesthe, appudu", missed.
+  - **h6-36:** a promised callback "within 48 hours" read as a refund deadline.
+
+**What the tuned sets show (C only, same classifier):**
+
+| Set | F1 |
+|---|---|
+| dev | 1.00 |
+| v2 | 0.84 |
+| v3 | 0.87 |
+| v4 | 0.90 |
+| v5 | 0.98 |
+| **v6 (fresh)** | **0.74–0.78** |
+
+The gap is the honest measure of overfitting. Each round of fixes closes the cases it saw, and new wording still slips through.
+
+**The conclusion that survives every blind set (v3, v4, v5, v6, 12 runs):**
+- Chaser made **1–4 false commitments in 40** in every run; plain 105B made **12–16 in 40**. The paired test is significant in every run.
+- Chaser's F1 was higher on v3 and v4 and lower on v5 and v6.
+- Chaser's design choice is to say "not firm, ask again" rather than record a promise it can't support. That costs recall, roughly a third of firm commitments on fresh wording.
+
+**Held-out v5 (commit 4eca053, with typed deadlines; now spent: its failures were fixed afterwards), 40 blind cases frozen by sha256 `5dfc131bfde90927…` before running:**
 
 | | False commitments per run | Precision | Recall (amounts) | F1 |
 |---|---|---|---|---|
