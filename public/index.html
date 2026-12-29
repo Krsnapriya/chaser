@@ -123,6 +123,10 @@
     <div class="muted" id="sampleWhat">Plays a written call with a fictional bank. No one is dialled; this is not a real call.</div>
     <button id="sample" style="margin-top:12px;width:100%">▶ Try the sample case: no phone needed</button>
   </section>
+  <a href="lab.html" style="display:block;text-decoration:none;margin:12px 0;padding:16px 18px;border-radius:16px;background:#2f6b55;color:#f4efe4">
+    <b style="font-size:17px">Simulation Lab: listen to 50 calls →</b>
+    <div style="font-size:14px;color:#dfeee5;margin-top:4px">Five fictional companies, each built around a trap. Plain Sarvam 105B made 7 false money promises; Chaser made 1. Synthetic voices, no real calls.</div>
+  </a>
   <ul class="trust">
     <li>Asks your permission before every call, and shows exactly what it will say.</li>
     <li>Never pays, and never asks for an OTP, PIN or password.</li>
@@ -146,7 +150,8 @@
     <label for="bill">Photo or PDF of the bill or bank SMS (optional)</label>
     <input type="file" id="bill" accept="image/*,application/pdf" capture="environment">
     <label for="care">Number to call (to test, use your own mobile and play the company)</label>
-    <input id="care" inputmode="tel" placeholder="+91…">
+    <input id="care" inputmode="tel" placeholder="+91… your own mobile">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:8px"><input type="checkbox" id="own" style="width:auto;margin-top:3px"> <span>This is my own number. I want Chaser to call me so I can play the company. (Test calls: one per number per day; Chaser says at the start that it is a test call.)</span></label>
     <label for="callLang">Language for the call to the company</label>
     <select id="callLang"><option>English</option><option>Hindi</option><option>Telugu</option><option>Tamil</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option>Bengali</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option></select>
     <div class="muted">You speak your language; Chaser speaks theirs.</div>

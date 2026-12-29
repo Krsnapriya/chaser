@@ -94,7 +94,7 @@ $('hand').onclick = async () => {
   say(''); $('hand').disabled = true; $('hand').textContent = 'Sending…';
   try {
     localStorage.care = $('care').value.trim();
-    const r = await post('/api/tasks', { said: $('said').value.trim(), language: lang(), careNumber: $('care').value.trim(), callLanguage: $('callLang').value, bill: await billPayload() });
+    const r = await post('/api/tasks', { said: $('said').value.trim(), language: lang(), careNumber: $('care').value.trim(), ownNumber: !!$('own')?.checked, callLanguage: $('callLang').value, bill: await billPayload() });
     banner(r.message);
     $('said').value = ''; $('bill').value = '';
     load();

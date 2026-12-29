@@ -31,7 +31,7 @@ const cleanPhone = (s) => {
   return n;
 };
 const ALLOW_ANY = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').includes('*');
-const MAX_CALLS_PER_NUMBER = Number(process.env.CHASER_MAX_CALLS_PER_NUMBER || 2);
+const MAX_CALLS_PER_NUMBER = Number(process.env.CHASER_MAX_CALLS_PER_NUMBER || 1);
 const ALLOW = (process.env.CHASER_ALLOWED_NUMBERS || '').split(',').map((s) => cleanPhone(s.trim())).filter(Boolean);
 const MAX_CALLS_PER_DAY = Number(process.env.CHASER_MAX_CALLS || 10);
 const MAX_BODY = 6 * 1024 * 1024;
@@ -156,6 +156,11 @@ async function callsTodayTo(phone) {
   return (await ledger.list()).reduce((n, c) => n + c.calls.filter((x) => x.at.startsWith(t) && x.phone === m && c.careNumber === phone).length, 0);
 }
 
+async function callsByOwnerToday(owner) {
+  const t = today();
+  return (await ledger.list()).filter((c) => c.owner === owner).reduce((n, c) => n + c.calls.filter((x) => x.at.startsWith(t)).length, 0);
+}
+
 async function callsToday() {
   const t = today();
   return (await ledger.list()).reduce((n, c) => n + c.calls.filter((x) => x.at.startsWith(t)).length, 0);
@@ -169,6 +174,8 @@ async function placeCall(id) {
     // CHASER_ALLOWED_NUMBERS="*" opens calls to any Indian mobile number, with a per-number cap.
     const open = ALLOW_ANY && /^\+91[6-9]\d{9}$/.test(c.careNumber);
     if (!open && !ALLOW.includes(c.careNumber)) throw Object.assign(new Error('number not on the allowlist'), { code: 'not_allowed' });
+    if (open && !c.ownNumber) throw Object.assign(new Error('the caller did not confirm this is their own number'), { code: 'not_allowed' });
+    if (open && (await callsByOwnerToday(c.owner)) >= 2) throw Object.assign(new Error('two test calls a day per device'), { code: 'limit' });
     if (open && (await callsTodayTo(c.careNumber)) >= MAX_CALLS_PER_NUMBER) throw Object.assign(new Error('this number was already called today'), { code: 'limit' });
     if (await callsToday() >= MAX_CALLS_PER_DAY) throw Object.assign(new Error('daily call limit reached'), { code: 'limit' });
     // A fresh secret per call: the webhook must send it back, so nobody else can post a fake outcome.
@@ -176,7 +183,7 @@ async function placeCall(id) {
     const webhook = ORIGIN ? { url: `${ORIGIN}/api/agent/webhook`, metadata: { case_id: id, secret } } : null;
     const r = await ai.startCall({
       phone: c.careNumber, webhook, language: c.callLanguage || 'English',
-      variables: { ...callVariables(c), ...(follow && c.promises?.length ? followVariables(c) : {}), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none' },
+      variables: { ...callVariables(c), ...(follow && c.promises?.length ? followVariables(c) : {}), case_id: id, previous_reference: c.refs.at(-1) || 'none', is_follow_up: follow ? 'yes' : 'no', mode: 'company', summary: 'none', test_call: ALLOW.includes(c.careNumber) ? 'no' : 'yes' },
     });
     await ledger.addCall(id, { phone: maskPhone(c.careNumber), attempt: r.attempt_id || null, follow_up: follow, webhook: !!webhook, secretHash: webhook ? sha(secret) : null });
     c = await ledger.move(id, 'called', follow ? 'follow-up call started' : 'call started');
@@ -388,12 +395,14 @@ export async function handle(req, res) {
     // Hand Chaser a task. Returns at once; reading the bill and planning happen in the background.
     if (p === '/api/tasks' && req.method === 'POST') {
       const owner = ownerOf(req);
-      const { said, language, careNumber, bill, callLanguage } = await readJSON(req);
+      const { said, language, careNumber, bill, callLanguage, ownNumber } = await readJSON(req);
       if (!said || typeof said !== 'string' || !said.trim()) return send(res, 400, { error: 'Tell Chaser what went wrong first.' });
       const number = cleanPhone(careNumber);
-      if (!ALLOW.includes(number)) return send(res, 403, { error: 'During the test, Chaser only calls numbers on its test list.' });
+      const openNum = ALLOW_ANY && /^\+91[6-9]\d{9}$/.test(number);
+      if (!ALLOW.includes(number) && !openNum) return send(res, 403, { error: 'Enter an Indian mobile number (+91…).' });
+      if (!ALLOW.includes(number) && ownNumber !== true) return send(res, 400, { error: 'Tick the box to confirm this is your own number. Chaser never calls someone else for a test.' });
       const file = bill?.data ? { data: Buffer.from(String(bill.data), 'base64'), type: String(bill.type || 'image/jpeg'), name: String(bill.name || 'bill').replace(/[^\w.\-]/g, '_').slice(0, 80) } : null;
-      const c = await ledger.create({ owner, said: said.slice(0, 1000), language: lang(language), callLanguage: CALL_LANGS.includes(callLanguage) ? callLanguage : 'English', careNumber: number, status: 'reading' });
+      const c = await ledger.create({ owner, said: said.slice(0, 1000), language: lang(language), callLanguage: CALL_LANGS.includes(callLanguage) ? callLanguage : 'English', careNumber: number, ownNumber: ownNumber === true, status: 'reading' });
       await ledger.change((d) => { d.cases[c.id].status = 'reading'; d.cases[c.id].events.push({ at: new Date().toISOString(), what: 'reading' }); });
       later(() => readAndPlan(c.id, file));
       return send(res, 202, { case: publicCase(await ledger.get(c.id)), message: 'Got it. Chaser is working on it. You can close the app; you\'ll get a notification.' });
