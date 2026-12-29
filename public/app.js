@@ -205,7 +205,7 @@ function owedCard(c) {
 // What kind of statement it was, as code typed it.
 const TYPE = { explicit: 'They committed', superseding: 'They asked for more time', partial: 'Part offered only', tentative: 'No commitment ("we\'ll try")',
   conditional: 'Conditional only', status: 'Status update only', settlement: 'They say it was paid', refusal: 'Refused', acknowledgement: 'Complaint noted only',
-  contradiction: 'Contradicted earlier promise', unverifiable: 'Nothing verifiable', withdrawn: 'Promise taken back', retraction: 'Taken back', reported: 'Repeated your request only' };
+  contradiction: 'Contradicted earlier promise', unverifiable: 'Nothing verifiable', withdrawn: 'Promise taken back', confirmed: 'They said yes when Chaser read it back', probable: 'Probably firm: please check', retraction: 'Taken back', reported: 'Repeated your request only' };
 // Everything else the company said, each line with the reason it is not a promise.
 const WHY = { tentative: 'a hedge, not a promise', conditional: 'only if a condition is met', status: 'a status update, not a promise', settlement: 'a claim it was paid: stays open until you confirm',
   refusal: 'a refusal', acknowledgement: 'complaint noted only', other: 'no commitment', reported: 'repeating your request', retraction: 'taking it back', contradiction: 'contradicts an earlier line' };
@@ -236,12 +236,14 @@ function promiseCard(c) {
       d.append(el('pre', { textContent: t.transcripts.at(-1) || '(empty)' }));
     } catch (e) { say(e.message); }
   } });
-  const firm = ['explicit', 'superseding', 'partial'].includes(p.type) && (p.amount || p.days);
+  const firm = ['explicit', 'superseding', 'partial', 'confirmed'].includes(p.type) && (p.amount || p.days);
   const d = el('div', { className: 'promise ' + (firm ? 'firm' : ['unverifiable', 'acknowledgement', 'withdrawn'].includes(p.type) ? 'none' : '') },
     el('span', { className: 'kind', textContent: TYPE[p.type] || 'Call result' }),
     el('b', { style: 'display:block', textContent: p.reference ? `Complaint reference ${p.reference}` : 'No reference given' }),
     el('div', { className: 'muted', textContent: [p.amount ? `₹${p.amount.toLocaleString('en-IN')}${p.amountRole === 'offered' ? ' offered' : ''}` : null, p.days ? `within ${p.days} ${p.dayType === 'working' ? 'working ' : ''}day${p.days > 1 ? 's' : ''}` : null, !p.days && p.deadline?.kind === 'range' ? `${p.deadline.min}–${p.deadline.max} days said, no firm date` : null, !p.days && p.deadline?.kind === 'date' ? `"by ${p.deadline.text}", date not firm` : null, p.indicativeDays ? `"${p.indicativeDays} days" said, not promised` : null, p.compensation === 'refused' ? 'compensation refused' : null, p.at ? `on ${p.at.slice(0, 10)}` : null].filter(Boolean).join(' · ') }),
     p.quote ? el('q', { textContent: p.quote }) : null,
+    p.needsConfirm ? el('div', { className: 'next', textContent: 'The wording was unusual, so check this against the call before relying on it. Chaser will ask them to confirm it on the next call.' }) : null,
+    p.confirmedBy ? el('div', { className: 'muted', textContent: `Chaser read the terms back; they replied: "${p.confirmedBy}"` }) : null,
     p.withdrawn ? el('div', { className: 'muted', textContent: `Then they took it back: "${p.withdrawn}"` }) : null,
     whyNot(p),
     el('div', { className: 'seal' + (c.sealsOK === false ? ' bad' : ''), textContent: c.sealsOK === false ? '⚠ Record changed after sealing' : `🔒 Sealed from the call transcript · ${p.hash.slice(0, 12)}` }),

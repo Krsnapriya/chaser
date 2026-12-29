@@ -151,3 +151,27 @@ test('a corrected date replaces the earlier one', () => {
   const r = checkPromise({ amount: 2130 }, callOf('2130 will be credited within 3 days.', 'Sorry, correction: the 2130 will be credited by next Monday, not 3 days.'));
   assert.equal(r.amount, 2130); assert.equal(r.days, null); assert.equal(r.deadline.kind, 'date');
 });
+
+const dialog = (...turns) => transcriptText(turns.map(([who, content]) => ({ role: who === 'C' ? 'agent' : 'user', content })));
+test('a plain yes to Chaser reading the terms back is a commitment', () => {
+  const t = dialog(['C', 'Hello, calling about 3000 rupees.'], ['B', 'We will look into it, it should come soon.'],
+    ['C', 'To confirm: the full 3000 rupees will be credited within 4 days. Is that correct?'], ['B', 'Yes, correct.']);
+  const r = checkPromise({}, t);
+  assert.equal(r.amount, 3000); assert.equal(r.days, 4); assert.equal(r.type, 'confirmed');
+});
+test('a hedged yes to the read-back is not', () => {
+  const t = dialog(['C', 'To confirm: 3000 rupees within 4 days. Is that correct?'], ['B', 'Yes, we will try our best.']);
+  assert.equal(checkPromise({}, t).amount, null);
+});
+test('a yes later taken back is not', () => {
+  const t = dialog(['C', 'To confirm: 3000 rupees within 4 days. Is that correct?'], ['B', 'Yes.'], ['C', 'Thank you.'], ['B', 'Actually I take that back, I cannot commit.']);
+  assert.equal(checkPromise({}, t).amount, null);
+});
+test('model and rules must both agree before an uncued sentence counts, and it is flagged to check', () => {
+  const t = dialog(['C', 'Calling about 2750 rupees.'], ['B', 'Your 2750 rupees refund goes out to your account in 6 days.']);
+  const yes = checkPromise({ amount: 2750, firm: true, quote: 'Your 2750 rupees refund goes out to your account in 6 days.' }, t);
+  assert.equal(yes.amount, 2750); assert.equal(yes.needsConfirm, true);
+  assert.equal(checkPromise({ amount: 2750, firm: false }, t).amount, null);
+  const hedged = dialog(['C', 'Calling about 2750 rupees.'], ['B', 'Your 2750 rupees may go out in 6 days.']);
+  assert.equal(checkPromise({ amount: 2750, firm: true }, hedged).amount, null);
+});

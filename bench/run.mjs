@@ -35,6 +35,8 @@ const norm = (s) => (s == null ? null : String(s).toUpperCase().replace(/[^A-Z0-
 const num = (n) => (n == null || n === '' || Number.isNaN(Number(n)) ? null : Number(n));
 
 function transcript(c) {
+  // Multi-turn cases: turns = [['C', 'Chaser line'], ['B', 'company line'], ...].
+  if (c.turns) return transcriptText(c.turns.map(([w, content]) => ({ role: w === 'C' ? 'agent' : 'user', content })));
   if (c.unlabelled) return `${c.chaser} ${c.unlabelled}`;
   return transcriptText([{ role: 'agent', content: c.chaser }, ...c.company.map((content) => ({ role: 'user', content }))]);
 }
