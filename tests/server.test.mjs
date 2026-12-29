@@ -153,13 +153,13 @@ test('webhook: needs the per-call secret; transcript gives a sealed promise and 
   assert.match(t.transcripts[0], /CMP-4471/);
 });
 
-test('webhook: a busy or unanswered call is called back automatically', async () => {
+test('webhook: an unanswered call asks permission for another try (automatic call-backs are off by default)', async () => {
   const { case: c0 } = await (await task()).json(); await idle();
   const { createHash } = await import('node:crypto');
   await ledger.change((d) => { d.cases[c0.id].status = 'called'; d.cases[c0.id].calls.push({ at: new Date().toISOString(), webhook: true, secretHash: createHash('sha256').update('k').digest('hex') }); });
   await post('/api/agent/webhook', { attempt_id: 'att-2', status: 'no_answer', webhook_config: { metadata: { case_id: c0.id, secret: 'k' } } }); await idle();
   const c = await get(c0.id);
-  assert.equal(c.retries, 1); assert.ok(c.events.some((e) => /calling back/.test(e.what)));
+  assert.equal(c.status, 'follow_up'); assert.equal(c.permission.action, 'follow_up_call');
 });
 
 test('money back but compensation refused: the case stays open and the follow-up chases only ₹ compensation', async () => {
