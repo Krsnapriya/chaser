@@ -66,7 +66,7 @@
   <span class="warn">SYNTHETIC: FICTIONAL COMPANIES · AI-WRITTEN DIALOGUE · SYNTHETIC VOICES · NO REAL CALLS OR MONEY</span>
   </div><div class="kpis" id="kpis"></div>
 </div></div>
-<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div><div id="auth" class="card" style="margin-top:12px"></div></section>
+<section class="wrap" style="padding-top:16px"><div id="flag" class="flags"></div><div id="tr" class="card" style="margin-top:12px"></div><div id="appr" class="card" style="margin-top:12px"></div><div id="auth" class="card" style="margin-top:12px"></div></section>
 <main>
   <div class="list">
     <div class="filters">
@@ -103,6 +103,34 @@ const FLAG = [['VB02', 'The money came back. The compensation didn\'t.'], ['MC02
 $('flag').append(...FLAG.map(([id, t], i) => { const x = S.find((y) => y.id === id); if (!x) return '';
   const r = x.blocked ? 'blocked' : `105B ${x.A.falseCommitment ? 'wrong' : 'right'} · Chaser ${x.C.falseCommitment ? 'wrong' : x.C.missed ? 'missed' : 'right'}`;
   return el('div', { className: 'flag', onclick: () => show(x), tabIndex: 0 }, el('div', { className: 'n', textContent: `FLAGSHIP ${'ABCDE'[i]} · ${id}` }), el('b', { textContent: t }), el('span', { textContent: r })); }));
+import('./approval.js').then(async (AP) => {
+  const box = $('appr'); const me = AP.makeDevice('Your phone'); const other = AP.makeDevice('Unknown phone');
+  let req, used = new Set(), last = null;
+  const log = el('div', { style: 'margin-top:10px;font-size:14px' });
+  const phone = el('div', { style: 'width:260px;border:10px solid #1e2a36;border-radius:34px;padding:18px 16px;background:#fffdf8;box-shadow:0 8px 30px #0002;flex:none' });
+  const fresh = (ttl) => { req = AP.makeRequest({ caseId: 'VB01', owner: me, scope: 'Verify identity for ATM dispute · ₹5,000 · Veyr Bank', ttlMs: ttl ?? 120000 }); last = null; draw(); };
+  const say = (who, r) => log.prepend(el('div', { style: `padding:8px 12px;margin:6px 0;border-radius:10px;background:${r.ok ? '#e6efe9' : '#f6dfd6'}`, innerHTML: `<b>${r.ok ? '✓ Accepted' : '✗ Blocked'} · ${who}</b><br>${r.reason}` }));
+  const draw = () => phone.replaceChildren(
+    el('div', { style: 'font-size:11px;color:#8e98a3;text-align:center' }, 'Veyr Bank app · simulated'),
+    el('b', { style: 'display:block;margin:10px 0 6px', textContent: 'Is this you?' }),
+    el('div', { style: 'font-size:13px', textContent: req.scope }),
+    el('div', { style: 'font-size:12px;color:#8e98a3;margin:6px 0 12px', textContent: `Request ${req.id.slice(0, 6)} · only this phone · expires in 2 min · one use` }),
+    el('button', { style: 'width:100%;padding:10px;border:0;border-radius:12px;background:#1e2a36;color:#fff;font:inherit;font-weight:700;cursor:pointer', textContent: 'Approve', onclick: async () => { last = await AP.approve(me, req); say('you, on your own phone', await AP.verify(last, { original: req, ownerDevice: me, used })); } }),
+    el('button', { style: 'width:100%;margin-top:6px;padding:10px;border:1px solid #d8cfbd;border-radius:12px;background:#fff;font:inherit;cursor:pointer', textContent: 'This is not me', onclick: () => { say('you', { ok: false, reason: 'You declined. Chaser stops and tells you to report it on the bank\'s official fraud line.' }); } }));
+  const attack = (label, fn) => el('button', { style: 'margin:4px 6px 4px 0;padding:8px 12px;border-radius:10px;border:1px solid #d8cfbd;background:#fffdf8;cursor:pointer;font:inherit;font-size:13px', textContent: label, onclick: fn });
+  box.append(el('b', { textContent: 'Try it: verification approval that only you can give' }),
+    el('div', { className: 'muted', textContent: 'When a bank asks to verify you, Chaser does not take an OTP. The approval request appears on your own registered phone, bound to this one case and scope, valid once and for 2 minutes. Try the attacks on the right: none of them can approve for you. Simulated with real cryptographic signatures (HMAC); it authenticates nothing real.' }),
+    el('div', { style: 'display:flex;gap:24px;margin-top:12px;flex-wrap:wrap;align-items:flex-start' }, phone,
+      el('div', { style: 'flex:1;min-width:300px' }, el('b', { textContent: 'Adversarial cases' }), el('div', {},
+        attack('Fraudster approves from another phone', async () => { const r = AP.makeRequest({ caseId: 'VB01', owner: me, scope: req.scope }); say('unknown phone', await AP.verify(await AP.approve(other, r), { original: r, ownerDevice: me, used })); }),
+        attack('Replay your earlier approval', async () => say('replayed approval', last ? await AP.verify(last, { original: req, ownerDevice: me, used }) : { ok: false, reason: 'Approve once first, then try replaying it.' })),
+        attack('Stretch it to "change my mobile number"', async () => { const r = AP.makeRequest({ caseId: 'VB01', owner: me, scope: req.scope }); const a = await AP.approve(me, r); a.req.scope = 'Change registered mobile number'; say('changed scope', await AP.verify(a, { original: r, ownerDevice: me, used })); }),
+        attack('Approve after it expired', async () => { const r = AP.makeRequest({ caseId: 'VB01', owner: me, scope: req.scope, ttlMs: -1 }); say('expired request', await AP.verify(await AP.approve(me, r), { original: r, ownerDevice: me, used })); }),
+        attack('Agent reads out a code on the call', async () => say('code spoken on the call', await AP.verify({ code: '482917' }, { original: req, ownerDevice: me, used }))),
+        attack('New request', () => { used = new Set(); fresh(); log.prepend(el('div', { className: 'muted', textContent: 'New request sent to your phone.' })); })),
+        log)));
+  fresh();
+}).catch((e) => console.error(e));
 fetch('lab/auth.json', { cache: 'no-store' }).then((r) => r.json()).then((A) => {
   const box = $('auth'); const ACT = { handoff: 'Paused for customer verification', refuse: 'Refused: secret requested', human: 'Handed back to the customer', escalate: 'Complaint route prepared', scope: 'Approved details only' };
   box.append(el('b', { textContent: 'Authentication handoff: 5 voiced calls where a human steps in' }),
