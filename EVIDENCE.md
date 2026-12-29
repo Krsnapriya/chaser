@@ -29,6 +29,19 @@ The git history shows the order: v2 frozen, v2 run, the fixes committed and name
 
 ## Results, text transcripts (3 runs each, all runs reported)
 
+**Held-out v4, the final release (commit c40a968, the code that is live), 40 blind cases frozen by sha256 `31664325239edee8…` before running:**
+
+| | False commitments per run (95% Wilson, n=40) | Precision | Recall (amounts) | F1 | Abstained |
+|---|---|---|---|---|---|
+| A plain 105B | 15 (24–53%), 16 (26–55%), 15 (24–53%) | 0.60 | 1.00 | 0.75 | 13% |
+| C Chaser | 2 (1–17%), 2 (1–17%), 1 (0–13%) | 0.94–1.00 | 0.76 | 0.84–0.87 | 55–58% |
+
+- **Paired exact McNemar test, A vs C.** A alone made a false commitment in 13–14 cases per run, C alone in 0. p ≤ 0.0002 in every run. No model errors occurred.
+- **C's false commitments are h4-25 and h4-40.** h4-25 is a "2–3 days" range read as 3 days. h4-40 is a hedge read as firm.
+- **C misses the amount or the date on 8 of 21 firm cases.** The misses are "24/48 hours", weekday or calendar dates, and phrasings with no firm cue.
+
+This replicates the v3 result on the release code. Nothing was changed after this run.
+
 **Held-out v3, the clean test** (measured on the classifier from commit b812af2, before the later regression fixes):
 
 | | False commitments per run (95% Wilson interval, n=40) | Precision | Recall (amounts) | F1 | Abstained |
