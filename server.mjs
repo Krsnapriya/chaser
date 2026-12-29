@@ -208,7 +208,8 @@ export async function callOutcome(id, { status, transcript, toolRef }) {
   const sealed = seal({ ...found, at: new Date().toISOString() }, text, c.promises?.at(-1)?.hash || '');
   c = await ledger.addPromise(id, sealed, text);
   if (found.reference) {
-    c = await ledger.addRef(id, found.reference, found.days || 3);
+    // Check back by the promised date; for a range, by its far end; otherwise in 3 days.
+    c = await ledger.addRef(id, found.reference, found.days || found.deadline?.max || 3);
   } else if (c.status === 'called') {
     await ledger.move(id, 'follow_up', 'no reference number on the call');
     c = await ledger.askPermission(id, callRequest(await freshRights(id), 'follow_up_call'));

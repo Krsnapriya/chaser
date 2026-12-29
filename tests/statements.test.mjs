@@ -113,3 +113,20 @@ test('calendar days count as days; hedges still do not commit', () => {
   assert.equal(one('The full 5000 will be credited within three calendar days.').days, 3);
   assert.equal(one('We will try to refund five thousand within three days.').type, 'tentative');
 });
+
+import { deadlineIn } from '../lib/statements.mjs';
+test('deadlines are typed bounds, not just numbers', () => {
+  assert.deepEqual(deadlineIn('within 3 days'), { kind: 'within', min: null, max: 3, working: false });
+  assert.equal(deadlineIn('in 2-3 days').kind, 'range');
+  assert.equal(deadlineIn('after 3 days').kind, 'after');
+  assert.equal(deadlineIn('within 48 hours').max, 2);
+  assert.deepEqual(deadlineIn('by Friday'), { kind: 'date', text: 'Friday' });
+  assert.equal(deadlineIn('we will refund it').kind, 'unknown');
+});
+
+test('a firm amount with a day range keeps the amount and leaves the date unresolved', () => {
+  const s = companyStatements('Company: The 2900 rupees will be credited, it takes 2-3 days.')[0];
+  assert.deepEqual(s.amounts.filter((a) => a.role === 'promised').map((a) => a.value), [2900]);
+  assert.equal(s.days, null);
+  assert.equal(s.deadline.kind, 'range');
+});
