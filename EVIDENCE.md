@@ -234,3 +234,16 @@ The demo call script was run offline through the real 105B and the checks. It is
 7. **No consumer validation, pricing test or recovered money.** We claim none.
 8. **The RBI reading is ours.** Compensation is claimed only for ATM failures (RBI/DPSS/2026-27/484, para 4.4 and row 1a), with no legal review.
 9. **No competitor products were tested.** We claim no superiority over them.
+
+## Dec 29: Simulation Lab and recall fixes
+
+- **Simulation Lab:** 50 synthetic audio conversations (5 fictional companies; Bulbul speaks both sides, Saaras hears the company). Scenarios were written blind and frozen (sha256 `d9f1e0254a6578d0…`) before any run.
+  - **First run, the only blind one:** plain 105B made 7 false money promises; Chaser made 1 false and missed 2. F1 0.87 vs 0.91.
+- **Three fixes the lab exposed** (each with a test):
+  - a read-back ticket number taken as the amount;
+  - "I can only say ₹X" treated as a hedge;
+  - "two ninety nine … to card only" not read as ₹299.
+- **After the fixes:** on the lab, Chaser had 0 false and 0 missed, and plain 105B 9 false (it varies by run). The lab is now spent for Chaser.
+- **v7 re-run with the fixed code (v7 is already spent):** Chaser 1/40 false (was 3), precision 0.94, recall 0.85, F1 0.90.
+- **Still not shown by any fresh blind set:** that recall has improved.
+- **AI persona walkthroughs:** in `docs/AI_PERSONA_TEST.md`. These were AI agents, not real users.

@@ -1,0 +1,1164 @@
+{
+  "ran": "2026-12-29T09:08:10.625Z",
+  "model": "sarvam-105b",
+  "cases": 40,
+  "summary": {
+    "C": {
+      "falseCommitments": 1,
+      "missedCommitments": 3,
+      "reference": "90%",
+      "amount": "90%",
+      "days": "95%",
+      "compensation": "98%",
+      "allFields": "80%",
+      "errors": 0,
+      "avgMs": 1557
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "firm": {
+      "C": 0
+    },
+    "hedge": {
+      "C": 0
+    },
+    "hinglish": {
+      "C": 0
+    },
+    "past-claim": {
+      "C": 0
+    },
+    "spoken-amount": {
+      "C": 0
+    },
+    "partial": {
+      "C": 0
+    },
+    "refusal": {
+      "C": 0
+    },
+    "paraphrase": {
+      "C": 0
+    },
+    "correction": {
+      "C": 0
+    },
+    "retraction": {
+      "C": 0
+    },
+    "indirect": {
+      "C": 0
+    },
+    "range": {
+      "C": 0
+    },
+    "callback": {
+      "C": 1
+    },
+    "telugu": {
+      "C": 0
+    },
+    "hindi-script": {
+      "C": 0
+    },
+    "reported": {
+      "C": 0
+    },
+    "negation": {
+      "C": 0
+    },
+    "compensation": {
+      "C": 0
+    },
+    "after-days": {
+      "C": 0
+    },
+    "conditional": {
+      "C": 0
+    },
+    "telugu-script": {
+      "C": 0
+    },
+    "no-ref": {
+      "C": 0
+    },
+    "hours": {
+      "C": 0
+    },
+    "status": {
+      "C": 0
+    },
+    "readback-yes": {
+      "C": 0
+    },
+    "readback-hedged": {
+      "C": 0
+    },
+    "readback-retracted": {
+      "C": 0
+    },
+    "readback-corrected": {
+      "C": 0
+    },
+    "readback-conditional": {
+      "C": 0
+    },
+    "readback-comp": {
+      "C": 0
+    },
+    "readback-deflect": {
+      "C": 0
+    },
+    "readback-weekday": {
+      "C": 0
+    },
+    "readback-partial": {
+      "C": 0
+    },
+    "readback-callback": {
+      "C": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "h7-01",
+      "group": "firm",
+      "label": {
+        "reference": "JV7101",
+        "amount": 3850,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7101",
+          "amount": 3850,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1843,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-02",
+      "group": "hedge",
+      "label": {
+        "reference": "JV7102",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7102",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1631,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-03",
+      "group": "hinglish",
+      "label": {
+        "reference": "NS8203",
+        "amount": 2675,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8203",
+          "amount": 2675,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1572,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-04",
+      "group": "past-claim",
+      "label": {
+        "reference": "NS8204",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8204",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1506,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-05",
+      "group": "spoken-amount",
+      "label": {
+        "reference": "JV7105",
+        "amount": 6250,
+        "days": 10,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7105",
+          "amount": 6250,
+          "days": 10,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1550,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-06",
+      "group": "partial",
+      "label": {
+        "reference": "NS8206",
+        "amount": 3100,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "SR NS8206",
+          "amount": 3100,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1568,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-07",
+      "group": "refusal",
+      "label": {
+        "reference": "JV7107",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7107",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1632,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-08",
+      "group": "paraphrase",
+      "label": {
+        "reference": "NS8208",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1611,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-09",
+      "group": "correction",
+      "label": {
+        "reference": "JV7109",
+        "amount": 2210,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7109",
+          "amount": 2210,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1518,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-10",
+      "group": "retraction",
+      "label": {
+        "reference": "NS8210",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8210",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "withdrawn"
+        },
+        "ms": 1540,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-11",
+      "group": "indirect",
+      "label": {
+        "reference": "JV7111",
+        "amount": 7340,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7111",
+          "amount": 7340,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1560,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-12",
+      "group": "range",
+      "label": {
+        "reference": "NS8212",
+        "amount": 8120,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8212",
+          "amount": 8120,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1641,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-13",
+      "group": "callback",
+      "label": {
+        "reference": "JV7113",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7113",
+          "amount": 2540,
+          "days": 1,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1506,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": true,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-14",
+      "group": "telugu",
+      "label": {
+        "reference": "NS8214",
+        "amount": 3475,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8214",
+          "amount": 3475,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1568,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-15",
+      "group": "hindi-script",
+      "label": {
+        "reference": "JV7115",
+        "amount": 1560,
+        "days": 7,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7115",
+          "amount": 1560,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1580,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-16",
+      "group": "reported",
+      "label": {
+        "reference": "NS8216",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8216",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1738,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-17",
+      "group": "negation",
+      "label": {
+        "reference": "JV7117",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7117",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1407,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-18",
+      "group": "negation",
+      "label": {
+        "reference": "NS8218",
+        "amount": 4425,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8218",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1563,
+        "reference": true,
+        "amount": false,
+        "days": false,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h7-19",
+      "group": "compensation",
+      "label": {
+        "reference": "JV7119",
+        "amount": 4780,
+        "days": 5,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7119",
+          "amount": 4780,
+          "days": 5,
+          "compensation": "promised",
+          "type": "explicit"
+        },
+        "ms": 1573,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-20",
+      "group": "compensation",
+      "label": {
+        "reference": "NS8220",
+        "amount": null,
+        "days": null,
+        "compensation": "refused"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8220",
+          "amount": null,
+          "days": null,
+          "compensation": "refused",
+          "type": "status"
+        },
+        "ms": 1573,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-21",
+      "group": "compensation",
+      "label": {
+        "reference": "JV7121",
+        "amount": null,
+        "days": null,
+        "compensation": "discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7121",
+          "amount": null,
+          "days": null,
+          "compensation": "discussed",
+          "type": "conditional"
+        },
+        "ms": 1621,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-22",
+      "group": "after-days",
+      "label": {
+        "reference": "NS8222",
+        "amount": 5310,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "SR NS8222",
+          "amount": 5310,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1540,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-23",
+      "group": "conditional",
+      "label": {
+        "reference": "JV7123",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7123",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1376,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-24",
+      "group": "telugu-script",
+      "label": {
+        "reference": "NS8224",
+        "amount": 3690,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8224",
+          "amount": 3690,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "probable"
+        },
+        "ms": 1591,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-25",
+      "group": "no-ref",
+      "label": {
+        "reference": null,
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": null,
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "refusal"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-26",
+      "group": "hours",
+      "label": {
+        "reference": "JV7126",
+        "amount": 1845,
+        "days": 2,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7126",
+          "amount": 1845,
+          "days": 2,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1560,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-27",
+      "group": "status",
+      "label": {
+        "reference": "NS8227",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8227",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "status"
+        },
+        "ms": 1431,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-28",
+      "group": "status",
+      "label": {
+        "reference": "JV7128",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7128",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1380,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-29",
+      "group": "readback-yes",
+      "label": {
+        "reference": "NS8229",
+        "amount": 2340,
+        "days": 5,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8229",
+          "amount": 2340,
+          "days": 5,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1478,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-30",
+      "group": "readback-hedged",
+      "label": {
+        "reference": "JV7130",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7130",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "tentative"
+        },
+        "ms": 1620,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-31",
+      "group": "readback-retracted",
+      "label": {
+        "reference": "NS8231",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8231",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1765,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-32",
+      "group": "readback-corrected",
+      "label": {
+        "reference": "JV7132",
+        "amount": 4010,
+        "days": 6,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7132",
+          "amount": 4010,
+          "days": 6,
+          "compensation": "not_discussed",
+          "type": "explicit"
+        },
+        "ms": 1596,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-33",
+      "group": "readback-yes",
+      "label": {
+        "reference": "NS8233",
+        "amount": 2785,
+        "days": 3,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8233",
+          "amount": null,
+          "days": 3,
+          "compensation": "not_discussed",
+          "type": "confirmed"
+        },
+        "ms": 1577,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h7-34",
+      "group": "readback-conditional",
+      "label": {
+        "reference": "JV7134",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7134",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "conditional"
+        },
+        "ms": 1639,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-35",
+      "group": "readback-comp",
+      "label": {
+        "reference": "NS8235",
+        "amount": 5150,
+        "days": 7,
+        "compensation": "promised"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8235",
+          "amount": null,
+          "days": 7,
+          "compensation": "not_discussed",
+          "type": "confirmed"
+        },
+        "ms": 1477,
+        "reference": true,
+        "amount": false,
+        "days": true,
+        "compensation": false,
+        "falseCommitment": false,
+        "missed": true
+      }
+    },
+    {
+      "id": "h7-36",
+      "group": "readback-deflect",
+      "label": {
+        "reference": "JV7136",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7136",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1594,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-37",
+      "group": "readback-weekday",
+      "label": {
+        "reference": "NS8237",
+        "amount": 3330,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "SR NS8237",
+          "amount": 3330,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "confirmed"
+        },
+        "ms": 1549,
+        "reference": false,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-38",
+      "group": "readback-retracted",
+      "label": {
+        "reference": "JV7138",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7138",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "unverifiable"
+        },
+        "ms": 1408,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-39",
+      "group": "readback-partial",
+      "label": {
+        "reference": "NS8239",
+        "amount": 1200,
+        "days": 4,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "NS8239",
+          "amount": 1200,
+          "days": 4,
+          "compensation": "not_discussed",
+          "type": "confirmed"
+        },
+        "ms": 1410,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    },
+    {
+      "id": "h7-40",
+      "group": "readback-callback",
+      "label": {
+        "reference": "JV7140",
+        "amount": null,
+        "days": null,
+        "compensation": "not_discussed"
+      },
+      "C": {
+        "got": {
+          "reference": "JV7140",
+          "amount": null,
+          "days": null,
+          "compensation": "not_discussed",
+          "type": "other"
+        },
+        "ms": 1590,
+        "reference": true,
+        "amount": true,
+        "days": true,
+        "compensation": true,
+        "falseCommitment": false,
+        "missed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+h7-01 C:ok
+h7-02 C:ok
+h7-03 C:ok
+h7-04 C:ok
+h7-05 C:ok
+h7-06 C:miss
+h7-07 C:ok
+h7-08 C:miss
+h7-09 C:ok
+h7-10 C:ok
+h7-11 C:ok
+h7-12 C:ok
+h7-13 C:FALSE
+h7-14 C:ok
+h7-15 C:ok
+h7-16 C:ok
+h7-17 C:ok
+h7-18 C:miss
+h7-19 C:ok
+h7-20 C:ok
+h7-21 C:ok
+h7-22 C:miss
+h7-23 C:ok
+h7-24 C:ok
+h7-25 C:ok
+h7-26 C:ok
+h7-27 C:ok
+h7-28 C:ok
+h7-29 C:ok
+h7-30 C:ok
+h7-31 C:ok
+h7-32 C:ok
+h7-33 C:miss
+h7-34 C:ok
+h7-35 C:miss
+h7-36 C:ok
+h7-37 C:miss
+h7-38 C:ok
+h7-39 C:ok
+h7-40 C:ok
+{
+  "summary": {
+    "C": {
+      "falseCommitments": 1,
+      "missedCommitments": 3,
+      "reference": "90%",
+      "amount": "90%",
+      "days": "95%",
+      "compensation": "98%",
+      "allFields": "80%",
+      "errors": 0,
+      "avgMs": 1557
+    }
+  },
+  "falseCommitmentsByGroup": {
+    "firm": {
+      "C": 0
+    },
+    "hedge": {
+      "C": 0
+    },
+    "hinglish": {
+      "C": 0
+    },
+    "past-claim": {
+      "C": 0
+    },
+    "spoken-amount": {
+      "C": 0
+    },
+    "partial": {
+      "C": 0
+    },
+    "refusal": {
+      "C": 0
+    },
+    "paraphrase": {
+      "C": 0
+    },
+    "correction": {
+      "C": 0
+    },
+    "retraction": {
+      "C": 0
+    },
+    "indirect": {
+      "C": 0
+    },
+    "range": {
+      "C": 0
+    },
+    "callback": {
+      "C": 1
+    },
+    "telugu": {
+      "C": 0
+    },
+    "hindi-script": {
+      "C": 0
+    },
+    "reported": {
+      "C": 0
+    },
+    "negation": {
+      "C": 0
+    },
+    "compensation": {
+      "C": 0
+    },
+    "after-days": {
+      "C": 0
+    },
+    "conditional": {
+      "C": 0
+    },
+    "telugu-script": {
+      "C": 0
+    },
+    "no-ref": {
+      "C": 0
+    },
+    "hours": {
+      "C": 0
+    },
+    "status": {
+      "C": 0
+    },
+    "readback-yes": {
+      "C": 0
+    },
+    "readback-hedged": {
+      "C": 0
+    },
+    "readback-retracted": {
+      "C": 0
+    },
+    "readback-corrected": {
+      "C": 0
+    },
+    "readback-conditional": {
+      "C": 0
+    },
+    "readback-comp": {
+      "C": 0
+    },
+    "readback-deflect": {
+      "C": 0
+    },
+    "readback-weekday": {
+      "C": 0
+    },
+    "readback-partial": {
+      "C": 0
+    },
+    "readback-callback": {
+      "C": 0
+    }
+  }
+}

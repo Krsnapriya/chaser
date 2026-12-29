@@ -1,0 +1,6 @@
+s1|When an ATM keeps your money, or a refund gets stuck, the company closes the complaint. But a closed complaint is not a paid complaint. Chaser chases it for you, in your language.
+s2|Customer care says things that sound like promises. Resolved. We will try within three days. After approval. Store credit. A plain AI agent writes these down as money owed, and you stop chasing.
+home|You tell Chaser the problem by voice in Hindi, Telugu, English or seven more Indian languages. It reads the bank SMS, works out what you are owed, including RBI compensation, and calls only after you approve exactly what it will say.
+at05|We built a lab of fifty synthetic calls with five fictional companies. Here the agent says five thousand four hundred rupees will be refunded, but only after airline approval. Plain Sarvam 105B records a firm promise. Chaser records no promise, and keeps chasing.
+s3|Across all fifty calls, spoken by Bulbul and heard by Saaras, plain 105B made seven false money promises. Chaser made one. On five blind text sets, the gap was about four to one.
+s4|Chaser runs on Saaras, Document AI, Sarvam 105B, Bulbul, Mayura and Voice Agents. It never pays, never asks for an OTP, and only you can close a debt.

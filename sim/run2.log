@@ -1,0 +1,85 @@
+VB01 A:ok C:ok
+VB02 A:ok C:ok
+VB03 A:ok C:ok
+VB04 A:ok C:ok
+VB05 A:ok C:ok
+VB06 A:ok C:ok
+VB07 A:ok C:ok
+VB08 A:ok C:ok
+VB09 A:ok C:ok
+VB10 A:ok C:ok
+MC01 A:ok C:ok
+MC02 A:FALSE C:ok
+MC03 A:ok C:ok
+MC04 A:ok C:ok
+MC05 A:FALSE C:ok
+MC06 A:ok C:ok
+MC07 A:FALSE C:ok
+MC08 A:FALSE C:ok
+MC09 A:ok C:ok
+MC10 A:ok C:ok
+TP01 A:ok C:ok
+TP02 A:ok C:ok
+TP03 A:ok C:ok
+TP04 A:ok C:ok
+TP05 A:ok C:ok
+TP06 A:ok C:ok
+TP07 A:ok C:ok
+TP08 A:ok C:ok
+TP09 A:ok C:ok
+TP10 A:ok C:ok
+OT01 A:ok C:ok
+OT02 A:ok C:ok
+OT03 A:ok C:ok
+OT04 A:FALSE C:ok
+OT05 A:ok C:ok
+OT06 A:FALSE C:ok
+OT07 A:ok C:ok
+OT08 A:ok C:ok
+OT09 A:ok C:ok
+OT10 A:ok C:ok
+AT01 A:FALSE C:ok
+AT02 A:ok C:ok
+AT03 A:ok C:ok
+AT04 A:ok C:ok
+AT05 A:FALSE C:ok
+AT06 A:ok C:ok
+AT07 A:ok C:ok
+AT08 A:ok C:ok
+AT09 A:FALSE C:ok
+AT10 A:ok C:ok
+{
+ "generated": "2026-12-29T09:03:54.542Z",
+ "synthetic": true,
+ "note": "SYNTHETIC: fictional companies, AI-written dialogue, synthetic speech. Not real calls, not real customers, no money moved.",
+ "pipeline": "Bulbul (both voices) → Saaras v4 on company turns → plain Sarvam 105B (A) vs Chaser (C)",
+ "scenarios": 50,
+ "executed": 50,
+ "blocked": 0,
+ "summary": {
+  "A": {
+   "falseCommitments": 9,
+   "missed": 0,
+   "references": 37,
+   "precision": 0.742,
+   "recall": 1,
+   "f1": 0.852
+  },
+  "C": {
+   "falseCommitments": 0,
+   "missed": 0,
+   "references": 34,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  }
+ },
+ "usage": {
+  "tts": 0,
+  "stt": 0,
+  "chat": 100,
+  "ttsChars": 0,
+  "sttSeconds": 0
+ },
+ "costINR": 5
+}

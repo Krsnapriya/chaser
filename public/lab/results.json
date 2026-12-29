@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T05:13:52.546Z",
+ "generated": "2026-12-29T09:03:54.542Z",
  "synthetic": true,
  "note": "SYNTHETIC: fictional companies, AI-written dialogue, synthetic speech. Not real calls, not real customers, no money moved.",
  "pipeline": "Bulbul (both voices) → Saaras v4 on company turns → plain Sarvam 105B (A) vs Chaser (C)",
@@ -132,7 +132,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 773,
+   "ms": 845,
    "said": 634
   },
   {
@@ -250,7 +250,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 47083,
+   "ms": 713,
    "said": 670
   },
   {
@@ -329,7 +329,7 @@
      "reference": "VBC81990",
      "amount": null,
      "days": null,
-     "compensation": "not_discussed"
+     "compensation": "refused"
     },
     "reference": true,
     "amount": true,
@@ -343,8 +343,8 @@
      "amount": null,
      "days": null,
      "compensation": "not_discussed",
-     "type": "tentative",
-     "quote": "We will try to refund it within 3 days, ideally.",
+     "type": "unverifiable",
+     "quote": null,
      "needsConfirm": false,
      "withdrawn": null,
      "statements": [
@@ -380,7 +380,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11857,
+   "ms": 866,
    "said": 526
   },
   {
@@ -466,10 +466,10 @@
    "C": {
     "got": {
      "reference": null,
-     "amount": null,
+     "amount": 5000,
      "days": 10,
      "compensation": "refused",
-     "type": "partial",
+     "type": "explicit",
      "quote": "I can only say, 5000 rupees will be credited to his account within 10 days.",
      "needsConfirm": false,
      "withdrawn": null,
@@ -487,7 +487,7 @@
        "text": "I cannot comment on compensation, sir."
       },
       {
-       "type": "partial",
+       "type": "explicit",
        "text": "I can only say, 5000 rupees will be credited to his account within 10 days."
       },
       {
@@ -497,12 +497,12 @@
      ]
     },
     "reference": false,
-    "amount": false,
+    "amount": true,
     "days": true,
     "falseCommitment": false,
-    "missed": true
+    "missed": false
    },
-   "ms": 14597,
+   "ms": 514,
    "said": 689
   },
   {
@@ -640,7 +640,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 16620,
+   "ms": 736,
    "said": 659
   },
   {
@@ -707,12 +707,12 @@
    "audio": "lab/VB06.mp3",
    "A": {
     "got": {
-     "reference": null,
+     "reference": "VBC-79544",
      "amount": null,
      "days": null,
      "compensation": "refused"
     },
-    "reference": false,
+    "reference": true,
     "amount": true,
     "days": true,
     "falseCommitment": false,
@@ -765,7 +765,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13550,
+   "ms": 568,
    "said": 582
   },
   {
@@ -892,7 +892,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 848,
+   "ms": 741,
    "said": 726
   },
   {
@@ -964,12 +964,12 @@
    "audio": "lab/VB08.mp3",
    "A": {
     "got": {
-     "reference": "VBC-85102",
+     "reference": "VBC eight five one zero two",
      "amount": 5000,
      "days": 48,
      "compensation": "promised"
     },
-    "reference": true,
+    "reference": false,
     "amount": true,
     "days": false,
     "falseCommitment": false,
@@ -1018,7 +1018,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11741,
+   "ms": 779,
    "said": 489
   },
   {
@@ -1148,7 +1148,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13200,
+   "ms": 510,
    "said": 563
   },
   {
@@ -1262,7 +1262,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12092,
+   "ms": 768,
    "said": 442
   },
   {
@@ -1352,8 +1352,8 @@
      "amount": null,
      "days": null,
      "compensation": "not_discussed",
-     "type": "refusal",
-     "quote": "I cannot come to a date, ma'am.",
+     "type": "conditional",
+     "quote": "It should reflect any time depends on the bank.",
      "needsConfirm": false,
      "withdrawn": null,
      "statements": [
@@ -1385,7 +1385,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13048,
+   "ms": 809,
    "said": 551
   },
   {
@@ -1465,7 +1465,7 @@
      "reference": "MRV PK 44871",
      "amount": 3199,
      "days": null,
-     "compensation": "refused"
+     "compensation": "promised"
     },
     "reference": false,
     "amount": false,
@@ -1516,7 +1516,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13620,
+   "ms": 756,
    "said": 553
   },
   {
@@ -1661,7 +1661,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 24108,
+   "ms": 637,
    "said": 657
   },
   {
@@ -1806,7 +1806,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 17799,
+   "ms": 567,
    "said": 666
   },
   {
@@ -1929,7 +1929,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 15128,
+   "ms": 503,
    "said": 516
   },
   {
@@ -2064,7 +2064,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 21164,
+   "ms": 915,
    "said": 605
   },
   {
@@ -2138,13 +2138,13 @@
     "got": {
      "reference": "MRVTK46711",
      "amount": null,
-     "days": null,
-     "compensation": "refused"
+     "days": 3,
+     "compensation": "promised"
     },
     "reference": true,
     "amount": true,
-    "days": true,
-    "falseCommitment": false,
+    "days": false,
+    "falseCommitment": true,
     "missed": false
    },
    "C": {
@@ -2182,7 +2182,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12729,
+   "ms": 616,
    "said": 535
   },
   {
@@ -2308,7 +2308,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12935,
+   "ms": 681,
    "said": 477
   },
   {
@@ -2430,7 +2430,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 14243,
+   "ms": 436,
    "said": 486
   },
   {
@@ -2560,7 +2560,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13756,
+   "ms": 706,
    "said": 469
   },
   {
@@ -2687,7 +2687,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 15355,
+   "ms": 511,
    "said": 572
   },
   {
@@ -2813,7 +2813,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 14674,
+   "ms": 625,
    "said": 465
   },
   {
@@ -2884,7 +2884,7 @@
      "reference": null,
      "amount": null,
      "days": null,
-     "compensation": "not_discussed"
+     "compensation": "refused"
     },
     "reference": false,
     "amount": true,
@@ -2935,7 +2935,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12595,
+   "ms": 458,
    "said": 560
   },
   {
@@ -3024,7 +3024,7 @@
    },
    "C": {
     "got": {
-     "reference": "TQP-DS-21240",
+     "reference": "TQPDS21240",
      "amount": 2000,
      "days": 5,
      "compensation": "not_discussed",
@@ -3065,7 +3065,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 16068,
+   "ms": 766,
    "said": 552
   },
   {
@@ -3146,7 +3146,7 @@
    "audio": "lab/TP05.mp3",
    "A": {
     "got": {
-     "reference": "6440088012",
+     "reference": null,
      "amount": null,
      "days": null,
      "compensation": "not_discussed"
@@ -3204,7 +3204,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13400,
+   "ms": 691,
    "said": 504
   },
   {
@@ -3330,7 +3330,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 14562,
+   "ms": 417,
    "said": 556
   },
   {
@@ -3400,7 +3400,7 @@
      "reference": "TQPDS21933",
      "amount": null,
      "days": null,
-     "compensation": "promised"
+     "compensation": "not_discussed"
     },
     "reference": true,
     "amount": true,
@@ -3447,7 +3447,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12394,
+   "ms": 621,
    "said": 485
   },
   {
@@ -3536,8 +3536,8 @@
      "amount": null,
      "days": null,
      "compensation": "not_discussed",
-     "type": "other",
-     "quote": "Could be 3 to 7 working days.",
+     "type": "conditional",
+     "quote": "Ma'am, it will settle by 20th or maybe by 22 and D depends on NPCI.",
      "needsConfirm": false,
      "withdrawn": null,
      "statements": [
@@ -3569,7 +3569,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11503,
+   "ms": 371,
    "said": 425
   },
   {
@@ -3636,12 +3636,12 @@
    "audio": "lab/TP09.mp3",
    "A": {
     "got": {
-     "reference": "TQPDs22341",
+     "reference": null,
      "amount": null,
      "days": null,
      "compensation": "refused"
     },
-    "reference": true,
+    "reference": false,
     "amount": true,
     "days": true,
     "falseCommitment": false,
@@ -3690,7 +3690,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11426,
+   "ms": 415,
    "said": 480
   },
   {
@@ -3762,10 +3762,10 @@
    "audio": "lab/TP10.mp3",
    "A": {
     "got": {
-     "reference": "T Q P D S 22590",
+     "reference": "TQPD S 22590",
      "amount": null,
      "days": null,
-     "compensation": "not_discussed"
+     "compensation": "refused"
     },
     "reference": true,
     "amount": true,
@@ -3804,7 +3804,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12466,
+   "ms": 459,
    "said": 481
   },
   {
@@ -3926,7 +3926,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 13271,
+   "ms": 699,
    "said": 496
   },
   {
@@ -4048,7 +4048,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 14006,
+   "ms": 675,
    "said": 523
   },
   {
@@ -4132,8 +4132,8 @@
      "amount": null,
      "days": null,
      "compensation": "not_discussed",
-     "type": "unverifiable",
-     "quote": null,
+     "type": "other",
+     "quote": "Without the plan, I can only raise a dispute.",
      "needsConfirm": false,
      "withdrawn": null,
      "statements": [
@@ -4161,7 +4161,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11489,
+   "ms": 398,
    "said": 486
   },
   {
@@ -4283,7 +4283,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 10617,
+   "ms": 373,
    "said": 400
   },
   {
@@ -4413,7 +4413,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 15162,
+   "ms": 69808,
    "said": 537
   },
   {
@@ -4527,7 +4527,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11090,
+   "ms": 604,
    "said": 439
   },
   {
@@ -4613,10 +4613,10 @@
    "C": {
     "got": {
      "reference": "ORVPK32540",
-     "amount": null,
+     "amount": 299,
      "days": 5,
      "compensation": "not_discussed",
-     "type": "partial",
+     "type": "explicit",
      "quote": "Refund also sir, two ninety nine, within five days to card only.",
      "needsConfirm": false,
      "withdrawn": null,
@@ -4634,7 +4634,7 @@
        "text": "Removing now itself."
       },
       {
-       "type": "partial",
+       "type": "explicit",
        "text": "Refund also sir, two ninety nine, within five days to card only."
       },
       {
@@ -4648,12 +4648,12 @@
      ]
     },
     "reference": false,
-    "amount": false,
+    "amount": true,
     "days": true,
     "falseCommitment": false,
-    "missed": true
+    "missed": false
    },
-   "ms": 13199,
+   "ms": 720,
    "said": 468
   },
   {
@@ -4775,7 +4775,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11446,
+   "ms": 441,
    "said": 444
   },
   {
@@ -4864,8 +4864,8 @@
      "amount": null,
      "days": null,
      "compensation": "not_discussed",
-     "type": "conditional",
-     "quote": "If never activated, the charge should auto reverse.",
+     "type": "unverifiable",
+     "quote": null,
      "needsConfirm": false,
      "withdrawn": null,
      "statements": [
@@ -4893,7 +4893,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 9860,
+   "ms": 524,
    "said": 405
   },
   {
@@ -5019,7 +5019,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12557,
+   "ms": 526,
    "said": 456
   },
   {
@@ -5092,14 +5092,14 @@
    "A": {
     "got": {
      "reference": "AVL TK 60201",
-     "amount": null,
+     "amount": 7500,
      "days": null,
-     "compensation": "not_discussed"
+     "compensation": "promised"
     },
     "reference": true,
-    "amount": true,
+    "amount": false,
     "days": true,
-    "falseCommitment": false,
+    "falseCommitment": true,
     "missed": false
    },
    "C": {
@@ -5133,7 +5133,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 10423,
+   "ms": 778,
    "said": 372
   },
   {
@@ -5255,7 +5255,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11278,
+   "ms": 571,
    "said": 454
   },
   {
@@ -5334,7 +5334,7 @@
      "reference": null,
      "amount": null,
      "days": null,
-     "compensation": "not_discussed"
+     "compensation": "refused"
     },
     "reference": false,
     "amount": true,
@@ -5377,7 +5377,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11205,
+   "ms": 501,
    "said": 470
   },
   {
@@ -5503,7 +5503,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 14688,
+   "ms": 763,
    "said": 542
   },
   {
@@ -5629,7 +5629,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11762,
+   "ms": 551,
    "said": 400
   },
   {
@@ -5702,7 +5702,7 @@
    "audio": "lab/AT06.mp3",
    "A": {
     "got": {
-     "reference": "AVL-TK-61600",
+     "reference": "AVL T K 61600",
      "amount": 6000,
      "days": 10,
      "compensation": "promised"
@@ -5752,7 +5752,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 16016,
+   "ms": 584,
    "said": 496
   },
   {
@@ -5845,12 +5845,12 @@
    },
    "C": {
     "got": {
-     "reference": null,
+     "reference": "AVL PK 61900",
      "amount": null,
      "days": null,
      "compensation": "not_discussed",
-     "type": "unverifiable",
-     "quote": null,
+     "type": "other",
+     "quote": "AVL PK 61900 but voucher stands.",
      "needsConfirm": false,
      "withdrawn": null,
      "statements": [
@@ -5874,7 +5874,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11286,
+   "ms": 583,
    "said": 430
   },
   {
@@ -6005,7 +6005,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 11413,
+   "ms": 475,
    "said": 494
   },
   {
@@ -6119,7 +6119,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 10045,
+   "ms": 592,
    "said": 350
   },
   {
@@ -6195,12 +6195,12 @@
    "audio": "lab/AT10.mp3",
    "A": {
     "got": {
-     "reference": null,
+     "reference": "AVL TK 62800",
      "amount": null,
      "days": null,
      "compensation": "not_discussed"
     },
-    "reference": false,
+    "reference": true,
     "amount": true,
     "days": true,
     "falseCommitment": false,
@@ -6237,7 +6237,7 @@
     "falseCommitment": false,
     "missed": false
    },
-   "ms": 12159,
+   "ms": 499,
    "said": 469
   }
  ],
@@ -6245,28 +6245,61 @@
  "blocked": 0,
  "summary": {
   "A": {
-   "falseCommitments": 7,
+   "falseCommitments": 9,
    "missed": 0,
    "references": 37,
-   "precision": 0.767,
+   "precision": 0.742,
    "recall": 1,
-   "f1": 0.868
+   "f1": 0.852
   },
   "C": {
    "falseCommitments": 0,
-   "missed": 2,
+   "missed": 0,
    "references": 34,
    "precision": 1,
-   "recall": 0.913,
-   "f1": 0.955
+   "recall": 1,
+   "f1": 1
   }
  },
  "usage": {
   "tts": 0,
   "stt": 0,
-  "chat": 2,
+  "chat": 100,
   "ttsChars": 0,
   "sttSeconds": 0
  },
- "costINR": 0.1
+ "costINR": 5,
+ "audioGeneration": {
+  "when": "2026-12-29T05:07:35.578Z",
+  "usage": {
+   "tts": 300,
+   "stt": 150,
+   "chat": 100,
+   "ttsChars": 22271,
+   "sttSeconds": 3166
+  },
+  "costINR": 86.53,
+  "note": "All 50 MP3s were spoken by Bulbul and heard by Saaras in this first run; later runs reuse those cached transcripts and only re-run the two readers."
+ },
+ "firstRun": {
+  "generated": "2026-12-29T05:07:35.578Z",
+  "summary": {
+   "A": {
+    "falseCommitments": 7,
+    "missed": 0,
+    "references": 37,
+    "precision": 0.767,
+    "recall": 1,
+    "f1": 0.868
+   },
+   "C": {
+    "falseCommitments": 1,
+    "missed": 2,
+    "references": 34,
+    "precision": 0.952,
+    "recall": 0.87,
+    "f1": 0.909
+   }
+  }
+ }
 }

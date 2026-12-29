@@ -186,3 +186,8 @@ test('a read-back ticket number is not the amount (found in Simulation Lab VB07)
   const r = checkPromise({}, t);
   assert.equal(r.amount, 5000); assert.equal(r.days, 5);
 });
+test('"I can only say 5000 within 10 days" and "two ninety nine to card only" are promises (Simulation Lab VB04, OT07)', () => {
+  assert.equal(checkPromise({}, dialog(['B', 'I can only say, 5000 rupees will be credited to his account within 10 days.'])).amount, 5000);
+  assert.equal(checkPromise({}, dialog(['B', 'Refund also sir, two ninety nine, within five days to card only.'])).amount, 299);
+  assert.equal(checkPromise({}, dialog(['B', 'Only 500 is refundable out of 5000.'])).type !== 'explicit', true);
+});
