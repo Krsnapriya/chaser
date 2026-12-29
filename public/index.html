@@ -111,11 +111,6 @@
   <div class="hero">
     <h2>A closed complaint is not a paid complaint.</h2>
     <p>Tell Chaser in your language about a failed ATM or UPI payment, a stuck refund or a wrong bill. It works out what you're owed, calls the company in their language with your permission, and keeps every rupee open until <b>you</b> confirm it arrived.</p>
-    <div class="states" aria-label="What Chaser counts">
-      <div class="state"><b><s>“Resolved”</s></b>The company closed the ticket. Not money.</div>
-      <div class="state"><b><s>“We'll try”</s></b>A hedge, a condition or a status. Not a promise.</div>
-      <div class="state yes"><b>In your account</b>Only this closes a debt, and only you can say so.</div>
-    </div>
   </div>
   <section id="sampleBox" class="sample hidden">
     <b>See it handle an evasive bank</b>
@@ -125,8 +120,14 @@
   </section>
   <a href="lab.html" style="display:block;text-decoration:none;margin:12px 0;padding:16px 18px;border-radius:16px;background:#2f6b55;color:#f4efe4">
     <b style="font-size:17px">Simulation Lab: listen to 50 calls →</b>
-    <div style="font-size:14px;color:#dfeee5;margin-top:4px">Five fictional companies, each built around a trap. Plain Sarvam 105B made 7 false money promises; Chaser made 1. Synthetic voices, no real calls.</div>
+    <div style="font-size:14px;color:#dfeee5;margin-top:4px">Five fictional companies, each built around a trap. First blind run: plain Sarvam 105B made 7 false money promises, Chaser 1. Synthetic voices, no real calls.</div>
   </a>
+    <div class="states" aria-label="What Chaser counts">
+      <div class="state"><b><s>“Resolved”</s></b>The company closed the ticket. Not money.</div>
+      <div class="state"><b><s>“We'll try”</s></b>A hedge, a condition or a status. Not a promise.</div>
+      <div class="state yes"><b>In your account</b>Only this closes a debt, and only you can say so.</div>
+    </div>
+
   <ul class="trust">
     <li>Asks your permission before every call, and shows exactly what it will say.</li>
     <li>Never pays, and never asks for an OTP, PIN or password.</li>
@@ -151,7 +152,7 @@
     <input type="file" id="bill" accept="image/*,application/pdf" capture="environment">
     <label for="care">Number to call (to test, use your own mobile and play the company)</label>
     <input id="care" inputmode="tel" placeholder="+91… your own mobile">
-    <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:8px"><input type="checkbox" id="own" style="width:auto;margin-top:3px"> <span>This is my own number. I want Chaser to call me so I can play the company. (Test calls: one per number per day; Chaser says at the start that it is a test call.)</span></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:8px"><input type="checkbox" id="own" style="width:auto;margin-top:3px"> <span>This is my own number. I want Chaser to call me so I can play the company. (One test call per number per day. Chaser introduces itself as an AI assistant.)</span></label>
     <label for="callLang">Language for the call to the company</label>
     <select id="callLang"><option>English</option><option>Hindi</option><option>Telugu</option><option>Tamil</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option>Bengali</option><option>Gujarati</option><option>Punjabi</option><option>Odia</option></select>
     <div class="muted">You speak your language; Chaser speaks theirs.</div>

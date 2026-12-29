@@ -81,3 +81,9 @@ test('once the money is back, the follow-up asks only about compensation', async
   assert.equal(b.principal, 0);
   assert.ok(b.questions.every((q) => !/refund approved/.test(q)));
 });
+
+test('working days skip weekends (Fri 25 Dec 2026 + 5 working days = Fri 1 Jan 2027)', async () => {
+  const { addWorkingDays } = await import('../lib/obligations.mjs');
+  assert.equal(addWorkingDays('2026-12-25', 5), '2027-01-01');
+  assert.equal(addWorkingDays('2026-12-28', 1), '2026-12-29');
+});

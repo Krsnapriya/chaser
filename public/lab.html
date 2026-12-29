@@ -89,12 +89,13 @@ const S = data.scenarios;
 const DOCS = await fetch('lab/documents.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => Object.fromEntries(d.rows.map((x) => [x.id, x]))).catch(() => ({}));
 const st = (x) => (x.blocked ? 'blocked' : x.C.falseCommitment ? 'cfalse' : x.C.missed ? 'cmiss' : 'cok');
 const k = data.summary;
+const F = data.firstRun?.summary || k;
 $('kpis').append(
-  el('div', { className: 'kpi' }, el('b', { textContent: `${data.executed} / ${S.length}` }), el('span', { textContent: 'conversations run end to end' })),
-  el('div', { className: 'kpi' }, el('b', { textContent: `${k.A.falseCommitments}` }), el('span', { textContent: 'false money promises, plain 105B' })),
-  el('div', { className: 'kpi' }, el('b', { textContent: `${k.C.falseCommitments}` }), el('span', { textContent: 'false money promises, Chaser' })),
-  el('div', { className: 'kpi' }, el('b', { textContent: `${k.A.f1} → ${k.C.f1}` }), el('span', { textContent: 'F1, plain 105B → Chaser' })),
-  el('div', { className: 'kpi' }, el('b', { textContent: `${k.C.missed}` }), el('span', { textContent: 'real promises Chaser missed' })));
+  el('div', { className: 'kpi' }, el('b', { textContent: `${F.A.falseCommitments} vs ${F.C.falseCommitments}` }), el('span', { textContent: 'false money promises out of 50, plain 105B vs Chaser: FIRST RUN, before any fix' })),
+  el('div', { className: 'kpi' }, el('b', { textContent: `${F.C.missed}` }), el('span', { textContent: 'real promises Chaser missed (first run)' })),
+  el('div', { className: 'kpi' }, el('b', { textContent: `${F.A.f1} vs ${F.C.f1}` }), el('span', { textContent: 'F1 on amounts, first run' })),
+  el('div', { className: 'kpi' }, el('b', { textContent: `${S.filter((x) => !x.blocked && x.label.reference && x.C.reference).length} / ${S.filter((x) => x.label.reference).length}` }), el('span', { textContent: 'complaint references Chaser kept exactly (after speech)' })),
+  el('div', { className: 'kpi', style: 'opacity:.75' }, el('b', { textContent: `${k.A.falseCommitments} vs ${k.C.falseCommitments}` }), el('span', { textContent: 'after 3 fixes found by this lab: a regression check, not a blind result' })));
 for (const [p, n] of Object.entries(CO)) $('fCo').append(el('option', { value: p, textContent: n }));
 for (const c of [...new Set(S.map((x) => x.category))].sort()) $('fCat').append(el('option', { value: c, textContent: c }));
 
@@ -123,10 +124,10 @@ function verdict(name, arm, x) {
   const g = arm.got, l = x.label;
   const good = !arm.falseCommitment && !arm.missed, bad = arm.falseCommitment;
   const line = g.amount != null ? `Records a promise of ${rs(g.amount)}${g.days ? ` within ${g.days} days` : ''}` : 'Records no firm promise';
-  const conseq = bad ? `Wrong: the company never firmly committed to this. A customer would stop chasing ${rs(x.owed)} that may never come.`
+  const conseq = !bad && !arm.missed && x.label.reference && !arm.reference ? 'Money reading correct, but the complaint reference is wrong, so a follow-up could not find the case.' : bad ? `Wrong: the company never firmly committed to this. A customer would stop chasing ${rs(x.owed)} that may never come.`
     : arm.missed ? 'Missed a real commitment: the case stays open and Chaser asks again on the next call.' : 'Correct.';
   return el('div', { className: 'verdict ' + (good ? 'good' : bad ? 'badv' : 'mid') }, el('h3', { textContent: name }), el('div', { className: 'line', textContent: line }),
-    g.reference ? el('div', { className: 'muted', textContent: `Reference ${g.reference}` }) : null, el('div', { className: 'muted', textContent: conseq }));
+    g.reference || x.label.reference ? el('div', { className: 'muted', textContent: `Reference ${g.reference || 'none'} ${x.label.reference ? (arm.reference ? '✓ exact' : `✗ should be ${x.label.reference}`) : ''}` }) : null, el('div', { className: 'muted', textContent: conseq }));
 }
 function show(x) {
   document.querySelectorAll('.item.on').forEach((e) => e.classList.remove('on')); $('i-' + x.id)?.classList.add('on');
