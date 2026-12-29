@@ -173,7 +173,7 @@ async function placeCall(id, { retry = false } = {}) {
   try {
     if (c.demo) return demoCall(id);
     // CHASER_ALLOWED_NUMBERS="*" opens calls to any Indian mobile number, with a per-number cap.
-    const open = ALLOW_ANY && /^\+91[6-9]\d{9}$/.test(c.careNumber);
+    const open = ALLOW_ANY && !ALLOW.includes(c.careNumber) && /^\+91[6-9]\d{9}$/.test(c.careNumber);
     if (!open && !ALLOW.includes(c.careNumber)) throw Object.assign(new Error('number not on the allowlist'), { code: 'not_allowed' });
     if (open && !c.ownNumber) throw Object.assign(new Error('the caller did not confirm this is their own number'), { code: 'not_allowed' });
     if (open && !retry && (await callsByOwnerToday(c.owner)) >= 2) throw Object.assign(new Error('two test calls a day per device'), { code: 'limit' });
