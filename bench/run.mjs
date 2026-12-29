@@ -12,6 +12,7 @@ const CASES = arg('--json') ? JSON.parse(await readFile(arg('--json'), 'utf8'))
   : arg('--set') === 'v2' ? (await import('./heldout-v2.mjs')).HELDOUT_V2
   : arg('--set') === 'v3' ? (await import('./heldout-v3.mjs')).HELDOUT_V3
   : arg('--set') === 'v4' ? (await import('./heldout-v4.mjs')).HELDOUT_V4
+  : arg('--set') === 'v5' ? (await import('./heldout-v5.mjs')).HELDOUT_V5
   : process.argv.includes('--heldout') ? HELDOUT : MAIN;
 const OUT = arg('--out') ? `./${arg('--out')}` : process.argv.includes('--heldout') ? './results-heldout.json' : './results.json';
 const ONLY = arg('--arms') ? arg('--arms').split(',') : null;
