@@ -11,6 +11,10 @@ You tell Chaser about a failed ATM withdrawal, a stuck refund or a wrong bill, i
 **Live:** https://chaser-drab.vercel.app
 Built for the Sarvam AI Year-End Hackathon, **Stop Procrastinating** track.
 
+## Status (30 Dec 2026)
+
+Submitted to the Sarvam Year-End Hackathon on 29 Dec. Since then nothing in the product has changed; see `evidence/REAL_CALL.md` for the first real call and its two fixes, and the Simulation Lab for the 50 voiced calls (each now opening with a customer-verification step) and the auto-playing OTP approval demo.
+
 ## The core: obligation reconciliation
 Every case is split into separate debts, each with what is owed, promised, received and still open ([lib/obligations.mjs](lib/obligations.mjs)).
 
